@@ -106,6 +106,144 @@ exports[`hatch-inheritance 1`] = `
 }
 `;
 
+exports[`include-groups 1`] = `
+{
+  "issues": [],
+  "packages": [
+    {
+      "evidence": [
+        "pylock.toml#6",
+      ],
+      "purl": "pkg:pypi/certifi@2026.11.20",
+    },
+    {
+      "evidence": [
+        "pylock.toml#14",
+      ],
+      "purl": "pkg:pypi/idna@3.20",
+    },
+    {
+      "evidence": [
+        "pylock.toml#22",
+      ],
+      "purl": "pkg:pypi/six@1.17.0",
+    },
+  ],
+  "relationships": [],
+  "subprojects": [
+    {
+      "definitionFile": "pyproject.toml",
+      "purl": "pkg:pypi/include-groups@0.0.1",
+      "scopes": [
+        {
+          "packages": [
+            "pkg:pypi/six@1.17.0",
+          ],
+          "scope": "dependencies",
+        },
+        {
+          "packages": [
+            "pkg:pypi/certifi@2026.11.20",
+            "pkg:pypi/idna@3.20",
+            "pkg:pypi/six@1.17.0",
+          ],
+          "scope": "dev-dependencies",
+        },
+        {
+          "packages": [
+            "pkg:pypi/certifi@2026.11.20",
+            "pkg:pypi/idna@3.20",
+            "pkg:pypi/six@1.17.0",
+          ],
+          "scope": "group.all",
+        },
+        {
+          "packages": [
+            "pkg:pypi/certifi@2026.11.20",
+          ],
+          "scope": "group.coverage",
+        },
+        {
+          "packages": [
+            "pkg:pypi/certifi@2026.11.20",
+            "pkg:pypi/idna@3.20",
+          ],
+          "scope": "group.test-tools",
+        },
+      ],
+    },
+  ],
+}
+`;
+
+exports[`include-groups-invalid 1`] = `
+{
+  "issues": [
+    {
+      "code": "pylock.invalid_dependency_group",
+      "file": "pyproject.toml",
+      "message": "Dependency group "c" includes unknown group "missing"",
+      "severity": "WARNING",
+    },
+    {
+      "code": "pylock.invalid_dependency_group",
+      "file": "pyproject.toml",
+      "message": "Dependency group includes form a cycle: a -> b -> a",
+      "severity": "WARNING",
+    },
+  ],
+  "packages": [
+    {
+      "evidence": [
+        "pylock.toml#6",
+      ],
+      "purl": "pkg:pypi/certifi@2026.11.20",
+    },
+    {
+      "evidence": [
+        "pylock.toml#14",
+      ],
+      "purl": "pkg:pypi/idna@3.20",
+    },
+    {
+      "evidence": [
+        "pylock.toml#22",
+      ],
+      "purl": "pkg:pypi/six@1.17.0",
+    },
+  ],
+  "relationships": [],
+  "subprojects": [
+    {
+      "definitionFile": "pyproject.toml",
+      "purl": "pkg:pypi/include-groups-invalid@0.0.1",
+      "scopes": [
+        {
+          "packages": [
+            "pkg:pypi/idna@3.20",
+            "pkg:pypi/six@1.17.0",
+          ],
+          "scope": "group.a",
+        },
+        {
+          "packages": [
+            "pkg:pypi/idna@3.20",
+            "pkg:pypi/six@1.17.0",
+          ],
+          "scope": "group.b",
+        },
+        {
+          "packages": [
+            "pkg:pypi/certifi@2026.11.20",
+          ],
+          "scope": "group.c",
+        },
+      ],
+    },
+  ],
+}
+`;
+
 exports[`multiple-envs 1`] = `
 {
   "issues": [],

@@ -204,6 +204,17 @@ export const extractor: Extractor<PythonOptions> = filesExtractor<PythonOptions>
     };
     // All purls from all lockfiles, for the fallback scope
     const allPurls = new Set<string>();
+    // PEP 735 dependency groups with includes expanded, the same for every lockfile
+    const dependencyGroups = expandDependencyGroups(
+      pyproject?.["dependency-groups"] ?? {},
+      (message) =>
+        issues.push({
+          code: "pylock.invalid_dependency_group",
+          severity: "WARNING",
+          message,
+          file: pyprojectPath,
+        }),
+    );
 
     for (const lockfilePath of lockfiles) {
       let content: string;
@@ -346,12 +357,8 @@ export const extractor: Extractor<PythonOptions> = filesExtractor<PythonOptions>
       }
 
       // PEP 735 dependency groups, independent of the project install; scope names match pyprojecttoml
-      for (const [group, specs] of Object.entries(pyproject?.["dependency-groups"] ?? {})) {
-        const stringSpecs = specs.filter((spec): spec is string => typeof spec === "string"); // skips include-group
-        addToScope(
-          group === "dev" ? "dev-dependencies" : `group.${group}`,
-          resolveSpecs(stringSpecs),
-        );
+      for (const [group, specs] of dependencyGroups) {
+        addToScope(group === "dev" ? "dev-dependencies" : `group.${group}`, resolveSpecs(specs));
       }
 
       // Dependencies of the Hatch environment this lockfile belongs to
@@ -422,6 +429,68 @@ function resolveHatchEnv(
   if (template === name || seen.has(name)) return env; // no inheritance, or a template cycle
   seen.add(name);
   return { ...resolveHatchEnv(envs, template, seen), ...env };
+}
+
+/**
+ * Requirement strings of each PEP 735 dependency group, keyed by its name in pyproject.toml. Every
+ * `{ include-group = "..." }` entry is replaced by the contents of the referenced group, recursively.
+ * Included group names are looked up normalized. Includes of unknown groups and include cycles are reported and skipped.
+ */
+function expandDependencyGroups(
+  groups: Record<string, unknown>,
+  report: (message: string) => void,
+): Map<string, string[]> {
+  const entriesOf = (entries: unknown): unknown[] => (Array.isArray(entries) ? entries : []);
+  // Normalized name -> group, for resolving includes
+  const byKey = new Map<string, { name: string; entries: unknown[] }>(
+    Object.entries(groups).map(([name, entries]) => [
+      pythonNameKey(name),
+      { name, entries: entriesOf(entries) },
+    ]),
+  );
+  // Every group reaching an unknown include or a cycle finds it again, report it once
+  const reported = new Set<string>();
+  const warn = (message: string): void => {
+    if (reported.has(message)) return;
+    reported.add(message);
+    report(message);
+  };
+
+  const expanded = new Map<string, string[]>();
+  for (const [name, entries] of Object.entries(groups)) {
+    const specs: string[] = [];
+    // Inserts each group once, e.g. when two included groups include the same group
+    const visited = new Set<string>();
+    const visit = (groupName: string, groupEntries: unknown[], path: string[]): void => {
+      visited.add(path.at(-1)!);
+      for (const entry of groupEntries) {
+        if (typeof entry === "string") {
+          specs.push(entry);
+          continue;
+        }
+        const include = (entry as Record<string, unknown> | null)?.["include-group"];
+        if (typeof include !== "string") continue; // neither a requirement nor an include
+        const includeKey = pythonNameKey(include);
+        const included = byKey.get(includeKey);
+        if (!included) {
+          warn(`Dependency group "${groupName}" includes unknown group "${include}"`);
+        } else if (path.includes(includeKey)) {
+          // Start the cycle at its smallest group, so it reads the same from every group that reaches it
+          const cycle = path.slice(path.indexOf(includeKey));
+          const start = cycle.indexOf(cycle.reduce((min, key) => (key < min ? key : min)));
+          const names = [...cycle.slice(start), ...cycle.slice(0, start)].map(
+            (key) => byKey.get(key)!.name,
+          );
+          warn(`Dependency group includes form a cycle: ${[...names, names[0]!].join(" -> ")}`);
+        } else if (!visited.has(includeKey)) {
+          visit(included.name, included.entries, [...path, includeKey]);
+        }
+      }
+    };
+    visit(name, entriesOf(entries), [pythonNameKey(name)]);
+    expanded.set(name, specs);
+  }
+  return expanded;
 }
 
 /**
