@@ -21,7 +21,7 @@ export default defineConfig({
     },
   },
   fmt: {
-    ignorePatterns: ["test/__snapshots__/**/*.json"],
+    ignorePatterns: ["test/__snapshots__/**/*.json", "**/__fixtures__/**"],
   },
   staged: {
     "*": "vp check --fix",
