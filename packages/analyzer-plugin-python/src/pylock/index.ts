@@ -116,14 +116,17 @@ interface PyProject {
   };
   "dependency-groups"?: Record<string, unknown[]>; // PEP 735: specs or { include-group = "..." } tables
   tool?: {
-    hatch?: {
-      envs?: Record<string, HatchEnv>; // [tool.hatch.envs.<name>]
-    };
+    hatch?: HatchConfig;
     // ... possibly more tools besides Hatch that generate pylock.toml files
   };
 }
 
-/** [tool.hatch.envs.<name>] entry. */
+/** Hatch configuration: [tool.hatch] in pyproject.toml, or the root of hatch.toml. */
+interface HatchConfig {
+  envs?: Record<string, HatchEnv>; // [tool.hatch.envs.<name>] or [envs.<name>]
+}
+
+/** [tool.hatch.envs.<name>] entry in pyproject.toml, or [envs.<name>] entry in hatch.toml. */
 interface HatchEnv {
   template?: string;
   detached?: boolean;
@@ -177,12 +180,10 @@ export const extractor: Extractor<PythonOptions> = filesExtractor<PythonOptions>
 
     // Try to read pyproject.toml to get project info
     const pyprojectPath = join(dir, "pyproject.toml");
-    let pyproject: PyProject | null = null;
-    try {
-      pyproject = parseToml(await readTextFile(pyprojectPath)) as PyProject;
-    } catch {
-      // pyproject.toml doesn't exist or is unreadable
-    }
+    const pyproject = await readTomlFile<PyProject>(pyprojectPath);
+    const hatchToml = await readTomlFile<HatchConfig>(join(dir, "hatch.toml"));
+    // replace fields in pyproject.toml if present in hatch.toml (taking precedence)
+    const hatch: HatchConfig = { ...pyproject?.tool?.hatch, ...hatchToml };
 
     // Fallback to directory name if no project name found
     const projectName = pyproject?.project?.name || basename(dir) || "unknown";
@@ -336,11 +337,9 @@ export const extractor: Extractor<PythonOptions> = filesExtractor<PythonOptions>
         return Array.from(resolved);
       };
 
-      const envName = findHatchEnvName(lockfilePath, pyproject);
+      const envName = findHatchEnvName(lockfilePath, hatch.envs ?? {});
       // Effective config including inherited options, as Hatch installs it
-      const env = envName
-        ? resolveHatchEnv(pyproject?.tool?.hatch?.envs ?? {}, envName)
-        : undefined;
+      const env = envName ? resolveHatchEnv(hatch.envs ?? {}, envName) : undefined;
 
       // Project dependencies, unless the env doesn't install the project
       if (!env?.detached && pyproject?.project?.dependencies) {
@@ -393,14 +392,22 @@ export const extractor: Extractor<PythonOptions> = filesExtractor<PythonOptions>
   },
 });
 
+/** Parsed TOML file, or null if it doesn't exist or is unreadable. */
+async function readTomlFile<T>(path: string): Promise<T | null> {
+  try {
+    return parseToml(await readTextFile(path)) as T;
+  } catch {
+    return null;
+  }
+}
+
 /**
  * Map a lock file to its Hatch environment.
- * Either an explicit `lock-filename` is given in pyproject.toml and returned,
+ * Either an explicit `lock-filename` is given in the Hatch config and returned,
  * otherwise filenames pylock.toml return "default" and pylock.<env>.toml return <env>.
  */
-function findHatchEnvName(file: string, pyproject: PyProject | null): string | undefined {
+function findHatchEnvName(file: string, envs: Record<string, HatchEnv>): string | undefined {
   const fileName = basename(file);
-  const envs = pyproject?.tool?.hatch?.envs ?? {};
 
   for (const [name, env] of Object.entries(envs)) {
     if (env["lock-filename"] && basename(env["lock-filename"]) === fileName) {
