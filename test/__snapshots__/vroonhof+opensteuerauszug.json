@@ -1,0 +1,412 @@
+{
+  "packages": [
+    {
+      "purl": "pkg:pypi/annotated-doc@0.0.5",
+      "evidence": [
+        "pylock.toml#6"
+      ]
+    },
+    {
+      "purl": "pkg:pypi/annotated-types@0.8.0",
+      "evidence": [
+        "pylock.toml#13"
+      ]
+    },
+    {
+      "purl": "pkg:pypi/ast-serialize@0.13.1",
+      "evidence": [
+        "pylock.toml#20"
+      ]
+    },
+    {
+      "purl": "pkg:pypi/black@26.10.1",
+      "evidence": [
+        "pylock.toml#84"
+      ]
+    },
+    {
+      "purl": "pkg:pypi/certifi@2026.10.23",
+      "evidence": [
+        "pylock.toml#113"
+      ]
+    },
+    {
+      "purl": "pkg:pypi/charset-normalizer@3.5.2",
+      "evidence": [
+        "pylock.toml#120"
+      ]
+    },
+    {
+      "purl": "pkg:pypi/click@8.5.0",
+      "evidence": [
+        "pylock.toml#267"
+      ]
+    },
+    {
+      "purl": "pkg:pypi/colorama@0.4.6",
+      "evidence": [
+        "pylock.toml#274"
+      ]
+    },
+    {
+      "purl": "pkg:pypi/coverage@7.17.0",
+      "evidence": [
+        "pylock.toml#282"
+      ]
+    },
+    {
+      "purl": "pkg:pypi/defusedxml@0.7.1",
+      "evidence": [
+        "pylock.toml#408"
+      ]
+    },
+    {
+      "purl": "pkg:pypi/flake8-pyproject@1.2.4",
+      "evidence": [
+        "pylock.toml#422"
+      ]
+    },
+    {
+      "purl": "pkg:pypi/flake8@7.5.0",
+      "evidence": [
+        "pylock.toml#415"
+      ]
+    },
+    {
+      "purl": "pkg:pypi/freezegun@1.5.5",
+      "evidence": [
+        "pylock.toml#428"
+      ]
+    },
+    {
+      "purl": "pkg:pypi/holidays@0.107",
+      "evidence": [
+        "pylock.toml#435"
+      ]
+    },
+    {
+      "purl": "pkg:pypi/ibflex2@1.0.0+vroonhof.vendored",
+      "evidence": [
+        "pylock.toml#442"
+      ]
+    },
+    {
+      "purl": "pkg:pypi/idna@3.20",
+      "evidence": [
+        "pylock.toml#447"
+      ]
+    },
+    {
+      "purl": "pkg:pypi/iniconfig@2.3.1",
+      "evidence": [
+        "pylock.toml#454"
+      ]
+    },
+    {
+      "purl": "pkg:pypi/isort@9.0.2",
+      "evidence": [
+        "pylock.toml#461"
+      ]
+    },
+    {
+      "purl": "pkg:pypi/librt@0.16.0",
+      "evidence": [
+        "pylock.toml#501"
+      ]
+    },
+    {
+      "purl": "pkg:pypi/lxml@6.1.3",
+      "evidence": [
+        "pylock.toml#618"
+      ]
+    },
+    {
+      "purl": "pkg:pypi/markdown-it-py@4.2.0",
+      "evidence": [
+        "pylock.toml#757"
+      ]
+    },
+    {
+      "purl": "pkg:pypi/markdown@3.11.2",
+      "evidence": [
+        "pylock.toml#750"
+      ]
+    },
+    {
+      "purl": "pkg:pypi/mccabe@0.7.0",
+      "evidence": [
+        "pylock.toml#764"
+      ]
+    },
+    {
+      "purl": "pkg:pypi/mdurl@0.1.2",
+      "evidence": [
+        "pylock.toml#771"
+      ]
+    },
+    {
+      "purl": "pkg:pypi/mypy-extensions@1.1.0",
+      "evidence": [
+        "pylock.toml#831"
+      ]
+    },
+    {
+      "purl": "pkg:pypi/mypy@2.4.1",
+      "evidence": [
+        "pylock.toml#778"
+      ]
+    },
+    {
+      "purl": "pkg:pypi/numpy@2.4.6",
+      "evidence": [
+        "pylock.toml#838"
+      ]
+    },
+    {
+      "purl": "pkg:pypi/numpy@2.5.4",
+      "evidence": [
+        "pylock.toml#918"
+      ]
+    },
+    {
+      "purl": "pkg:pypi/opencv-python@5.0.0.93",
+      "evidence": [
+        "pylock.toml#992"
+      ]
+    },
+    {
+      "purl": "pkg:pypi/packaging@26.3",
+      "evidence": [
+        "pylock.toml#1012"
+      ]
+    },
+    {
+      "purl": "pkg:pypi/pathspec@1.1.1",
+      "evidence": [
+        "pylock.toml#1019"
+      ]
+    },
+    {
+      "purl": "pkg:pypi/pdf417decoder@1.0.8+jv",
+      "evidence": [
+        "pylock.toml#1026"
+      ]
+    },
+    {
+      "purl": "pkg:pypi/pdf417gen@0.1.dev153+g44ce800bf",
+      "evidence": [
+        "pylock.toml#1031"
+      ]
+    },
+    {
+      "purl": "pkg:pypi/pillow@13.0.0",
+      "evidence": [
+        "pylock.toml#1036"
+      ]
+    },
+    {
+      "purl": "pkg:pypi/pip@26.2.2",
+      "evidence": [
+        "pylock.toml#1126"
+      ]
+    },
+    {
+      "purl": "pkg:pypi/platformdirs@4.14.2",
+      "evidence": [
+        "pylock.toml#1133"
+      ]
+    },
+    {
+      "purl": "pkg:pypi/pluggy@1.7.0",
+      "evidence": [
+        "pylock.toml#1140"
+      ]
+    },
+    {
+      "purl": "pkg:pypi/pycodestyle@2.15.0",
+      "evidence": [
+        "pylock.toml#1147"
+      ]
+    },
+    {
+      "purl": "pkg:pypi/pydantic-core@2.50.2",
+      "evidence": [
+        "pylock.toml#1161"
+      ]
+    },
+    {
+      "purl": "pkg:pypi/pydantic-xml@2.22.0",
+      "evidence": [
+        "pylock.toml#1295"
+      ]
+    },
+    {
+      "purl": "pkg:pypi/pydantic@2.14.2",
+      "evidence": [
+        "pylock.toml#1154"
+      ]
+    },
+    {
+      "purl": "pkg:pypi/pyflakes@4.1.0",
+      "evidence": [
+        "pylock.toml#1302"
+      ]
+    },
+    {
+      "purl": "pkg:pypi/pygments@2.21.0",
+      "evidence": [
+        "pylock.toml#1309"
+      ]
+    },
+    {
+      "purl": "pkg:pypi/pypdf@6.21.4",
+      "evidence": [
+        "pylock.toml#1316"
+      ]
+    },
+    {
+      "purl": "pkg:pypi/pyrefly@1.4.0",
+      "evidence": [
+        "pylock.toml#1323"
+      ]
+    },
+    {
+      "purl": "pkg:pypi/pytest-cov@7.1.0",
+      "evidence": [
+        "pylock.toml#1349"
+      ]
+    },
+    {
+      "purl": "pkg:pypi/pytest@9.2.0",
+      "evidence": [
+        "pylock.toml#1342"
+      ]
+    },
+    {
+      "purl": "pkg:pypi/python-barcode@0.16.1",
+      "evidence": [
+        "pylock.toml#1356"
+      ]
+    },
+    {
+      "purl": "pkg:pypi/python-dateutil@2.9.0.post0",
+      "evidence": [
+        "pylock.toml#1363"
+      ]
+    },
+    {
+      "purl": "pkg:pypi/pytokens@0.4.1",
+      "evidence": [
+        "pylock.toml#1370"
+      ]
+    },
+    {
+      "purl": "pkg:pypi/reportlab@5.1.0",
+      "evidence": [
+        "pylock.toml#1404"
+      ]
+    },
+    {
+      "purl": "pkg:pypi/requests@2.34.2",
+      "evidence": [
+        "pylock.toml#1411"
+      ]
+    },
+    {
+      "purl": "pkg:pypi/rich@15.0.0",
+      "evidence": [
+        "pylock.toml#1418"
+      ]
+    },
+    {
+      "purl": "pkg:pypi/shellingham@1.5.4",
+      "evidence": [
+        "pylock.toml#1425"
+      ]
+    },
+    {
+      "purl": "pkg:pypi/six@1.17.0",
+      "evidence": [
+        "pylock.toml#1432"
+      ]
+    },
+    {
+      "purl": "pkg:pypi/tomli@2.5.0",
+      "evidence": [
+        "pylock.toml#1439"
+      ]
+    },
+    {
+      "purl": "pkg:pypi/typer@0.27.3",
+      "evidence": [
+        "pylock.toml#1511"
+      ]
+    },
+    {
+      "purl": "pkg:pypi/typing-extensions@4.16.0",
+      "evidence": [
+        "pylock.toml#1518"
+      ]
+    },
+    {
+      "purl": "pkg:pypi/typing-inspection@0.4.4",
+      "evidence": [
+        "pylock.toml#1525"
+      ]
+    },
+    {
+      "purl": "pkg:pypi/urllib3@2.8.0",
+      "evidence": [
+        "pylock.toml#1532"
+      ]
+    }
+  ],
+  "subprojects": [
+    {
+      "purl": "pkg:pypi/opensteuerauszug@0.1.0",
+      "definitionFile": "pyproject.toml",
+      "scopes": [
+        {
+          "scope": "dependencies",
+          "packages": [
+            "pkg:pypi/defusedxml@0.7.1",
+            "pkg:pypi/holidays@0.107",
+            "pkg:pypi/ibflex2@1.0.0+vroonhof.vendored",
+            "pkg:pypi/lxml@6.1.3",
+            "pkg:pypi/markdown@3.11.2",
+            "pkg:pypi/pdf417gen@0.1.dev153+g44ce800bf",
+            "pkg:pypi/pillow@13.0.0",
+            "pkg:pypi/platformdirs@4.14.2",
+            "pkg:pypi/pydantic-xml@2.22.0",
+            "pkg:pypi/pydantic@2.14.2",
+            "pkg:pypi/pypdf@6.21.4",
+            "pkg:pypi/python-barcode@0.16.1",
+            "pkg:pypi/reportlab@5.1.0",
+            "pkg:pypi/requests@2.34.2",
+            "pkg:pypi/rich@15.0.0",
+            "pkg:pypi/tomli@2.5.0",
+            "pkg:pypi/typer@0.27.3"
+          ]
+        },
+        {
+          "scope": "optional.dev",
+          "packages": [
+            "pkg:pypi/black@26.10.1",
+            "pkg:pypi/flake8-pyproject@1.2.4",
+            "pkg:pypi/flake8@7.5.0",
+            "pkg:pypi/freezegun@1.5.5",
+            "pkg:pypi/isort@9.0.2",
+            "pkg:pypi/mypy@2.4.1",
+            "pkg:pypi/pdf417decoder@1.0.8+jv",
+            "pkg:pypi/pip@26.2.2",
+            "pkg:pypi/pyrefly@1.4.0",
+            "pkg:pypi/pytest-cov@7.1.0",
+            "pkg:pypi/pytest@9.2.0"
+          ]
+        }
+      ]
+    }
+  ],
+  "relationships": [],
+  "issues": []
+}

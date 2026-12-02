@@ -1,0 +1,279 @@
+{
+  "packages": [
+    {
+      "purl": "pkg:pypi/ansi@0.3.7",
+      "evidence": [
+        "pylock.toml#8"
+      ]
+    },
+    {
+      "purl": "pkg:pypi/blinker@1.9.0",
+      "evidence": [
+        "pylock.toml#15"
+      ]
+    },
+    {
+      "purl": "pkg:pypi/certifi@2026.6.17",
+      "evidence": [
+        "pylock.toml#22"
+      ]
+    },
+    {
+      "purl": "pkg:pypi/cffi@2.1.0",
+      "evidence": [
+        "pylock.toml#29"
+      ]
+    },
+    {
+      "purl": "pkg:pypi/charset-normalizer@3.4.9",
+      "evidence": [
+        "pylock.toml#137"
+      ]
+    },
+    {
+      "purl": "pkg:pypi/click@8.4.2",
+      "evidence": [
+        "pylock.toml#224"
+      ]
+    },
+    {
+      "purl": "pkg:pypi/colorama@0.4.6",
+      "evidence": [
+        "pylock.toml#231"
+      ]
+    },
+    {
+      "purl": "pkg:pypi/colorlog@6.10.1",
+      "evidence": [
+        "pylock.toml#239"
+      ]
+    },
+    {
+      "purl": "pkg:pypi/cryptography@47.0.0",
+      "evidence": [
+        "pylock.toml#246"
+      ]
+    },
+    {
+      "purl": "pkg:pypi/daemonize@2.5.0",
+      "evidence": [
+        "pylock.toml#302"
+      ]
+    },
+    {
+      "purl": "pkg:pypi/deepmerge@2.0",
+      "evidence": [
+        "pylock.toml#310"
+      ]
+    },
+    {
+      "purl": "pkg:pypi/dulwich@1.2.10",
+      "evidence": [
+        "pylock.toml#317"
+      ]
+    },
+    {
+      "purl": "pkg:pypi/errbot",
+      "evidence": [
+        "tests/assets/requirements_already_there.txt#1"
+      ]
+    },
+    {
+      "purl": "pkg:pypi/flask@3.1.3",
+      "evidence": [
+        "pylock.toml#370"
+      ]
+    },
+    {
+      "purl": "pkg:pypi/hypchat",
+      "evidence": [
+        "docs/requirements.txt#4"
+      ]
+    },
+    {
+      "purl": "pkg:pypi/idna@3.18",
+      "evidence": [
+        "pylock.toml#377"
+      ]
+    },
+    {
+      "purl": "pkg:pypi/impossible-requirement",
+      "evidence": [
+        "tests/assets/requirements_never_there.txt#1"
+      ]
+    },
+    {
+      "purl": "pkg:pypi/irc",
+      "evidence": [
+        "docs/requirements.txt#5"
+      ]
+    },
+    {
+      "purl": "pkg:pypi/itsdangerous@2.2.0",
+      "evidence": [
+        "pylock.toml#384"
+      ]
+    },
+    {
+      "purl": "pkg:pypi/jinja2@3.1.6",
+      "evidence": [
+        "pylock.toml#391"
+      ]
+    },
+    {
+      "purl": "pkg:pypi/markdown@3.10.2",
+      "evidence": [
+        "pylock.toml#398"
+      ]
+    },
+    {
+      "purl": "pkg:pypi/markupsafe@3.0.3",
+      "evidence": [
+        "pylock.toml#405"
+      ]
+    },
+    {
+      "purl": "pkg:pypi/pycparser@3.0",
+      "evidence": [
+        "pylock.toml#490"
+      ]
+    },
+    {
+      "purl": "pkg:pypi/pygments-markdown-lexer@0.1.0.dev39",
+      "evidence": [
+        "pylock.toml#505"
+      ]
+    },
+    {
+      "purl": "pkg:pypi/pygments@2.20.0",
+      "evidence": [
+        "pylock.toml#498"
+      ]
+    },
+    {
+      "purl": "pkg:pypi/pyopenssl@26.1.0",
+      "evidence": [
+        "pylock.toml#511"
+      ]
+    },
+    {
+      "purl": "pkg:pypi/pytest",
+      "evidence": [
+        "docs/requirements.txt#6"
+      ]
+    },
+    {
+      "purl": "pkg:pypi/python-telegram-bot",
+      "evidence": [
+        "docs/requirements.txt#7"
+      ]
+    },
+    {
+      "purl": "pkg:pypi/requests@2.32.5",
+      "evidence": [
+        "pylock.toml#518"
+      ]
+    },
+    {
+      "purl": "pkg:pypi/setuptools@83.0.0",
+      "evidence": [
+        "pylock.toml#525"
+      ]
+    },
+    {
+      "purl": "pkg:pypi/slixmpp",
+      "evidence": [
+        "docs/requirements.txt#8"
+      ]
+    },
+    {
+      "purl": "pkg:pypi/sphinx",
+      "evidence": [
+        "docs/requirements.txt#1"
+      ]
+    },
+    {
+      "purl": "pkg:pypi/typing-extensions@4.16.0",
+      "evidence": [
+        "pylock.toml#532"
+      ]
+    },
+    {
+      "purl": "pkg:pypi/urllib3@2.7.0",
+      "evidence": [
+        "pylock.toml#540"
+      ]
+    },
+    {
+      "purl": "pkg:pypi/werkzeug@3.1.8",
+      "evidence": [
+        "pylock.toml#547"
+      ]
+    }
+  ],
+  "subprojects": [
+    {
+      "purl": "pkg:pypi/errbot",
+      "definitionFile": "pyproject.toml",
+      "scopes": [
+        {
+          "scope": "dependencies",
+          "packages": [
+            "pkg:pypi/ansi@0.3.7",
+            "pkg:pypi/colorlog@6.10.1",
+            "pkg:pypi/daemonize@2.5.0",
+            "pkg:pypi/deepmerge@2.0",
+            "pkg:pypi/dulwich@1.2.10",
+            "pkg:pypi/flask@3.1.3",
+            "pkg:pypi/jinja2@3.1.6",
+            "pkg:pypi/markdown@3.10.2",
+            "pkg:pypi/pygments-markdown-lexer@0.1.0.dev39",
+            "pkg:pypi/pygments@2.20.0",
+            "pkg:pypi/pyopenssl@26.1.0",
+            "pkg:pypi/requests@2.32.5",
+            "pkg:pypi/setuptools@83.0.0"
+          ]
+        },
+        {
+          "scope": "optional.test",
+          "packages": [
+            "pkg:pypi/requests@2.32.5"
+          ]
+        }
+      ]
+    }
+  ],
+  "relationships": [],
+  "issues": [
+    {
+      "code": "requirementstxt.unresolved_dependencies",
+      "severity": "WARNING",
+      "message": "requirements.txt dependencies are unresolved and emitted as versionless PyPI PURLs. Use a lockfile for resolved versions and transitive relationships.",
+      "file": "docs/requirements.txt"
+    },
+    {
+      "code": "requirementstxt.unresolved_dependencies",
+      "severity": "WARNING",
+      "message": "requirements.txt dependencies are unresolved and emitted as versionless PyPI PURLs. Use a lockfile for resolved versions and transitive relationships.",
+      "file": "tests/assets/requirements_already_there.txt"
+    },
+    {
+      "code": "requirementstxt.unresolved_dependencies",
+      "severity": "WARNING",
+      "message": "requirements.txt dependencies are unresolved and emitted as versionless PyPI PURLs. Use a lockfile for resolved versions and transitive relationships.",
+      "file": "tests/assets/requirements_never_there.txt"
+    },
+    {
+      "code": "requirementstxt.unsupported_editable_dependency_declaration",
+      "severity": "WARNING",
+      "message": "Unsupported editable requirements.txt dependency declaration was not emitted: -e .",
+      "file": "docs/requirements.txt#3"
+    },
+    {
+      "code": "requirementstxt.unsupported_editable_dependency_declaration",
+      "severity": "WARNING",
+      "message": "Unsupported editable requirements.txt dependency declaration was not emitted: -e .",
+      "file": "requirements.txt#1"
+    }
+  ]
+}

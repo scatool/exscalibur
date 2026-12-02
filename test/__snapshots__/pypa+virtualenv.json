@@ -1,0 +1,2151 @@
+{
+  "packages": [
+    {
+      "purl": "pkg:pypi/accessible-pygments@0.0.5",
+      "evidence": [
+        "pylock.toml#36"
+      ]
+    },
+    {
+      "purl": "pkg:pypi/alabaster@1.0.0",
+      "evidence": [
+        "pylock.toml#64"
+      ]
+    },
+    {
+      "purl": "pkg:pypi/annotated-types@0.8.0",
+      "evidence": [
+        "pylock.toml#89"
+      ]
+    },
+    {
+      "purl": "pkg:pypi/atheris",
+      "evidence": [
+        ".oss-scanner/requirements.txt#3"
+      ]
+    },
+    {
+      "purl": "pkg:pypi/attrs@26.1.0",
+      "evidence": [
+        "pylock.toml#114"
+      ]
+    },
+    {
+      "purl": "pkg:pypi/babel@2.18.0",
+      "evidence": [
+        "pylock.toml#139"
+      ]
+    },
+    {
+      "purl": "pkg:pypi/beartype@0.23.1",
+      "evidence": [
+        "pylock.toml#164"
+      ]
+    },
+    {
+      "purl": "pkg:pypi/beautifulsoup4@4.15.0",
+      "evidence": [
+        "pylock.toml#189"
+      ]
+    },
+    {
+      "purl": "pkg:pypi/black@26.10.1",
+      "evidence": [
+        "pylock.toml#218"
+      ]
+    },
+    {
+      "purl": "pkg:pypi/boolean-py@5.0",
+      "evidence": [
+        "pylock.toml#251"
+      ]
+    },
+    {
+      "purl": "pkg:pypi/build@1.6.1",
+      "evidence": [
+        "pylock.toml#275"
+      ]
+    },
+    {
+      "purl": "pkg:pypi/cachetools@8.0.2",
+      "evidence": [
+        "pylock.toml#305"
+      ]
+    },
+    {
+      "purl": "pkg:pypi/certifi@2026.11.20",
+      "evidence": [
+        "pylock.toml#330"
+      ]
+    },
+    {
+      "purl": "pkg:pypi/cffi@2.1.1",
+      "evidence": [
+        "pylock.toml#355"
+      ]
+    },
+    {
+      "purl": "pkg:pypi/cfgv@3.5.0",
+      "evidence": [
+        "pylock.toml#392"
+      ]
+    },
+    {
+      "purl": "pkg:pypi/charset-normalizer@3.5.2",
+      "evidence": [
+        "pylock.toml#417"
+      ]
+    },
+    {
+      "purl": "pkg:pypi/check-sdist@1.6.0",
+      "evidence": [
+        "pylock.toml#478"
+      ]
+    },
+    {
+      "purl": "pkg:pypi/check-wheel-contents@0.6.3",
+      "evidence": [
+        "pylock.toml#507"
+      ]
+    },
+    {
+      "purl": "pkg:pypi/click@8.5.1",
+      "evidence": [
+        "pylock.toml#539"
+      ]
+    },
+    {
+      "purl": "pkg:pypi/colorama",
+      "evidence": [
+        ".oss-scanner/requirements.txt#8"
+      ]
+    },
+    {
+      "purl": "pkg:pypi/colorama@0.4.6",
+      "evidence": [
+        "pylock.toml#564"
+      ]
+    },
+    {
+      "purl": "pkg:pypi/covdefaults",
+      "evidence": [
+        ".oss-scanner/requirements.txt#12"
+      ]
+    },
+    {
+      "purl": "pkg:pypi/covdefaults@2.3.0",
+      "evidence": [
+        "pylock.toml#589"
+      ]
+    },
+    {
+      "purl": "pkg:pypi/coverage",
+      "evidence": [
+        ".oss-scanner/requirements.txt#18"
+      ]
+    },
+    {
+      "purl": "pkg:pypi/coverage-enable-subprocess",
+      "evidence": [
+        ".oss-scanner/requirements.txt#143"
+      ]
+    },
+    {
+      "purl": "pkg:pypi/coverage-enable-subprocess@1.0",
+      "evidence": [
+        "pylock.toml#660"
+      ]
+    },
+    {
+      "purl": "pkg:pypi/coverage@7.17.4",
+      "evidence": [
+        "pylock.toml#617"
+      ]
+    },
+    {
+      "purl": "pkg:pypi/cryptography@50.0.2",
+      "evidence": [
+        "pylock.toml#687"
+      ]
+    },
+    {
+      "purl": "pkg:pypi/cython@3.3.1",
+      "evidence": [
+        "pylock.toml#814"
+      ]
+    },
+    {
+      "purl": "pkg:pypi/distlib",
+      "evidence": [
+        ".oss-scanner/requirements.txt#149"
+      ]
+    },
+    {
+      "purl": "pkg:pypi/distlib@0.4.4",
+      "evidence": [
+        "pylock.toml#857",
+        "pylock.zipapp.toml#126"
+      ]
+    },
+    {
+      "purl": "pkg:pypi/dnspython@2.9.2",
+      "evidence": [
+        "pylock.toml#881"
+      ]
+    },
+    {
+      "purl": "pkg:pypi/docstrfmt@2.2.1",
+      "evidence": [
+        "pylock.toml#906"
+      ]
+    },
+    {
+      "purl": "pkg:pypi/docutils-stubs@0.0.22",
+      "evidence": [
+        "pylock.toml#969"
+      ]
+    },
+    {
+      "purl": "pkg:pypi/docutils@0.23",
+      "evidence": [
+        "pylock.toml#944"
+      ]
+    },
+    {
+      "purl": "pkg:pypi/email-validator@2.4.0",
+      "evidence": [
+        "pylock.toml#997"
+      ]
+    },
+    {
+      "purl": "pkg:pypi/execnet",
+      "evidence": [
+        ".oss-scanner/requirements.txt#153"
+      ]
+    },
+    {
+      "purl": "pkg:pypi/execnet@2.1.2",
+      "evidence": [
+        "pylock.toml#1026"
+      ]
+    },
+    {
+      "purl": "pkg:pypi/filelock",
+      "evidence": [
+        ".oss-scanner/requirements.txt#157"
+      ]
+    },
+    {
+      "purl": "pkg:pypi/filelock@3.19.1",
+      "evidence": [
+        "pylock.zipapp.toml#150"
+      ]
+    },
+    {
+      "purl": "pkg:pypi/filelock@4.1.0",
+      "evidence": [
+        "pylock.zipapp.toml#175"
+      ]
+    },
+    {
+      "purl": "pkg:pypi/filelock@4.2.12",
+      "evidence": [
+        "pylock.toml#1051"
+      ]
+    },
+    {
+      "purl": "pkg:pypi/freezegun",
+      "evidence": [
+        ".oss-scanner/requirements.txt#163"
+      ]
+    },
+    {
+      "purl": "pkg:pypi/freezegun@1.5.5",
+      "evidence": [
+        "pylock.toml#1076"
+      ]
+    },
+    {
+      "purl": "pkg:pypi/furo@2025.12.19",
+      "evidence": [
+        "pylock.toml#1104"
+      ]
+    },
+    {
+      "purl": "pkg:pypi/gitdb@4.0.12",
+      "evidence": [
+        "pylock.toml#1136"
+      ]
+    },
+    {
+      "purl": "pkg:pypi/gitpython@3.2.1",
+      "evidence": [
+        "pylock.toml#1164"
+      ]
+    },
+    {
+      "purl": "pkg:pypi/hatch-fancy-pypi-readme@25.1.0",
+      "evidence": [
+        "pylock.toml#1192"
+      ]
+    },
+    {
+      "purl": "pkg:pypi/hatch-vcs@0.5.0",
+      "evidence": [
+        "pylock.toml#1220"
+      ]
+    },
+    {
+      "purl": "pkg:pypi/hatchling@1.33.0",
+      "evidence": [
+        "pylock.toml#1249"
+      ]
+    },
+    {
+      "purl": "pkg:pypi/hypothesis",
+      "evidence": [
+        ".oss-scanner/requirements.txt#167"
+      ]
+    },
+    {
+      "purl": "pkg:pypi/hypothesis@6.170.17",
+      "evidence": [
+        "pylock.toml#1281"
+      ]
+    },
+    {
+      "purl": "pkg:pypi/id@1.6.1",
+      "evidence": [
+        "pylock.toml#1336"
+      ]
+    },
+    {
+      "purl": "pkg:pypi/identify@2.6.20",
+      "evidence": [
+        "pylock.toml#1364"
+      ]
+    },
+    {
+      "purl": "pkg:pypi/idna@3.20",
+      "evidence": [
+        "pylock.toml#1389"
+      ]
+    },
+    {
+      "purl": "pkg:pypi/imagesize@2.0.1",
+      "evidence": [
+        "pylock.toml#1414"
+      ]
+    },
+    {
+      "purl": "pkg:pypi/iniconfig",
+      "evidence": [
+        ".oss-scanner/requirements.txt#252"
+      ]
+    },
+    {
+      "purl": "pkg:pypi/iniconfig@2.3.1",
+      "evidence": [
+        "pylock.toml#1439"
+      ]
+    },
+    {
+      "purl": "pkg:pypi/installer@1.1.0",
+      "evidence": [
+        "pylock.toml#1464"
+      ]
+    },
+    {
+      "purl": "pkg:pypi/jaraco-classes@3.4.0",
+      "evidence": [
+        "pylock.toml#1489"
+      ]
+    },
+    {
+      "purl": "pkg:pypi/jaraco-context@6.1.2",
+      "evidence": [
+        "pylock.toml#1517"
+      ]
+    },
+    {
+      "purl": "pkg:pypi/jaraco-functools@4.6.0",
+      "evidence": [
+        "pylock.toml#1542"
+      ]
+    },
+    {
+      "purl": "pkg:pypi/jeepney@0.9.0",
+      "evidence": [
+        "pylock.toml#1570"
+      ]
+    },
+    {
+      "purl": "pkg:pypi/jinja2@3.1.6",
+      "evidence": [
+        "pylock.toml#1595"
+      ]
+    },
+    {
+      "purl": "pkg:pypi/jsonschema-rs@0.61.2",
+      "evidence": [
+        "pylock.toml#1623"
+      ]
+    },
+    {
+      "purl": "pkg:pypi/keyring@25.7.0",
+      "evidence": [
+        "pylock.toml#1657"
+      ]
+    },
+    {
+      "purl": "pkg:pypi/libcst@1.9.0",
+      "evidence": [
+        "pylock.toml#1690"
+      ]
+    },
+    {
+      "purl": "pkg:pypi/license-expression@30.4.4",
+      "evidence": [
+        "pylock.toml#1727"
+      ]
+    },
+    {
+      "purl": "pkg:pypi/markdown-it-py@4.3.0",
+      "evidence": [
+        "pylock.toml#1755"
+      ]
+    },
+    {
+      "purl": "pkg:pypi/markupsafe@3.0.4",
+      "evidence": [
+        "pylock.toml#1783"
+      ]
+    },
+    {
+      "purl": "pkg:pypi/mdformat-gfm@1.0.0",
+      "evidence": [
+        "pylock.toml#1845"
+      ]
+    },
+    {
+      "purl": "pkg:pypi/mdformat@1.0.0",
+      "evidence": [
+        "pylock.toml#1817"
+      ]
+    },
+    {
+      "purl": "pkg:pypi/mdit-py-plugins@0.7.0",
+      "evidence": [
+        "pylock.toml#1876"
+      ]
+    },
+    {
+      "purl": "pkg:pypi/mdurl@0.1.2",
+      "evidence": [
+        "pylock.toml#1904"
+      ]
+    },
+    {
+      "purl": "pkg:pypi/more-itertools@11.2.1",
+      "evidence": [
+        "pylock.toml#1929"
+      ]
+    },
+    {
+      "purl": "pkg:pypi/mypy-extensions@1.2.0",
+      "evidence": [
+        "pylock.toml#1954"
+      ]
+    },
+    {
+      "purl": "pkg:pypi/nh3@0.3.8",
+      "evidence": [
+        "pylock.toml#1979"
+      ]
+    },
+    {
+      "purl": "pkg:pypi/nodeenv@1.12.0",
+      "evidence": [
+        "pylock.toml#2013"
+      ]
+    },
+    {
+      "purl": "pkg:pypi/packageurl-python@0.17.6",
+      "evidence": [
+        "pylock.toml#2038"
+      ]
+    },
+    {
+      "purl": "pkg:pypi/packaging",
+      "evidence": [
+        ".oss-scanner/requirements.txt#256"
+      ]
+    },
+    {
+      "purl": "pkg:pypi/packaging@26.3",
+      "evidence": [
+        "pylock.toml#2063",
+        "pylock.zipapp.toml#200"
+      ]
+    },
+    {
+      "purl": "pkg:pypi/pathspec@1.1.1",
+      "evidence": [
+        "pylock.toml#2088"
+      ]
+    },
+    {
+      "purl": "pkg:pypi/pip",
+      "evidence": [
+        ".oss-scanner/requirements.txt#264"
+      ]
+    },
+    {
+      "purl": "pkg:pypi/platformdirs",
+      "evidence": [
+        ".oss-scanner/requirements.txt#267"
+      ]
+    },
+    {
+      "purl": "pkg:pypi/platformdirs@4.14.8",
+      "evidence": [
+        "pylock.toml#2113"
+      ]
+    },
+    {
+      "purl": "pkg:pypi/platformdirs@4.4.0",
+      "evidence": [
+        "pylock.zipapp.toml#225"
+      ]
+    },
+    {
+      "purl": "pkg:pypi/pluggy",
+      "evidence": [
+        ".oss-scanner/requirements.txt#271"
+      ]
+    },
+    {
+      "purl": "pkg:pypi/pluggy@1.7.0",
+      "evidence": [
+        "pylock.toml#2138"
+      ]
+    },
+    {
+      "purl": "pkg:pypi/ply@3.11",
+      "evidence": [
+        "pylock.toml#2163"
+      ]
+    },
+    {
+      "purl": "pkg:pypi/pre-commit-uv@4.4.3",
+      "evidence": [
+        "pylock.toml#2219"
+      ]
+    },
+    {
+      "purl": "pkg:pypi/pre-commit@4.7.0",
+      "evidence": [
+        "pylock.toml#2187"
+      ]
+    },
+    {
+      "purl": "pkg:pypi/prek@0.5.11",
+      "evidence": [
+        "pylock.toml#2248"
+      ]
+    },
+    {
+      "purl": "pkg:pypi/pycparser@3.12",
+      "evidence": [
+        "pylock.toml#2282"
+      ]
+    },
+    {
+      "purl": "pkg:pypi/pydantic-core@2.50.5",
+      "evidence": [
+        "pylock.toml#2339"
+      ]
+    },
+    {
+      "purl": "pkg:pypi/pydantic@2.14.4",
+      "evidence": [
+        "pylock.toml#2307"
+      ]
+    },
+    {
+      "purl": "pkg:pypi/pygments",
+      "evidence": [
+        ".oss-scanner/requirements.txt#275"
+      ]
+    },
+    {
+      "purl": "pkg:pypi/pygments@2.21.0",
+      "evidence": [
+        "pylock.toml#2376"
+      ]
+    },
+    {
+      "purl": "pkg:pypi/pyjwt@2.15.1",
+      "evidence": [
+        "pylock.toml#2401"
+      ]
+    },
+    {
+      "purl": "pkg:pypi/pyparsing@3.3.3",
+      "evidence": [
+        "pylock.toml#2426"
+      ]
+    },
+    {
+      "purl": "pkg:pypi/pypi-attestations@0.0.31",
+      "evidence": [
+        "pylock.toml#2451"
+      ]
+    },
+    {
+      "purl": "pkg:pypi/pyproject-api@1.12.6",
+      "evidence": [
+        "pylock.toml#2485"
+      ]
+    },
+    {
+      "purl": "pkg:pypi/pyproject-hooks@1.3.3",
+      "evidence": [
+        "pylock.toml#2513"
+      ]
+    },
+    {
+      "purl": "pkg:pypi/pytest",
+      "evidence": [
+        ".oss-scanner/requirements.txt#279"
+      ]
+    },
+    {
+      "purl": "pkg:pypi/pytest-env",
+      "evidence": [
+        ".oss-scanner/requirements.txt#291"
+      ]
+    },
+    {
+      "purl": "pkg:pypi/pytest-env@1.8.7",
+      "evidence": [
+        "pylock.toml#2570"
+      ]
+    },
+    {
+      "purl": "pkg:pypi/pytest-freezer",
+      "evidence": [
+        ".oss-scanner/requirements.txt#297"
+      ]
+    },
+    {
+      "purl": "pkg:pypi/pytest-freezer@0.4.9",
+      "evidence": [
+        "pylock.toml#2599"
+      ]
+    },
+    {
+      "purl": "pkg:pypi/pytest-mock",
+      "evidence": [
+        ".oss-scanner/requirements.txt#303"
+      ]
+    },
+    {
+      "purl": "pkg:pypi/pytest-mock@3.17.0",
+      "evidence": [
+        "pylock.toml#2628"
+      ]
+    },
+    {
+      "purl": "pkg:pypi/pytest-randomly",
+      "evidence": [
+        ".oss-scanner/requirements.txt#309"
+      ]
+    },
+    {
+      "purl": "pkg:pypi/pytest-randomly@5.1.0",
+      "evidence": [
+        "pylock.toml#2656"
+      ]
+    },
+    {
+      "purl": "pkg:pypi/pytest-timeout",
+      "evidence": [
+        ".oss-scanner/requirements.txt#315"
+      ]
+    },
+    {
+      "purl": "pkg:pypi/pytest-timeout@2.4.0",
+      "evidence": [
+        "pylock.toml#2684"
+      ]
+    },
+    {
+      "purl": "pkg:pypi/pytest-xdist",
+      "evidence": [
+        ".oss-scanner/requirements.txt#321"
+      ]
+    },
+    {
+      "purl": "pkg:pypi/pytest-xdist@3.8.0",
+      "evidence": [
+        "pylock.toml#2712"
+      ]
+    },
+    {
+      "purl": "pkg:pypi/pytest@9.2.0",
+      "evidence": [
+        "pylock.toml#2538"
+      ]
+    },
+    {
+      "purl": "pkg:pypi/python-dateutil",
+      "evidence": [
+        ".oss-scanner/requirements.txt#327"
+      ]
+    },
+    {
+      "purl": "pkg:pypi/python-dateutil@4.0.0",
+      "evidence": [
+        "pylock.toml#2741"
+      ]
+    },
+    {
+      "purl": "pkg:pypi/python-discovery",
+      "evidence": [
+        ".oss-scanner/requirements.txt#331"
+      ]
+    },
+    {
+      "purl": "pkg:pypi/python-discovery@1.9.6",
+      "evidence": [
+        "pylock.toml#2769",
+        "pylock.zipapp.toml#250"
+      ]
+    },
+    {
+      "purl": "pkg:pypi/python-dotenv",
+      "evidence": [
+        ".oss-scanner/requirements.txt#335"
+      ]
+    },
+    {
+      "purl": "pkg:pypi/python-dotenv@1.2.4",
+      "evidence": [
+        "pylock.toml#2797"
+      ]
+    },
+    {
+      "purl": "pkg:pypi/python-sbom@0.5.0",
+      "evidence": [
+        "pylock.toml#2822"
+      ]
+    },
+    {
+      "purl": "pkg:pypi/pytokens@0.4.1",
+      "evidence": [
+        "pylock.toml#2857"
+      ]
+    },
+    {
+      "purl": "pkg:pypi/pywin32-ctypes@0.2.3",
+      "evidence": [
+        "pylock.toml#2882"
+      ]
+    },
+    {
+      "purl": "pkg:pypi/pyyaml@6.0.4",
+      "evidence": [
+        "pylock.toml#2907"
+      ]
+    },
+    {
+      "purl": "pkg:pypi/rdflib@7.6.0",
+      "evidence": [
+        "pylock.toml#2941"
+      ]
+    },
+    {
+      "purl": "pkg:pypi/readme-renderer@46.0",
+      "evidence": [
+        "pylock.toml#2969"
+      ]
+    },
+    {
+      "purl": "pkg:pypi/release-creator@4.4.0",
+      "evidence": [
+        "pylock.toml#2999"
+      ]
+    },
+    {
+      "purl": "pkg:pypi/requests-toolbelt@1.0.0",
+      "evidence": [
+        "pylock.toml#3063"
+      ]
+    },
+    {
+      "purl": "pkg:pypi/requests@2.34.2",
+      "evidence": [
+        "pylock.toml#3032"
+      ]
+    },
+    {
+      "purl": "pkg:pypi/rfc3161-client@1.0.9",
+      "evidence": [
+        "pylock.toml#3091"
+      ]
+    },
+    {
+      "purl": "pkg:pypi/rfc3986@2.0.0",
+      "evidence": [
+        "pylock.toml#3128"
+      ]
+    },
+    {
+      "purl": "pkg:pypi/rfc8785@0.1.4",
+      "evidence": [
+        "pylock.toml#3153"
+      ]
+    },
+    {
+      "purl": "pkg:pypi/rich@15.0.0",
+      "evidence": [
+        "pylock.toml#3178"
+      ]
+    },
+    {
+      "purl": "pkg:pypi/roman-numerals@4.1.0",
+      "evidence": [
+        "pylock.toml#3232"
+      ]
+    },
+    {
+      "purl": "pkg:pypi/roman@5.2",
+      "evidence": [
+        "pylock.toml#3207"
+      ]
+    },
+    {
+      "purl": "pkg:pypi/ruff@0.17.6",
+      "evidence": [
+        "pylock.toml#3257"
+      ]
+    },
+    {
+      "purl": "pkg:pypi/secretstorage@3.5.0",
+      "evidence": [
+        "pylock.toml#3291"
+      ]
+    },
+    {
+      "purl": "pkg:pypi/securesystemslib@1.6.0",
+      "evidence": [
+        "pylock.toml#3320"
+      ]
+    },
+    {
+      "purl": "pkg:pypi/semantic-version@2.10.0",
+      "evidence": [
+        "pylock.toml#3345"
+      ]
+    },
+    {
+      "purl": "pkg:pypi/setuptools",
+      "evidence": [
+        ".oss-scanner/requirements.txt#339"
+      ]
+    },
+    {
+      "purl": "pkg:pypi/setuptools-scm@10.3.4",
+      "evidence": [
+        "pylock.toml#3395"
+      ]
+    },
+    {
+      "purl": "pkg:pypi/setuptools@84.2.1",
+      "evidence": [
+        "pylock.toml#3370"
+      ]
+    },
+    {
+      "purl": "pkg:pypi/sigstore-models@0.0.6",
+      "evidence": [
+        "pylock.toml#3464"
+      ]
+    },
+    {
+      "purl": "pkg:pypi/sigstore-rekor-types@0.0.18",
+      "evidence": [
+        "pylock.toml#3493"
+      ]
+    },
+    {
+      "purl": "pkg:pypi/sigstore@4.5.1",
+      "evidence": [
+        "pylock.toml#3425"
+      ]
+    },
+    {
+      "purl": "pkg:pypi/six",
+      "evidence": [
+        ".oss-scanner/requirements.txt#345"
+      ]
+    },
+    {
+      "purl": "pkg:pypi/smmap@5.0.3",
+      "evidence": [
+        "pylock.toml#3521"
+      ]
+    },
+    {
+      "purl": "pkg:pypi/snowballstemmer@3.1.1",
+      "evidence": [
+        "pylock.toml#3546"
+      ]
+    },
+    {
+      "purl": "pkg:pypi/sortedcontainers",
+      "evidence": [
+        ".oss-scanner/requirements.txt#349"
+      ]
+    },
+    {
+      "purl": "pkg:pypi/sortedcontainers@2.4.0",
+      "evidence": [
+        "pylock.toml#3571"
+      ]
+    },
+    {
+      "purl": "pkg:pypi/soupsieve@4.1.3",
+      "evidence": [
+        "pylock.toml#3595"
+      ]
+    },
+    {
+      "purl": "pkg:pypi/spdx-tools@0.8.5",
+      "evidence": [
+        "pylock.toml#3620"
+      ]
+    },
+    {
+      "purl": "pkg:pypi/sphinx-argparse@0.6.1",
+      "evidence": [
+        "pylock.toml#3700"
+      ]
+    },
+    {
+      "purl": "pkg:pypi/sphinx-autodoc-typehints@3.17.6",
+      "evidence": [
+        "pylock.toml#3729"
+      ]
+    },
+    {
+      "purl": "pkg:pypi/sphinx-basic-ng@1.0.0b2",
+      "evidence": [
+        "pylock.toml#3759"
+      ]
+    },
+    {
+      "purl": "pkg:pypi/sphinx-copybutton@0.5.2",
+      "evidence": [
+        "pylock.toml#3787"
+      ]
+    },
+    {
+      "purl": "pkg:pypi/sphinx-inline-tabs@2025.12.21.14",
+      "evidence": [
+        "pylock.toml#3815"
+      ]
+    },
+    {
+      "purl": "pkg:pypi/sphinx-llm@1.0.0",
+      "evidence": [
+        "pylock.toml#3843"
+      ]
+    },
+    {
+      "purl": "pkg:pypi/sphinx-markdown-builder@0.6.11",
+      "evidence": [
+        "pylock.toml#3872"
+      ]
+    },
+    {
+      "purl": "pkg:pypi/sphinx@9.2.0",
+      "evidence": [
+        "pylock.toml#3656"
+      ]
+    },
+    {
+      "purl": "pkg:pypi/sphinxcontrib-applehelp@2.0.0",
+      "evidence": [
+        "pylock.toml#3902"
+      ]
+    },
+    {
+      "purl": "pkg:pypi/sphinxcontrib-devhelp@2.0.0",
+      "evidence": [
+        "pylock.toml#3927"
+      ]
+    },
+    {
+      "purl": "pkg:pypi/sphinxcontrib-htmlhelp@2.1.0",
+      "evidence": [
+        "pylock.toml#3952"
+      ]
+    },
+    {
+      "purl": "pkg:pypi/sphinxcontrib-jsmath@2.0.0",
+      "evidence": [
+        "pylock.toml#3977"
+      ]
+    },
+    {
+      "purl": "pkg:pypi/sphinxcontrib-mermaid@2.1.1",
+      "evidence": [
+        "pylock.toml#4002"
+      ]
+    },
+    {
+      "purl": "pkg:pypi/sphinxcontrib-qthelp@2.0.0",
+      "evidence": [
+        "pylock.toml#4032"
+      ]
+    },
+    {
+      "purl": "pkg:pypi/sphinxcontrib-serializinghtml@2.0.0",
+      "evidence": [
+        "pylock.toml#4057"
+      ]
+    },
+    {
+      "purl": "pkg:pypi/sphinxcontrib-towncrier@0.5.0a0",
+      "evidence": [
+        "pylock.toml#4082"
+      ]
+    },
+    {
+      "purl": "pkg:pypi/tabulate@0.10.0",
+      "evidence": [
+        "pylock.toml#4111"
+      ]
+    },
+    {
+      "purl": "pkg:pypi/time-machine",
+      "evidence": [
+        ".oss-scanner/requirements.txt#353"
+      ]
+    },
+    {
+      "purl": "pkg:pypi/time-machine@3.6.0",
+      "evidence": [
+        "pylock.toml#4136"
+      ]
+    },
+    {
+      "purl": "pkg:pypi/tomli-w@1.2.0",
+      "evidence": [
+        "pylock.toml#4170"
+      ]
+    },
+    {
+      "purl": "pkg:pypi/tomlkit@0.15.2",
+      "evidence": [
+        "pylock.toml#4195"
+      ]
+    },
+    {
+      "purl": "pkg:pypi/towncrier@26.9.0",
+      "evidence": [
+        "pylock.toml#4220"
+      ]
+    },
+    {
+      "purl": "pkg:pypi/tox-uv-bare@1.37.9",
+      "evidence": [
+        "pylock.toml#4306"
+      ]
+    },
+    {
+      "purl": "pkg:pypi/tox-uv@1.37.9",
+      "evidence": [
+        "pylock.toml#4286"
+      ]
+    },
+    {
+      "purl": "pkg:pypi/tox@4.67.15",
+      "evidence": [
+        "pylock.toml#4249"
+      ]
+    },
+    {
+      "purl": "pkg:pypi/trove-classifiers@2026.9.21.13",
+      "evidence": [
+        "pylock.toml#4335"
+      ]
+    },
+    {
+      "purl": "pkg:pypi/tuf@7.0.1",
+      "evidence": [
+        "pylock.toml#4359"
+      ]
+    },
+    {
+      "purl": "pkg:pypi/twine@7.0.0",
+      "evidence": [
+        "pylock.toml#4388"
+      ]
+    },
+    {
+      "purl": "pkg:pypi/ty@0.0.107",
+      "evidence": [
+        "pylock.toml#4424"
+      ]
+    },
+    {
+      "purl": "pkg:pypi/types-docutils@0.22.3.20260724",
+      "evidence": [
+        "pylock.toml#4458"
+      ]
+    },
+    {
+      "purl": "pkg:pypi/typing-extensions@4.16.0",
+      "evidence": [
+        "pylock.toml#4483",
+        "pylock.zipapp.toml#279"
+      ]
+    },
+    {
+      "purl": "pkg:pypi/typing-inspection@0.4.5",
+      "evidence": [
+        "pylock.toml#4508"
+      ]
+    },
+    {
+      "purl": "pkg:pypi/tzdata",
+      "evidence": [
+        ".oss-scanner/requirements.txt#414"
+      ]
+    },
+    {
+      "purl": "pkg:pypi/tzdata@2026.6",
+      "evidence": [
+        "pylock.toml#4536"
+      ]
+    },
+    {
+      "purl": "pkg:pypi/uritools@7.0.1",
+      "evidence": [
+        "pylock.toml#4561"
+      ]
+    },
+    {
+      "purl": "pkg:pypi/urllib3@2.8.0",
+      "evidence": [
+        "pylock.toml#4586"
+      ]
+    },
+    {
+      "purl": "pkg:pypi/uv@0.13.9",
+      "evidence": [
+        "pylock.toml#4611"
+      ]
+    },
+    {
+      "purl": "pkg:pypi/vcs-versioning@2.6.0",
+      "evidence": [
+        "pylock.toml#4645"
+      ]
+    },
+    {
+      "purl": "pkg:pypi/virtualenv@21.15.11",
+      "evidence": [
+        "pylock.toml#4673"
+      ]
+    },
+    {
+      "purl": "pkg:pypi/wcwidth@0.9.4",
+      "evidence": [
+        "pylock.toml#4705"
+      ]
+    },
+    {
+      "purl": "pkg:pypi/wheel-filename@1.4.2",
+      "evidence": [
+        "pylock.toml#4748"
+      ]
+    },
+    {
+      "purl": "pkg:pypi/xmltodict@1.0.4",
+      "evidence": [
+        "pylock.toml#4773"
+      ]
+    },
+    {
+      "purl": "pkg:pypi/xonsh",
+      "evidence": [
+        ".oss-scanner/requirements.txt#418"
+      ]
+    },
+    {
+      "purl": "pkg:pypi/xonsh@0.25.0",
+      "evidence": [
+        "pylock.toml#4798"
+      ]
+    },
+    {
+      "purl": "pkg:pypi/zipremove@0.10.0",
+      "evidence": [
+        "pylock.toml#4850"
+      ]
+    }
+  ],
+  "subprojects": [
+    {
+      "purl": "pkg:pypi/virtualenv",
+      "definitionFile": "pyproject.toml",
+      "scopes": [
+        {
+          "scope": "dependencies",
+          "packages": [
+            "pkg:pypi/distlib@0.4.4",
+            "pkg:pypi/filelock@3.19.1",
+            "pkg:pypi/filelock@4.1.0",
+            "pkg:pypi/filelock@4.2.12",
+            "pkg:pypi/packaging@26.3",
+            "pkg:pypi/platformdirs@4.14.8",
+            "pkg:pypi/platformdirs@4.4.0",
+            "pkg:pypi/python-discovery@1.9.6",
+            "pkg:pypi/typing-extensions@4.16.0"
+          ]
+        },
+        {
+          "scope": "dev-dependencies",
+          "packages": [
+            "pkg:pypi/beartype@0.23.1",
+            "pkg:pypi/check-sdist@1.6.0",
+            "pkg:pypi/check-wheel-contents@0.6.3",
+            "pkg:pypi/covdefaults@2.3.0",
+            "pkg:pypi/coverage-enable-subprocess@1.0",
+            "pkg:pypi/coverage@7.17.4",
+            "pkg:pypi/docstrfmt@2.2.1",
+            "pkg:pypi/furo@2025.12.19",
+            "pkg:pypi/gitpython@3.2.1",
+            "pkg:pypi/hatch-fancy-pypi-readme@25.1.0",
+            "pkg:pypi/hatch-vcs@0.5.0",
+            "pkg:pypi/hatchling@1.33.0",
+            "pkg:pypi/packaging@26.3",
+            "pkg:pypi/pre-commit-uv@4.4.3",
+            "pkg:pypi/prek@0.5.11",
+            "pkg:pypi/pypi-attestations@0.0.31",
+            "pkg:pypi/pytest-env@1.8.7",
+            "pkg:pypi/pytest-freezer@0.4.9",
+            "pkg:pypi/pytest-mock@3.17.0",
+            "pkg:pypi/pytest-randomly@5.1.0",
+            "pkg:pypi/pytest-timeout@2.4.0",
+            "pkg:pypi/pytest-xdist@3.8.0",
+            "pkg:pypi/pytest@9.2.0",
+            "pkg:pypi/python-sbom@0.5.0",
+            "pkg:pypi/release-creator@4.4.0",
+            "pkg:pypi/ruff@0.17.6",
+            "pkg:pypi/setuptools@84.2.1",
+            "pkg:pypi/spdx-tools@0.8.5",
+            "pkg:pypi/sphinx-argparse@0.6.1",
+            "pkg:pypi/sphinx-autodoc-typehints@3.17.6",
+            "pkg:pypi/sphinx-copybutton@0.5.2",
+            "pkg:pypi/sphinx-inline-tabs@2025.12.21.14",
+            "pkg:pypi/sphinx-llm@1.0.0",
+            "pkg:pypi/sphinx@9.2.0",
+            "pkg:pypi/sphinxcontrib-mermaid@2.1.1",
+            "pkg:pypi/sphinxcontrib-towncrier@0.5.0a0",
+            "pkg:pypi/time-machine@3.6.0",
+            "pkg:pypi/towncrier@26.9.0",
+            "pkg:pypi/tox-uv@1.37.9",
+            "pkg:pypi/tox@4.67.15",
+            "pkg:pypi/twine@7.0.0",
+            "pkg:pypi/ty@0.0.107",
+            "pkg:pypi/uv@0.13.9"
+          ]
+        },
+        {
+          "scope": "group.build",
+          "packages": [
+            "pkg:pypi/cython@3.3.1",
+            "pkg:pypi/hatch-fancy-pypi-readme@25.1.0",
+            "pkg:pypi/hatch-vcs@0.5.0",
+            "pkg:pypi/hatchling@1.33.0",
+            "pkg:pypi/python-sbom@0.5.0",
+            "pkg:pypi/setuptools@84.2.1"
+          ]
+        },
+        {
+          "scope": "group.coverage",
+          "packages": [
+            "pkg:pypi/covdefaults@2.3.0",
+            "pkg:pypi/coverage@7.17.4"
+          ]
+        },
+        {
+          "scope": "group.docs",
+          "packages": [
+            "pkg:pypi/beartype@0.23.1",
+            "pkg:pypi/docstrfmt@2.2.1",
+            "pkg:pypi/furo@2025.12.19",
+            "pkg:pypi/gitpython@3.2.1",
+            "pkg:pypi/hatch-fancy-pypi-readme@25.1.0",
+            "pkg:pypi/hatch-vcs@0.5.0",
+            "pkg:pypi/hatchling@1.33.0",
+            "pkg:pypi/packaging@26.3",
+            "pkg:pypi/pre-commit-uv@4.4.3",
+            "pkg:pypi/prek@0.5.11",
+            "pkg:pypi/pypi-attestations@0.0.31",
+            "pkg:pypi/python-sbom@0.5.0",
+            "pkg:pypi/release-creator@4.4.0",
+            "pkg:pypi/spdx-tools@0.8.5",
+            "pkg:pypi/sphinx-argparse@0.6.1",
+            "pkg:pypi/sphinx-autodoc-typehints@3.17.6",
+            "pkg:pypi/sphinx-copybutton@0.5.2",
+            "pkg:pypi/sphinx-inline-tabs@2025.12.21.14",
+            "pkg:pypi/sphinx-llm@1.0.0",
+            "pkg:pypi/sphinx@9.2.0",
+            "pkg:pypi/sphinxcontrib-mermaid@2.1.1",
+            "pkg:pypi/sphinxcontrib-towncrier@0.5.0a0",
+            "pkg:pypi/towncrier@26.9.0",
+            "pkg:pypi/tox-uv@1.37.9",
+            "pkg:pypi/tox@4.67.15",
+            "pkg:pypi/uv@0.13.9"
+          ]
+        },
+        {
+          "scope": "group.lint",
+          "packages": [
+            "pkg:pypi/pre-commit-uv@4.4.3"
+          ]
+        },
+        {
+          "scope": "group.pkg-meta",
+          "packages": [
+            "pkg:pypi/beartype@0.23.1",
+            "pkg:pypi/check-sdist@1.6.0",
+            "pkg:pypi/check-wheel-contents@0.6.3",
+            "pkg:pypi/python-sbom@0.5.0",
+            "pkg:pypi/spdx-tools@0.8.5",
+            "pkg:pypi/twine@7.0.0",
+            "pkg:pypi/uv@0.13.9"
+          ]
+        },
+        {
+          "scope": "group.property",
+          "packages": [
+            "pkg:pypi/covdefaults@2.3.0",
+            "pkg:pypi/coverage-enable-subprocess@1.0",
+            "pkg:pypi/coverage@7.17.4",
+            "pkg:pypi/hypothesis@6.170.17",
+            "pkg:pypi/packaging@26.3",
+            "pkg:pypi/pytest-env@1.8.7",
+            "pkg:pypi/pytest-freezer@0.4.9",
+            "pkg:pypi/pytest-mock@3.17.0",
+            "pkg:pypi/pytest-randomly@5.1.0",
+            "pkg:pypi/pytest-timeout@2.4.0",
+            "pkg:pypi/pytest-xdist@3.8.0",
+            "pkg:pypi/pytest@9.2.0",
+            "pkg:pypi/setuptools@84.2.1",
+            "pkg:pypi/time-machine@3.6.0",
+            "pkg:pypi/xonsh@0.25.0"
+          ]
+        },
+        {
+          "scope": "group.release",
+          "packages": [
+            "pkg:pypi/beartype@0.23.1",
+            "pkg:pypi/docstrfmt@2.2.1",
+            "pkg:pypi/gitpython@3.2.1",
+            "pkg:pypi/hatch-fancy-pypi-readme@25.1.0",
+            "pkg:pypi/hatch-vcs@0.5.0",
+            "pkg:pypi/hatchling@1.33.0",
+            "pkg:pypi/packaging@26.3",
+            "pkg:pypi/prek@0.5.11",
+            "pkg:pypi/pypi-attestations@0.0.31",
+            "pkg:pypi/python-sbom@0.5.0",
+            "pkg:pypi/release-creator@4.4.0",
+            "pkg:pypi/spdx-tools@0.8.5",
+            "pkg:pypi/towncrier@26.9.0",
+            "pkg:pypi/tox-uv@1.37.9",
+            "pkg:pypi/tox@4.67.15",
+            "pkg:pypi/uv@0.13.9"
+          ]
+        },
+        {
+          "scope": "group.release-build",
+          "packages": [
+            "pkg:pypi/release-creator@4.4.0",
+            "pkg:pypi/tox-uv@1.37.9",
+            "pkg:pypi/tox@4.67.15"
+          ]
+        },
+        {
+          "scope": "group.release-news",
+          "packages": [
+            "pkg:pypi/release-creator@4.4.0",
+            "pkg:pypi/towncrier@26.9.0"
+          ]
+        },
+        {
+          "scope": "group.release-notes",
+          "packages": [
+            "pkg:pypi/release-creator@4.4.0"
+          ]
+        },
+        {
+          "scope": "group.release-prepare",
+          "packages": [
+            "pkg:pypi/prek@0.5.11",
+            "pkg:pypi/release-creator@4.4.0",
+            "pkg:pypi/towncrier@26.9.0"
+          ]
+        },
+        {
+          "scope": "group.release-spdx",
+          "packages": [
+            "pkg:pypi/beartype@0.23.1",
+            "pkg:pypi/python-sbom@0.5.0",
+            "pkg:pypi/spdx-tools@0.8.5"
+          ]
+        },
+        {
+          "scope": "group.release-verify",
+          "packages": [
+            "pkg:pypi/pypi-attestations@0.0.31"
+          ]
+        },
+        {
+          "scope": "group.release-zipapp",
+          "packages": [
+            "pkg:pypi/beartype@0.23.1",
+            "pkg:pypi/hatchling@1.33.0",
+            "pkg:pypi/packaging@26.3",
+            "pkg:pypi/python-sbom@0.5.0",
+            "pkg:pypi/release-creator@4.4.0",
+            "pkg:pypi/spdx-tools@0.8.5"
+          ]
+        },
+        {
+          "scope": "group.sbom",
+          "packages": [
+            "pkg:pypi/beartype@0.23.1",
+            "pkg:pypi/python-sbom@0.5.0",
+            "pkg:pypi/spdx-tools@0.8.5"
+          ]
+        },
+        {
+          "scope": "group.tasks",
+          "packages": [
+            "pkg:pypi/covdefaults@2.3.0",
+            "pkg:pypi/coverage-enable-subprocess@1.0",
+            "pkg:pypi/coverage@7.17.4",
+            "pkg:pypi/docstrfmt@2.2.1",
+            "pkg:pypi/gitpython@3.2.1",
+            "pkg:pypi/hatchling@1.33.0",
+            "pkg:pypi/packaging@26.3",
+            "pkg:pypi/pre-commit-uv@4.4.3",
+            "pkg:pypi/prek@0.5.11",
+            "pkg:pypi/pytest-env@1.8.7",
+            "pkg:pypi/pytest-freezer@0.4.9",
+            "pkg:pypi/pytest-mock@3.17.0",
+            "pkg:pypi/pytest-randomly@5.1.0",
+            "pkg:pypi/pytest-timeout@2.4.0",
+            "pkg:pypi/pytest-xdist@3.8.0",
+            "pkg:pypi/pytest@9.2.0",
+            "pkg:pypi/python-sbom@0.5.0",
+            "pkg:pypi/ruff@0.17.6",
+            "pkg:pypi/setuptools@84.2.1",
+            "pkg:pypi/time-machine@3.6.0",
+            "pkg:pypi/towncrier@26.9.0"
+          ]
+        },
+        {
+          "scope": "group.test",
+          "packages": [
+            "pkg:pypi/covdefaults@2.3.0",
+            "pkg:pypi/coverage-enable-subprocess@1.0",
+            "pkg:pypi/coverage@7.17.4",
+            "pkg:pypi/packaging@26.3",
+            "pkg:pypi/pytest-env@1.8.7",
+            "pkg:pypi/pytest-freezer@0.4.9",
+            "pkg:pypi/pytest-mock@3.17.0",
+            "pkg:pypi/pytest-randomly@5.1.0",
+            "pkg:pypi/pytest-timeout@2.4.0",
+            "pkg:pypi/pytest-xdist@3.8.0",
+            "pkg:pypi/pytest@9.2.0",
+            "pkg:pypi/setuptools@84.2.1",
+            "pkg:pypi/time-machine@3.6.0"
+          ]
+        },
+        {
+          "scope": "group.type",
+          "packages": [
+            "pkg:pypi/covdefaults@2.3.0",
+            "pkg:pypi/coverage-enable-subprocess@1.0",
+            "pkg:pypi/coverage@7.17.4",
+            "pkg:pypi/packaging@26.3",
+            "pkg:pypi/pytest-env@1.8.7",
+            "pkg:pypi/pytest-freezer@0.4.9",
+            "pkg:pypi/pytest-mock@3.17.0",
+            "pkg:pypi/pytest-randomly@5.1.0",
+            "pkg:pypi/pytest-timeout@2.4.0",
+            "pkg:pypi/pytest-xdist@3.8.0",
+            "pkg:pypi/pytest@9.2.0",
+            "pkg:pypi/setuptools@84.2.1",
+            "pkg:pypi/time-machine@3.6.0",
+            "pkg:pypi/ty@0.0.107"
+          ]
+        }
+      ]
+    }
+  ],
+  "relationships": [
+    {
+      "from": "pkg:pypi/accessible-pygments@0.0.5",
+      "to": [
+        "pkg:pypi/pygments@2.21.0"
+      ]
+    },
+    {
+      "from": "pkg:pypi/beautifulsoup4@4.15.0",
+      "to": [
+        "pkg:pypi/soupsieve@4.1.3",
+        "pkg:pypi/typing-extensions@4.16.0"
+      ]
+    },
+    {
+      "from": "pkg:pypi/black@26.10.1",
+      "to": [
+        "pkg:pypi/click@8.5.1",
+        "pkg:pypi/mypy-extensions@1.2.0",
+        "pkg:pypi/packaging@26.3",
+        "pkg:pypi/pathspec@1.1.1",
+        "pkg:pypi/platformdirs@4.14.8",
+        "pkg:pypi/pytokens@0.4.1"
+      ]
+    },
+    {
+      "from": "pkg:pypi/build@1.6.1",
+      "to": [
+        "pkg:pypi/colorama@0.4.6",
+        "pkg:pypi/packaging@26.3",
+        "pkg:pypi/pyproject-hooks@1.3.3"
+      ]
+    },
+    {
+      "from": "pkg:pypi/cffi@2.1.1",
+      "to": [
+        "pkg:pypi/pycparser@3.12"
+      ]
+    },
+    {
+      "from": "pkg:pypi/check-sdist@1.6.0",
+      "to": [
+        "pkg:pypi/build@1.6.1",
+        "pkg:pypi/pathspec@1.1.1"
+      ]
+    },
+    {
+      "from": "pkg:pypi/check-wheel-contents@0.6.3",
+      "to": [
+        "pkg:pypi/attrs@26.1.0",
+        "pkg:pypi/click@8.5.1",
+        "pkg:pypi/packaging@26.3",
+        "pkg:pypi/pydantic@2.14.4",
+        "pkg:pypi/wheel-filename@1.4.2"
+      ]
+    },
+    {
+      "from": "pkg:pypi/covdefaults@2.3.0",
+      "to": [
+        "pkg:pypi/coverage@7.17.4"
+      ]
+    },
+    {
+      "from": "pkg:pypi/coverage-enable-subprocess@1.0",
+      "to": [
+        "pkg:pypi/coverage@7.17.4"
+      ]
+    },
+    {
+      "from": "pkg:pypi/cryptography@50.0.2",
+      "to": [
+        "pkg:pypi/cffi@2.1.1"
+      ]
+    },
+    {
+      "from": "pkg:pypi/docstrfmt@2.2.1",
+      "to": [
+        "pkg:pypi/black@26.10.1",
+        "pkg:pypi/click@8.5.1",
+        "pkg:pypi/coverage@7.17.4",
+        "pkg:pypi/docutils-stubs@0.0.22",
+        "pkg:pypi/docutils@0.23",
+        "pkg:pypi/libcst@1.9.0",
+        "pkg:pypi/platformdirs@4.14.8",
+        "pkg:pypi/roman@5.2",
+        "pkg:pypi/sphinx@9.2.0",
+        "pkg:pypi/tabulate@0.10.0",
+        "pkg:pypi/types-docutils@0.22.3.20260724"
+      ]
+    },
+    {
+      "from": "pkg:pypi/docutils-stubs@0.0.22",
+      "to": [
+        "pkg:pypi/docutils@0.23"
+      ]
+    },
+    {
+      "from": "pkg:pypi/email-validator@2.4.0",
+      "to": [
+        "pkg:pypi/dnspython@2.9.2",
+        "pkg:pypi/idna@3.20"
+      ]
+    },
+    {
+      "from": "pkg:pypi/freezegun@1.5.5",
+      "to": [
+        "pkg:pypi/python-dateutil@4.0.0"
+      ]
+    },
+    {
+      "from": "pkg:pypi/furo@2025.12.19",
+      "to": [
+        "pkg:pypi/accessible-pygments@0.0.5",
+        "pkg:pypi/beautifulsoup4@4.15.0",
+        "pkg:pypi/pygments@2.21.0",
+        "pkg:pypi/sphinx-basic-ng@1.0.0b2",
+        "pkg:pypi/sphinx@9.2.0"
+      ]
+    },
+    {
+      "from": "pkg:pypi/gitdb@4.0.12",
+      "to": [
+        "pkg:pypi/smmap@5.0.3"
+      ]
+    },
+    {
+      "from": "pkg:pypi/gitpython@3.2.1",
+      "to": [
+        "pkg:pypi/gitdb@4.0.12"
+      ]
+    },
+    {
+      "from": "pkg:pypi/hatch-fancy-pypi-readme@25.1.0",
+      "to": [
+        "pkg:pypi/hatchling@1.33.0"
+      ]
+    },
+    {
+      "from": "pkg:pypi/hatch-vcs@0.5.0",
+      "to": [
+        "pkg:pypi/hatchling@1.33.0",
+        "pkg:pypi/setuptools-scm@10.3.4"
+      ]
+    },
+    {
+      "from": "pkg:pypi/hatchling@1.33.0",
+      "to": [
+        "pkg:pypi/packaging@26.3",
+        "pkg:pypi/pathspec@1.1.1",
+        "pkg:pypi/pluggy@1.7.0",
+        "pkg:pypi/tomlkit@0.15.2",
+        "pkg:pypi/trove-classifiers@2026.9.21.13"
+      ]
+    },
+    {
+      "from": "pkg:pypi/hypothesis@6.170.17",
+      "to": [
+        "pkg:pypi/sortedcontainers@2.4.0"
+      ]
+    },
+    {
+      "from": "pkg:pypi/id@1.6.1",
+      "to": [
+        "pkg:pypi/urllib3@2.8.0"
+      ]
+    },
+    {
+      "from": "pkg:pypi/jaraco-classes@3.4.0",
+      "to": [
+        "pkg:pypi/more-itertools@11.2.1"
+      ]
+    },
+    {
+      "from": "pkg:pypi/jaraco-functools@4.6.0",
+      "to": [
+        "pkg:pypi/more-itertools@11.2.1"
+      ]
+    },
+    {
+      "from": "pkg:pypi/jinja2@3.1.6",
+      "to": [
+        "pkg:pypi/markupsafe@3.0.4"
+      ]
+    },
+    {
+      "from": "pkg:pypi/keyring@25.7.0",
+      "to": [
+        "pkg:pypi/jaraco-classes@3.4.0",
+        "pkg:pypi/jaraco-context@6.1.2",
+        "pkg:pypi/jaraco-functools@4.6.0",
+        "pkg:pypi/jeepney@0.9.0",
+        "pkg:pypi/pywin32-ctypes@0.2.3",
+        "pkg:pypi/secretstorage@3.5.0"
+      ]
+    },
+    {
+      "from": "pkg:pypi/libcst@1.9.0",
+      "to": [
+        "pkg:pypi/pyyaml@6.0.4"
+      ]
+    },
+    {
+      "from": "pkg:pypi/license-expression@30.4.4",
+      "to": [
+        "pkg:pypi/boolean-py@5.0"
+      ]
+    },
+    {
+      "from": "pkg:pypi/markdown-it-py@4.3.0",
+      "to": [
+        "pkg:pypi/mdurl@0.1.2"
+      ]
+    },
+    {
+      "from": "pkg:pypi/mdformat-gfm@1.0.0",
+      "to": [
+        "pkg:pypi/markdown-it-py@4.3.0",
+        "pkg:pypi/mdformat@1.0.0",
+        "pkg:pypi/mdit-py-plugins@0.7.0",
+        "pkg:pypi/wcwidth@0.9.4"
+      ]
+    },
+    {
+      "from": "pkg:pypi/mdformat@1.0.0",
+      "to": [
+        "pkg:pypi/markdown-it-py@4.3.0"
+      ]
+    },
+    {
+      "from": "pkg:pypi/mdit-py-plugins@0.7.0",
+      "to": [
+        "pkg:pypi/markdown-it-py@4.3.0"
+      ]
+    },
+    {
+      "from": "pkg:pypi/pre-commit-uv@4.4.3",
+      "to": [
+        "pkg:pypi/pre-commit@4.7.0",
+        "pkg:pypi/uv@0.13.9"
+      ]
+    },
+    {
+      "from": "pkg:pypi/pre-commit@4.7.0",
+      "to": [
+        "pkg:pypi/cfgv@3.5.0",
+        "pkg:pypi/identify@2.6.20",
+        "pkg:pypi/nodeenv@1.12.0",
+        "pkg:pypi/pyyaml@6.0.4",
+        "pkg:pypi/virtualenv@21.15.11"
+      ]
+    },
+    {
+      "from": "pkg:pypi/pydantic-core@2.50.5",
+      "to": [
+        "pkg:pypi/typing-extensions@4.16.0"
+      ]
+    },
+    {
+      "from": "pkg:pypi/pydantic@2.14.4",
+      "to": [
+        "pkg:pypi/annotated-types@0.8.0",
+        "pkg:pypi/email-validator@2.4.0",
+        "pkg:pypi/pydantic-core@2.50.5",
+        "pkg:pypi/typing-extensions@4.16.0",
+        "pkg:pypi/typing-inspection@0.4.5"
+      ]
+    },
+    {
+      "from": "pkg:pypi/pypi-attestations@0.0.31",
+      "to": [
+        "pkg:pypi/cryptography@50.0.2",
+        "pkg:pypi/packaging@26.3",
+        "pkg:pypi/pydantic@2.14.4",
+        "pkg:pypi/requests@2.34.2",
+        "pkg:pypi/rfc3986@2.0.0",
+        "pkg:pypi/sigstore-models@0.0.6",
+        "pkg:pypi/sigstore@4.5.1"
+      ]
+    },
+    {
+      "from": "pkg:pypi/pyproject-api@1.12.6",
+      "to": [
+        "pkg:pypi/packaging@26.3"
+      ]
+    },
+    {
+      "from": "pkg:pypi/pytest-env@1.8.7",
+      "to": [
+        "pkg:pypi/pytest@9.2.0",
+        "pkg:pypi/python-dotenv@1.2.4"
+      ]
+    },
+    {
+      "from": "pkg:pypi/pytest-freezer@0.4.9",
+      "to": [
+        "pkg:pypi/freezegun@1.5.5",
+        "pkg:pypi/pytest@9.2.0"
+      ]
+    },
+    {
+      "from": "pkg:pypi/pytest-mock@3.17.0",
+      "to": [
+        "pkg:pypi/pytest@9.2.0"
+      ]
+    },
+    {
+      "from": "pkg:pypi/pytest-randomly@5.1.0",
+      "to": [
+        "pkg:pypi/pytest@9.2.0"
+      ]
+    },
+    {
+      "from": "pkg:pypi/pytest-timeout@2.4.0",
+      "to": [
+        "pkg:pypi/pytest@9.2.0"
+      ]
+    },
+    {
+      "from": "pkg:pypi/pytest-xdist@3.8.0",
+      "to": [
+        "pkg:pypi/execnet@2.1.2",
+        "pkg:pypi/pytest@9.2.0"
+      ]
+    },
+    {
+      "from": "pkg:pypi/pytest@9.2.0",
+      "to": [
+        "pkg:pypi/colorama@0.4.6",
+        "pkg:pypi/iniconfig@2.3.1",
+        "pkg:pypi/packaging@26.3",
+        "pkg:pypi/pluggy@1.7.0",
+        "pkg:pypi/pygments@2.21.0"
+      ]
+    },
+    {
+      "from": "pkg:pypi/python-dateutil@4.0.0",
+      "to": [
+        "pkg:pypi/tzdata@2026.6"
+      ]
+    },
+    {
+      "from": "pkg:pypi/python-discovery@1.9.6",
+      "to": [
+        "pkg:pypi/filelock@3.19.1",
+        "pkg:pypi/filelock@4.1.0",
+        "pkg:pypi/filelock@4.2.12"
+      ]
+    },
+    {
+      "from": "pkg:pypi/python-sbom@0.5.0",
+      "to": [
+        "pkg:pypi/hatchling@1.33.0",
+        "pkg:pypi/installer@1.1.0",
+        "pkg:pypi/jsonschema-rs@0.61.2",
+        "pkg:pypi/license-expression@30.4.4",
+        "pkg:pypi/packageurl-python@0.17.6",
+        "pkg:pypi/packaging@26.3",
+        "pkg:pypi/spdx-tools@0.8.5",
+        "pkg:pypi/zipremove@0.10.0"
+      ]
+    },
+    {
+      "from": "pkg:pypi/rdflib@7.6.0",
+      "to": [
+        "pkg:pypi/pyparsing@3.3.3"
+      ]
+    },
+    {
+      "from": "pkg:pypi/readme-renderer@46.0",
+      "to": [
+        "pkg:pypi/docutils@0.23",
+        "pkg:pypi/nh3@0.3.8",
+        "pkg:pypi/pygments@2.21.0"
+      ]
+    },
+    {
+      "from": "pkg:pypi/release-creator@4.4.0",
+      "to": [
+        "pkg:pypi/docutils@0.23",
+        "pkg:pypi/markdown-it-py@4.3.0",
+        "pkg:pypi/mdformat-gfm@1.0.0",
+        "pkg:pypi/mdformat@1.0.0",
+        "pkg:pypi/packaging@26.3",
+        "pkg:pypi/towncrier@26.9.0"
+      ]
+    },
+    {
+      "from": "pkg:pypi/requests-toolbelt@1.0.0",
+      "to": [
+        "pkg:pypi/requests@2.34.2"
+      ]
+    },
+    {
+      "from": "pkg:pypi/requests@2.34.2",
+      "to": [
+        "pkg:pypi/certifi@2026.11.20",
+        "pkg:pypi/charset-normalizer@3.5.2",
+        "pkg:pypi/idna@3.20",
+        "pkg:pypi/urllib3@2.8.0"
+      ]
+    },
+    {
+      "from": "pkg:pypi/rfc3161-client@1.0.9",
+      "to": [
+        "pkg:pypi/cryptography@50.0.2"
+      ]
+    },
+    {
+      "from": "pkg:pypi/rich@15.0.0",
+      "to": [
+        "pkg:pypi/markdown-it-py@4.3.0",
+        "pkg:pypi/pygments@2.21.0"
+      ]
+    },
+    {
+      "from": "pkg:pypi/secretstorage@3.5.0",
+      "to": [
+        "pkg:pypi/cryptography@50.0.2",
+        "pkg:pypi/jeepney@0.9.0"
+      ]
+    },
+    {
+      "from": "pkg:pypi/setuptools-scm@10.3.4",
+      "to": [
+        "pkg:pypi/packaging@26.3",
+        "pkg:pypi/setuptools@84.2.1",
+        "pkg:pypi/vcs-versioning@2.6.0"
+      ]
+    },
+    {
+      "from": "pkg:pypi/sigstore-models@0.0.6",
+      "to": [
+        "pkg:pypi/pydantic@2.14.4",
+        "pkg:pypi/typing-extensions@4.16.0"
+      ]
+    },
+    {
+      "from": "pkg:pypi/sigstore-rekor-types@0.0.18",
+      "to": [
+        "pkg:pypi/pydantic@2.14.4"
+      ]
+    },
+    {
+      "from": "pkg:pypi/sigstore@4.5.1",
+      "to": [
+        "pkg:pypi/cryptography@50.0.2",
+        "pkg:pypi/id@1.6.1",
+        "pkg:pypi/platformdirs@4.14.8",
+        "pkg:pypi/pydantic@2.14.4",
+        "pkg:pypi/pyjwt@2.15.1",
+        "pkg:pypi/requests@2.34.2",
+        "pkg:pypi/rfc3161-client@1.0.9",
+        "pkg:pypi/rfc8785@0.1.4",
+        "pkg:pypi/rich@15.0.0",
+        "pkg:pypi/sigstore-models@0.0.6",
+        "pkg:pypi/sigstore-rekor-types@0.0.18",
+        "pkg:pypi/tuf@7.0.1"
+      ]
+    },
+    {
+      "from": "pkg:pypi/spdx-tools@0.8.5",
+      "to": [
+        "pkg:pypi/beartype@0.23.1",
+        "pkg:pypi/click@8.5.1",
+        "pkg:pypi/license-expression@30.4.4",
+        "pkg:pypi/ply@3.11",
+        "pkg:pypi/pyyaml@6.0.4",
+        "pkg:pypi/rdflib@7.6.0",
+        "pkg:pypi/semantic-version@2.10.0",
+        "pkg:pypi/uritools@7.0.1",
+        "pkg:pypi/xmltodict@1.0.4"
+      ]
+    },
+    {
+      "from": "pkg:pypi/sphinx-argparse@0.6.1",
+      "to": [
+        "pkg:pypi/docutils@0.23",
+        "pkg:pypi/sphinx@9.2.0"
+      ]
+    },
+    {
+      "from": "pkg:pypi/sphinx-autodoc-typehints@3.17.6",
+      "to": [
+        "pkg:pypi/docutils@0.23",
+        "pkg:pypi/pygments@2.21.0",
+        "pkg:pypi/sphinx@9.2.0"
+      ]
+    },
+    {
+      "from": "pkg:pypi/sphinx-basic-ng@1.0.0b2",
+      "to": [
+        "pkg:pypi/sphinx@9.2.0"
+      ]
+    },
+    {
+      "from": "pkg:pypi/sphinx-copybutton@0.5.2",
+      "to": [
+        "pkg:pypi/sphinx@9.2.0"
+      ]
+    },
+    {
+      "from": "pkg:pypi/sphinx-inline-tabs@2025.12.21.14",
+      "to": [
+        "pkg:pypi/sphinx@9.2.0"
+      ]
+    },
+    {
+      "from": "pkg:pypi/sphinx-llm@1.0.0",
+      "to": [
+        "pkg:pypi/sphinx-markdown-builder@0.6.11",
+        "pkg:pypi/sphinx@9.2.0"
+      ]
+    },
+    {
+      "from": "pkg:pypi/sphinx-markdown-builder@0.6.11",
+      "to": [
+        "pkg:pypi/docutils@0.23",
+        "pkg:pypi/sphinx@9.2.0",
+        "pkg:pypi/tabulate@0.10.0"
+      ]
+    },
+    {
+      "from": "pkg:pypi/sphinx@9.2.0",
+      "to": [
+        "pkg:pypi/alabaster@1.0.0",
+        "pkg:pypi/babel@2.18.0",
+        "pkg:pypi/colorama@0.4.6",
+        "pkg:pypi/docutils@0.23",
+        "pkg:pypi/imagesize@2.0.1",
+        "pkg:pypi/jinja2@3.1.6",
+        "pkg:pypi/packaging@26.3",
+        "pkg:pypi/pygments@2.21.0",
+        "pkg:pypi/requests@2.34.2",
+        "pkg:pypi/roman-numerals@4.1.0",
+        "pkg:pypi/snowballstemmer@3.1.1",
+        "pkg:pypi/sphinxcontrib-applehelp@2.0.0",
+        "pkg:pypi/sphinxcontrib-devhelp@2.0.0",
+        "pkg:pypi/sphinxcontrib-htmlhelp@2.1.0",
+        "pkg:pypi/sphinxcontrib-jsmath@2.0.0",
+        "pkg:pypi/sphinxcontrib-qthelp@2.0.0",
+        "pkg:pypi/sphinxcontrib-serializinghtml@2.0.0"
+      ]
+    },
+    {
+      "from": "pkg:pypi/sphinxcontrib-mermaid@2.1.1",
+      "to": [
+        "pkg:pypi/jinja2@3.1.6",
+        "pkg:pypi/pyyaml@6.0.4",
+        "pkg:pypi/sphinx@9.2.0"
+      ]
+    },
+    {
+      "from": "pkg:pypi/sphinxcontrib-towncrier@0.5.0a0",
+      "to": [
+        "pkg:pypi/sphinx@9.2.0",
+        "pkg:pypi/towncrier@26.9.0"
+      ]
+    },
+    {
+      "from": "pkg:pypi/towncrier@26.9.0",
+      "to": [
+        "pkg:pypi/click@8.5.1",
+        "pkg:pypi/jinja2@3.1.6"
+      ]
+    },
+    {
+      "from": "pkg:pypi/tox-uv-bare@1.37.9",
+      "to": [
+        "pkg:pypi/packaging@26.3",
+        "pkg:pypi/tox@4.67.15"
+      ]
+    },
+    {
+      "from": "pkg:pypi/tox-uv@1.37.9",
+      "to": [
+        "pkg:pypi/tox-uv-bare@1.37.9",
+        "pkg:pypi/uv@0.13.9"
+      ]
+    },
+    {
+      "from": "pkg:pypi/tox@4.67.15",
+      "to": [
+        "pkg:pypi/cachetools@8.0.2",
+        "pkg:pypi/colorama@0.4.6",
+        "pkg:pypi/filelock@4.2.12",
+        "pkg:pypi/packaging@26.3",
+        "pkg:pypi/platformdirs@4.14.8",
+        "pkg:pypi/pluggy@1.7.0",
+        "pkg:pypi/pyproject-api@1.12.6",
+        "pkg:pypi/python-discovery@1.9.6",
+        "pkg:pypi/tomli-w@1.2.0",
+        "pkg:pypi/virtualenv@21.15.11"
+      ]
+    },
+    {
+      "from": "pkg:pypi/tuf@7.0.1",
+      "to": [
+        "pkg:pypi/securesystemslib@1.6.0",
+        "pkg:pypi/urllib3@2.8.0"
+      ]
+    },
+    {
+      "from": "pkg:pypi/twine@7.0.0",
+      "to": [
+        "pkg:pypi/id@1.6.1",
+        "pkg:pypi/keyring@25.7.0",
+        "pkg:pypi/packaging@26.3",
+        "pkg:pypi/readme-renderer@46.0",
+        "pkg:pypi/requests-toolbelt@1.0.0",
+        "pkg:pypi/requests@2.34.2",
+        "pkg:pypi/rfc3986@2.0.0",
+        "pkg:pypi/rich@15.0.0",
+        "pkg:pypi/urllib3@2.8.0"
+      ]
+    },
+    {
+      "from": "pkg:pypi/typing-inspection@0.4.5",
+      "to": [
+        "pkg:pypi/typing-extensions@4.16.0"
+      ]
+    },
+    {
+      "from": "pkg:pypi/vcs-versioning@2.6.0",
+      "to": [
+        "pkg:pypi/packaging@26.3"
+      ]
+    },
+    {
+      "from": "pkg:pypi/virtualenv@21.15.11",
+      "to": [
+        "pkg:pypi/distlib@0.4.4",
+        "pkg:pypi/filelock@4.2.12",
+        "pkg:pypi/packaging@26.3",
+        "pkg:pypi/platformdirs@4.14.8",
+        "pkg:pypi/python-discovery@1.9.6"
+      ]
+    }
+  ],
+  "issues": [
+    {
+      "code": "requirementstxt.unresolved_dependencies",
+      "severity": "WARNING",
+      "message": "requirements.txt dependencies are unresolved and emitted as versionless PyPI PURLs. Use a lockfile for resolved versions and transitive relationships.",
+      "file": ".oss-scanner/requirements.txt"
+    }
+  ]
+}
