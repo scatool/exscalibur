@@ -1,6 +1,6 @@
 {
   "name": "@scatool/analyzer-plugin-conan",
-  "version": "0.1.0-alpha.2",
+  "version": "0.1.0-alpha.3",
   "private": true,
   "homepage": "https://github.com/scatool/exscalibur",
   "bugs": {
@@ -46,9 +46,14 @@
     "vitest": "catalog:"
   },
   "peerDependencies": {
-    "typescript": "^5"
+    "typescript": ">=5.4"
+  },
+  "peerDependenciesMeta": {
+    "typescript": {
+      "optional": true
+    }
   },
   "engines": {
-    "node": ">=22"
+    "node": ">=24"
   }
 }

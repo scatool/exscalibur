@@ -1,6 +1,6 @@
 {
   "name": "@scatool/analyzer-test-utils",
-  "version": "0.1.0-alpha.2",
+  "version": "0.1.0-alpha.3",
   "homepage": "https://github.com/scatool/exscalibur",
   "bugs": {
     "url": "https://github.com/scatool/exscalibur/issues"
@@ -41,10 +41,15 @@
     "vite-plus": "catalog:"
   },
   "peerDependencies": {
-    "typescript": "^5",
+    "typescript": ">=5.4",
     "vitest": "^4 || ^5"
   },
+  "peerDependenciesMeta": {
+    "typescript": {
+      "optional": true
+    }
+  },
   "engines": {
-    "node": ">=22"
+    "node": ">=24"
   }
 }
