@@ -49,7 +49,7 @@ Additional files that can give more detailed scopes and project metadata for sub
 Note on complexity: Many tools are nowadays able to produce `pylock.toml` files, which is becoming the new Python standard for lockfiles
 and reproducible installations. The following figure gives a non-exhaustive overview about common tools and artifacts
 which can currently generate `pylock.toml` files (as of December 2026):
-![](packages/analyzer-plugin-python/doc/pylock_overview.png)
+![pylock_overview.png](doc/pylock_overview.png)
 
 ### poetryLockExtractor
 
