@@ -1,0 +1,9 @@
+[envs.default]
+locked = true
+locker = "uv"
+installer = "uv"
+detached = true
+dependencies = ["six"]
+
+[envs.dev]
+extra-dependencies = ["idna"]
