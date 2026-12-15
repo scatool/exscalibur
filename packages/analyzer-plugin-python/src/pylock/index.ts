@@ -130,6 +130,7 @@ interface HatchConfig {
 interface HatchEnv {
   template?: string;
   detached?: boolean;
+  "skip-install"?: boolean;
   dependencies?: string[];
   "extra-dependencies"?: string[];
   features?: string[];
@@ -344,12 +345,12 @@ export const extractor: Extractor<PythonOptions> = filesExtractor<PythonOptions>
       const env = envName ? resolveHatchEnv(hatch.envs ?? {}, envName) : undefined;
 
       // Project dependencies, unless the env doesn't install the project
-      if (!env?.detached && pyproject?.project?.dependencies) {
+      if (!env?.["skip-install"] && pyproject?.project?.dependencies) {
         addToScope("dependencies", resolveSpecs(pyproject.project.dependencies));
       }
 
       // Optional dependencies (extras), unless the env doesn't install the project; scope names match pyprojecttoml
-      if (!env?.detached) {
+      if (!env?.["skip-install"]) {
         for (const [extra, specs] of Object.entries(
           pyproject?.project?.["optional-dependencies"] ?? {},
         )) {
@@ -432,8 +433,9 @@ function resolveHatchEnv(
   name: string,
   seen = new Set<string>(),
 ): HatchEnv | undefined {
-  const env = envs[name];
-  if (!env) return undefined;
+  if (!envs[name]) return undefined;
+  const { detached, ...own } = envs[name];
+  const env: HatchEnv = detached ? { ...own, template: name, "skip-install": true } : own;
   const template = env.template ?? "default";
   if (template === name || seen.has(name)) return env; // no inheritance, or a template cycle
   seen.add(name);

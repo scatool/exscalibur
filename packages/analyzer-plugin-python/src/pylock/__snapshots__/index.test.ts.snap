@@ -106,6 +106,68 @@ exports[`hatch-inheritance 1`] = `
 }
 `;
 
+exports[`hatch-skip-install 1`] = `
+{
+  "issues": [],
+  "packages": [
+    {
+      "evidence": [
+        "pylock.lint.toml#6",
+        "pylock.test.toml#6",
+      ],
+      "purl": "pkg:pypi/certifi@2026.11.20",
+    },
+    {
+      "evidence": [
+        "pylock.test.toml#12",
+      ],
+      "purl": "pkg:pypi/idna@3.22",
+    },
+    {
+      "evidence": [
+        "pylock.test.toml#18",
+        "pylock.toml#6",
+      ],
+      "purl": "pkg:pypi/six@1.17.0",
+    },
+  ],
+  "relationships": [],
+  "subprojects": [
+    {
+      "definitionFile": "pyproject.toml",
+      "purl": "pkg:pypi/hatch-skip-install@0.0.1",
+      "scopes": [
+        {
+          "packages": [
+            "pkg:pypi/idna@3.22",
+          ],
+          "scope": "dependencies",
+        },
+        {
+          "packages": [
+            "pkg:pypi/six@1.17.0",
+          ],
+          "scope": "env.default",
+        },
+        {
+          "packages": [
+            "pkg:pypi/certifi@2026.11.20",
+          ],
+          "scope": "env.lint",
+        },
+        {
+          "packages": [
+            "pkg:pypi/certifi@2026.11.20",
+            "pkg:pypi/six@1.17.0",
+          ],
+          "scope": "env.test",
+        },
+      ],
+    },
+  ],
+}
+`;
+
 exports[`hatch-toml 1`] = `
 {
   "issues": [],

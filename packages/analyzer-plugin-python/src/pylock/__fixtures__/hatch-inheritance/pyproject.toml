@@ -15,7 +15,7 @@ installer = "uv"
 detached = true
 dependencies = ["six"]
 
-# Inherits from default: locked/locker/installer/detached and dependencies = ["six"]
+# Inherits from default: locked/locker/installer, skip-install = true (from detached) and dependencies = ["six"]
 [tool.hatch.envs.dev]
 extra-dependencies = ["idna"]
 
