@@ -261,12 +261,17 @@ export const extractor: Extractor<PythonOptions> = filesExtractor<PythonOptions>
       }
 
       const packages = lockfile.packages ?? [];
-      // Validate required fields before adding anything, so a malformed lockfile neither aborts its siblings nor leaves partial results
-      if (!Array.isArray(packages) || packages.some((pkg) => typeof pkg?.name !== "string")) {
+      // Validate names and dependency shapes before adding anything, so a malformed lockfile neither aborts its siblings nor leaves partial results
+      const isValidEntry = (pkg: PackagesEntry): boolean =>
+        typeof pkg?.name === "string" &&
+        (pkg.dependencies === undefined ||
+          (Array.isArray(pkg.dependencies) && pkg.dependencies.every(isTable)));
+      if (!Array.isArray(packages) || !packages.every(isValidEntry)) {
         issues.push({
           code: "pylock.invalid_lockfile",
           severity: "ERROR",
-          message: "Lockfile has no [[packages]] array or a [[packages]] entry without a name",
+          message:
+            "Lockfile has no [[packages]] array, a [[packages]] entry without a name, or a dependencies key that is not an array of tables",
           file: lockfilePath,
         });
         continue;
@@ -510,6 +515,13 @@ function expandDependencyGroups(
  */
 function isLocalEntry(pkg: PackagesEntry): boolean {
   return !pkg.sdist && !pkg.wheels && !pkg.archive && !pkg.vcs;
+}
+
+/** A TOML table: an object that is not an array or a date. */
+function isTable(value: unknown): value is Record<string, unknown> {
+  return (
+    typeof value === "object" && value !== null && !Array.isArray(value) && !(value instanceof Date)
+  );
 }
 
 /** A [[packages]] header, allowing whitespace inside the brackets and a trailing comment. */
