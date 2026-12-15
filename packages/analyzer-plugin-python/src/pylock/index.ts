@@ -283,7 +283,7 @@ export const extractor: Extractor<PythonOptions> = filesExtractor<PythonOptions>
       // Marks the entry of the project itself, which is skipped as package and relationship endpoint.
       // A released distribution of the same name (e.g. pinned in a detached env) is not the project itself.
       const isSelf = packages.map(
-        (pkg) => pythonNameKey(pkg.name) === selfName && isLocalEntry(pkg),
+        (pkg) => pythonNameKey(pkg.name) === selfName && isLocalEntry(pkg, dirname(lockfilePath)),
       );
       // Map of each normalized name to all of its purls in this lockfile (since a name can appear multiple times)
       const purlsByName = new Map<string, string[]>();
@@ -511,10 +511,19 @@ function expandDependencyGroups(
 
 /**
  * Whether a [[packages]] entry can be the local project: it has no released distribution (sdist, wheels, archive)
- * and no VCS source. Covers `directory` entries and generators writing the project without any source (e.g. pipenv).
+ * and no VCS source. Covers generators writing the project without any source (e.g. pipenv), and `directory` entries
+ * whose relative path resolves to the project root; absolute paths can't be checked against the scanned tree.
  */
-function isLocalEntry(pkg: PackagesEntry): boolean {
-  return !pkg.sdist && !pkg.wheels && !pkg.archive && !pkg.vcs;
+function isLocalEntry(pkg: PackagesEntry, lockfileDir: string): boolean {
+  if (pkg.sdist || pkg.wheels || pkg.archive || pkg.vcs) return false;
+  const path = pkg.directory?.path;
+  if (typeof path !== "string" || path.startsWith("/") || /^[A-Za-z]:[\\/]/.test(path)) return true;
+  // Spec: relative paths are relative to the lockfile and use POSIX separators
+  const subdirectory = pkg.directory?.subdirectory;
+  return (
+    join(lockfileDir, path, typeof subdirectory === "string" ? subdirectory : "") ===
+    join(lockfileDir)
+  );
 }
 
 /** A TOML table: an object that is not an array or a date. */
