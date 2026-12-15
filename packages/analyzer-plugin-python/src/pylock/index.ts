@@ -276,7 +276,9 @@ export const extractor: Extractor<PythonOptions> = filesExtractor<PythonOptions>
         });
         continue;
       }
-      const packageLines = findPackageLineNumbers(content.split("\n"));
+      const headerLines = findPackageLineNumbers(content.split("\n"));
+      // Line scanning can miss exotic header forms; drop evidence rather than misattribute it
+      const packageLines = headerLines.length === packages.length ? headerLines : [];
 
       // Set of all purls given by the packages and their versions
       const purls = packages.map((pkg) => createPypiPurl(pkg.name, pkg.version));
@@ -533,8 +535,8 @@ function isTable(value: unknown): value is Record<string, unknown> {
   );
 }
 
-/** A [[packages]] header, allowing whitespace inside the brackets and a trailing comment. */
-const PACKAGES_HEADER = /^\[\[\s*packages\s*\]\]\s*(#.*)?$/;
+/** A [[packages]] header (bare, "basic" or 'literal' key), allowing whitespace inside the brackets and a trailing comment. */
+const PACKAGES_HEADER = /^\[\[\s*(?:packages|"packages"|'packages')\s*\]\]\s*(#.*)?$/;
 
 /**
  * Line number of each [[packages]] entry's `name` key, by package index.
