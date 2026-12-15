@@ -139,8 +139,8 @@ interface HatchEnv {
   "lock-filename"?: string;
 }
 
-/** Marked lockfile -> all lockfiles in its directory accepted by markFiles, consumed by extractFile. */
-const siblingLockfiles = new Map<string, string[]>();
+/** Per extraction (using the options object reference as session-unique identifier): marked lockfile -> its accepted siblings. */
+const siblingLockfiles = new WeakMap<PythonOptions, Map<string, string[]>>();
 
 export const extractor: Extractor<PythonOptions> = filesExtractor<PythonOptions>({
   name: "pylock",
@@ -153,6 +153,9 @@ export const extractor: Extractor<PythonOptions> = filesExtractor<PythonOptions>
     const collector = { ...this, markFile: (file: string) => void found.push(file) };
     await scanAndMarkFiles(collector, codebase, "**/pylock.toml", options.ignore);
     await scanAndMarkFiles(collector, codebase, "**/pylock.*.toml", options.ignore);
+
+    const siblingsByFile = new Map<string, string[]>();
+    siblingLockfiles.set(options, siblingsByFile);
 
     const byDir = new Map<string, string[]>(); // all accepted lockfiles per directory
     for (const file of found.sort()) {
@@ -168,11 +171,11 @@ export const extractor: Extractor<PythonOptions> = filesExtractor<PythonOptions>
         (a, b) => Number(basename(b) === "pylock.toml") - Number(basename(a) === "pylock.toml"),
       );
       // extractFile reuses the accepted siblings, so ignore patterns apply exactly as during discovery
-      siblingLockfiles.set(first!, siblings);
+      siblingsByFile.set(first!, siblings);
       this.markFile(first!);
     }
   },
-  extractFile: async (file: string): Promise<AnalyzerResult> => {
+  extractFile: async (file: string, options: PythonOptions): Promise<AnalyzerResult> => {
     const dir = dirname(file);
     const { packageMap, relationshipsMap } = initializeExtractionMaps();
     const subprojects: Subproject[] = [];
@@ -191,9 +194,8 @@ export const extractor: Extractor<PythonOptions> = filesExtractor<PythonOptions>
     // The project itself may appear as a [[packages]] entry, it should be skipped as dependency or relationship evidence
     const selfName = pyproject?.project?.name ? pythonNameKey(pyproject.project.name) : undefined;
 
-    // process all sibling lockfiles accepted during discovery (including this lockfile)
-    const lockfiles = siblingLockfiles.get(file) ?? [file];
-    siblingLockfiles.delete(file);
+    // process all sibling lockfiles accepted by this extraction's discovery (including this lockfile)
+    const lockfiles = siblingLockfiles.get(options)?.get(file) ?? [file];
 
     // Scope name -> purls, merged across all lockfiles
     const scopeMap = new Map<string, Set<string>>();
