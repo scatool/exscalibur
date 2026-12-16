@@ -1,0 +1,14 @@
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[project]
+name = "include-groups-invalid"
+version = "0.0.1"
+requires-python = ">=3.9"
+
+[dependency-groups]
+# "a" and "b" include each other
+a = ["six", { include-group = "b" }]
+b = ["idna", { include-group = "A" }]
+c = ["certifi", { include-group = "missing" }]

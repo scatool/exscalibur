@@ -1,0 +1,1443 @@
+{
+  "packages": [
+    {
+      "purl": "pkg:npm/%40babel/code-frame@7.29.0",
+      "evidence": [
+        "Platforms/emscripten/browser_test/package-lock.json#20"
+      ],
+      "downloadLocation": "https://registry.npmjs.org/@babel/code-frame/-/code-frame-7.29.0.tgz"
+    },
+    {
+      "purl": "pkg:npm/%40babel/helper-validator-identifier@7.28.5",
+      "evidence": [
+        "Platforms/emscripten/browser_test/package-lock.json#34"
+      ],
+      "downloadLocation": "https://registry.npmjs.org/@babel/helper-validator-identifier/-/helper-validator-identifier-7.28.5.tgz"
+    },
+    {
+      "purl": "pkg:npm/%40playwright/test@1.63.0",
+      "evidence": [
+        "Platforms/emscripten/browser_test/package-lock.json#43"
+      ],
+      "downloadLocation": "https://registry.npmjs.org/@playwright/test/-/test-1.63.0.tgz"
+    },
+    {
+      "purl": "pkg:npm/%40types/minimist@1.2.5",
+      "evidence": [
+        "Platforms/emscripten/browser_test/package-lock.json#58"
+      ],
+      "downloadLocation": "https://registry.npmjs.org/@types/minimist/-/minimist-1.2.5.tgz"
+    },
+    {
+      "purl": "pkg:npm/%40types/node@26.6.3",
+      "evidence": [
+        "Platforms/emscripten/browser_test/package-lock.json#64"
+      ],
+      "downloadLocation": "https://registry.npmjs.org/@types/node/-/node-26.6.3.tgz"
+    },
+    {
+      "purl": "pkg:npm/%40types/normalize-package-data@2.4.4",
+      "evidence": [
+        "Platforms/emscripten/browser_test/package-lock.json#73"
+      ],
+      "downloadLocation": "https://registry.npmjs.org/@types/normalize-package-data/-/normalize-package-data-2.4.4.tgz"
+    },
+    {
+      "purl": "pkg:npm/ansi-styles@4.3.0",
+      "evidence": [
+        "Platforms/emscripten/browser_test/package-lock.json#79"
+      ],
+      "downloadLocation": "https://registry.npmjs.org/ansi-styles/-/ansi-styles-4.3.0.tgz"
+    },
+    {
+      "purl": "pkg:npm/arrify@1.0.1",
+      "evidence": [
+        "Platforms/emscripten/browser_test/package-lock.json#94"
+      ],
+      "downloadLocation": "https://registry.npmjs.org/arrify/-/arrify-1.0.1.tgz"
+    },
+    {
+      "purl": "pkg:npm/async@3.2.6",
+      "evidence": [
+        "Platforms/emscripten/browser_test/package-lock.json#103"
+      ],
+      "downloadLocation": "https://registry.npmjs.org/async/-/async-3.2.6.tgz"
+    },
+    {
+      "purl": "pkg:npm/basic-auth@2.0.1",
+      "evidence": [
+        "Platforms/emscripten/browser_test/package-lock.json#109"
+      ],
+      "downloadLocation": "https://registry.npmjs.org/basic-auth/-/basic-auth-2.0.1.tgz"
+    },
+    {
+      "purl": "pkg:npm/call-bind-apply-helpers@1.0.2",
+      "evidence": [
+        "Platforms/emscripten/browser_test/package-lock.json#121"
+      ],
+      "downloadLocation": "https://registry.npmjs.org/call-bind-apply-helpers/-/call-bind-apply-helpers-1.0.2.tgz"
+    },
+    {
+      "purl": "pkg:npm/call-bound@1.0.4",
+      "evidence": [
+        "Platforms/emscripten/browser_test/package-lock.json#134"
+      ],
+      "downloadLocation": "https://registry.npmjs.org/call-bound/-/call-bound-1.0.4.tgz"
+    },
+    {
+      "purl": "pkg:npm/camelcase-keys@7.0.2",
+      "evidence": [
+        "Platforms/emscripten/browser_test/package-lock.json#162"
+      ],
+      "downloadLocation": "https://registry.npmjs.org/camelcase-keys/-/camelcase-keys-7.0.2.tgz"
+    },
+    {
+      "purl": "pkg:npm/camelcase@6.3.0",
+      "evidence": [
+        "Platforms/emscripten/browser_test/package-lock.json#150"
+      ],
+      "downloadLocation": "https://registry.npmjs.org/camelcase/-/camelcase-6.3.0.tgz"
+    },
+    {
+      "purl": "pkg:npm/chalk@4.1.2",
+      "evidence": [
+        "Platforms/emscripten/browser_test/package-lock.json#180"
+      ],
+      "downloadLocation": "https://registry.npmjs.org/chalk/-/chalk-4.1.2.tgz"
+    },
+    {
+      "purl": "pkg:npm/color-convert@2.0.1",
+      "evidence": [
+        "Platforms/emscripten/browser_test/package-lock.json#196"
+      ],
+      "downloadLocation": "https://registry.npmjs.org/color-convert/-/color-convert-2.0.1.tgz"
+    },
+    {
+      "purl": "pkg:npm/color-name@1.1.4",
+      "evidence": [
+        "Platforms/emscripten/browser_test/package-lock.json#208"
+      ],
+      "downloadLocation": "https://registry.npmjs.org/color-name/-/color-name-1.1.4.tgz"
+    },
+    {
+      "purl": "pkg:npm/corser@2.0.1",
+      "evidence": [
+        "Platforms/emscripten/browser_test/package-lock.json#214"
+      ],
+      "downloadLocation": "https://registry.npmjs.org/corser/-/corser-2.0.1.tgz"
+    },
+    {
+      "purl": "pkg:npm/debug@4.4.1",
+      "evidence": [
+        "Platforms/emscripten/browser_test/package-lock.json#223"
+      ],
+      "downloadLocation": "https://registry.npmjs.org/debug/-/debug-4.4.1.tgz"
+    },
+    {
+      "purl": "pkg:npm/decamelize-keys@1.1.1",
+      "evidence": [
+        "Platforms/emscripten/browser_test/package-lock.json#252"
+      ],
+      "downloadLocation": "https://registry.npmjs.org/decamelize-keys/-/decamelize-keys-1.1.1.tgz"
+    },
+    {
+      "purl": "pkg:npm/decamelize@1.2.0",
+      "evidence": [
+        "Platforms/emscripten/browser_test/package-lock.json#268"
+      ],
+      "downloadLocation": "https://registry.npmjs.org/decamelize/-/decamelize-1.2.0.tgz"
+    },
+    {
+      "purl": "pkg:npm/decamelize@5.0.1",
+      "evidence": [
+        "Platforms/emscripten/browser_test/package-lock.json#240"
+      ],
+      "downloadLocation": "https://registry.npmjs.org/decamelize/-/decamelize-5.0.1.tgz"
+    },
+    {
+      "purl": "pkg:npm/dunder-proto@1.0.1",
+      "evidence": [
+        "Platforms/emscripten/browser_test/package-lock.json#286"
+      ],
+      "downloadLocation": "https://registry.npmjs.org/dunder-proto/-/dunder-proto-1.0.1.tgz"
+    },
+    {
+      "purl": "pkg:npm/error-ex@1.3.4",
+      "evidence": [
+        "Platforms/emscripten/browser_test/package-lock.json#300"
+      ],
+      "downloadLocation": "https://registry.npmjs.org/error-ex/-/error-ex-1.3.4.tgz"
+    },
+    {
+      "purl": "pkg:npm/es-define-property@1.0.1",
+      "evidence": [
+        "Platforms/emscripten/browser_test/package-lock.json#309"
+      ],
+      "downloadLocation": "https://registry.npmjs.org/es-define-property/-/es-define-property-1.0.1.tgz"
+    },
+    {
+      "purl": "pkg:npm/es-errors@1.3.0",
+      "evidence": [
+        "Platforms/emscripten/browser_test/package-lock.json#318"
+      ],
+      "downloadLocation": "https://registry.npmjs.org/es-errors/-/es-errors-1.3.0.tgz"
+    },
+    {
+      "purl": "pkg:npm/es-object-atoms@1.1.1",
+      "evidence": [
+        "Platforms/emscripten/browser_test/package-lock.json#327"
+      ],
+      "downloadLocation": "https://registry.npmjs.org/es-object-atoms/-/es-object-atoms-1.1.1.tgz"
+    },
+    {
+      "purl": "pkg:npm/eventemitter3@4.0.7",
+      "evidence": [
+        "Platforms/emscripten/browser_test/package-lock.json#339"
+      ],
+      "downloadLocation": "https://registry.npmjs.org/eventemitter3/-/eventemitter3-4.0.7.tgz"
+    },
+    {
+      "purl": "pkg:npm/find-up@5.0.0",
+      "evidence": [
+        "Platforms/emscripten/browser_test/package-lock.json#345"
+      ],
+      "downloadLocation": "https://registry.npmjs.org/find-up/-/find-up-5.0.0.tgz"
+    },
+    {
+      "purl": "pkg:npm/follow-redirects@1.16.0",
+      "evidence": [
+        "Platforms/emscripten/browser_test/package-lock.json#361"
+      ],
+      "downloadLocation": "https://registry.npmjs.org/follow-redirects/-/follow-redirects-1.16.0.tgz"
+    },
+    {
+      "purl": "pkg:npm/function-bind@1.1.2",
+      "evidence": [
+        "Platforms/emscripten/browser_test/package-lock.json#381"
+      ],
+      "downloadLocation": "https://registry.npmjs.org/function-bind/-/function-bind-1.1.2.tgz"
+    },
+    {
+      "purl": "pkg:npm/get-intrinsic@1.3.0",
+      "evidence": [
+        "Platforms/emscripten/browser_test/package-lock.json#390"
+      ],
+      "downloadLocation": "https://registry.npmjs.org/get-intrinsic/-/get-intrinsic-1.3.0.tgz"
+    },
+    {
+      "purl": "pkg:npm/get-port-cli@3.0.0",
+      "evidence": [
+        "Platforms/emscripten/browser_test/package-lock.json#426"
+      ],
+      "downloadLocation": "https://registry.npmjs.org/get-port-cli/-/get-port-cli-3.0.0.tgz"
+    },
+    {
+      "purl": "pkg:npm/get-port@6.1.2",
+      "evidence": [
+        "Platforms/emscripten/browser_test/package-lock.json#414"
+      ],
+      "downloadLocation": "https://registry.npmjs.org/get-port/-/get-port-6.1.2.tgz"
+    },
+    {
+      "purl": "pkg:npm/get-proto@1.0.1",
+      "evidence": [
+        "Platforms/emscripten/browser_test/package-lock.json#445"
+      ],
+      "downloadLocation": "https://registry.npmjs.org/get-proto/-/get-proto-1.0.1.tgz"
+    },
+    {
+      "purl": "pkg:npm/gopd@1.2.0",
+      "evidence": [
+        "Platforms/emscripten/browser_test/package-lock.json#458"
+      ],
+      "downloadLocation": "https://registry.npmjs.org/gopd/-/gopd-1.2.0.tgz"
+    },
+    {
+      "purl": "pkg:npm/hard-rejection@2.1.0",
+      "evidence": [
+        "Platforms/emscripten/browser_test/package-lock.json#470"
+      ],
+      "downloadLocation": "https://registry.npmjs.org/hard-rejection/-/hard-rejection-2.1.0.tgz"
+    },
+    {
+      "purl": "pkg:npm/has-flag@4.0.0",
+      "evidence": [
+        "Platforms/emscripten/browser_test/package-lock.json#479"
+      ],
+      "downloadLocation": "https://registry.npmjs.org/has-flag/-/has-flag-4.0.0.tgz"
+    },
+    {
+      "purl": "pkg:npm/has-symbols@1.1.0",
+      "evidence": [
+        "Platforms/emscripten/browser_test/package-lock.json#488"
+      ],
+      "downloadLocation": "https://registry.npmjs.org/has-symbols/-/has-symbols-1.1.0.tgz"
+    },
+    {
+      "purl": "pkg:npm/hasown@2.0.2",
+      "evidence": [
+        "Platforms/emscripten/browser_test/package-lock.json#500"
+      ],
+      "downloadLocation": "https://registry.npmjs.org/hasown/-/hasown-2.0.2.tgz"
+    },
+    {
+      "purl": "pkg:npm/he@1.2.0",
+      "evidence": [
+        "Platforms/emscripten/browser_test/package-lock.json#512"
+      ],
+      "downloadLocation": "https://registry.npmjs.org/he/-/he-1.2.0.tgz"
+    },
+    {
+      "purl": "pkg:npm/hosted-git-info@4.1.0",
+      "evidence": [
+        "Platforms/emscripten/browser_test/package-lock.json#521"
+      ],
+      "downloadLocation": "https://registry.npmjs.org/hosted-git-info/-/hosted-git-info-4.1.0.tgz"
+    },
+    {
+      "purl": "pkg:npm/html-encoding-sniffer@3.0.0",
+      "evidence": [
+        "Platforms/emscripten/browser_test/package-lock.json#533"
+      ],
+      "downloadLocation": "https://registry.npmjs.org/html-encoding-sniffer/-/html-encoding-sniffer-3.0.0.tgz"
+    },
+    {
+      "purl": "pkg:npm/http-proxy@1.18.1",
+      "evidence": [
+        "Platforms/emscripten/browser_test/package-lock.json#545"
+      ],
+      "downloadLocation": "https://registry.npmjs.org/http-proxy/-/http-proxy-1.18.1.tgz"
+    },
+    {
+      "purl": "pkg:npm/http-server@14.1.1",
+      "evidence": [
+        "Platforms/emscripten/browser_test/package-lock.json#559"
+      ],
+      "downloadLocation": "https://registry.npmjs.org/http-server/-/http-server-14.1.1.tgz"
+    },
+    {
+      "purl": "pkg:npm/iconv-lite@0.6.3",
+      "evidence": [
+        "Platforms/emscripten/browser_test/package-lock.json#586"
+      ],
+      "downloadLocation": "https://registry.npmjs.org/iconv-lite/-/iconv-lite-0.6.3.tgz"
+    },
+    {
+      "purl": "pkg:npm/indent-string@5.0.0",
+      "evidence": [
+        "Platforms/emscripten/browser_test/package-lock.json#598"
+      ],
+      "downloadLocation": "https://registry.npmjs.org/indent-string/-/indent-string-5.0.0.tgz"
+    },
+    {
+      "purl": "pkg:npm/is-arrayish@0.2.1",
+      "evidence": [
+        "Platforms/emscripten/browser_test/package-lock.json#610"
+      ],
+      "downloadLocation": "https://registry.npmjs.org/is-arrayish/-/is-arrayish-0.2.1.tgz"
+    },
+    {
+      "purl": "pkg:npm/is-core-module@2.16.1",
+      "evidence": [
+        "Platforms/emscripten/browser_test/package-lock.json#616"
+      ],
+      "downloadLocation": "https://registry.npmjs.org/is-core-module/-/is-core-module-2.16.1.tgz"
+    },
+    {
+      "purl": "pkg:npm/is-plain-obj@1.1.0",
+      "evidence": [
+        "Platforms/emscripten/browser_test/package-lock.json#631"
+      ],
+      "downloadLocation": "https://registry.npmjs.org/is-plain-obj/-/is-plain-obj-1.1.0.tgz"
+    },
+    {
+      "purl": "pkg:npm/js-tokens@4.0.0",
+      "evidence": [
+        "Platforms/emscripten/browser_test/package-lock.json#640"
+      ],
+      "downloadLocation": "https://registry.npmjs.org/js-tokens/-/js-tokens-4.0.0.tgz"
+    },
+    {
+      "purl": "pkg:npm/json-parse-even-better-errors@2.3.1",
+      "evidence": [
+        "Platforms/emscripten/browser_test/package-lock.json#646"
+      ],
+      "downloadLocation": "https://registry.npmjs.org/json-parse-even-better-errors/-/json-parse-even-better-errors-2.3.1.tgz"
+    },
+    {
+      "purl": "pkg:npm/kind-of@6.0.3",
+      "evidence": [
+        "Platforms/emscripten/browser_test/package-lock.json#652"
+      ],
+      "downloadLocation": "https://registry.npmjs.org/kind-of/-/kind-of-6.0.3.tgz"
+    },
+    {
+      "purl": "pkg:npm/lines-and-columns@1.2.4",
+      "evidence": [
+        "Platforms/emscripten/browser_test/package-lock.json#661"
+      ],
+      "downloadLocation": "https://registry.npmjs.org/lines-and-columns/-/lines-and-columns-1.2.4.tgz"
+    },
+    {
+      "purl": "pkg:npm/locate-path@6.0.0",
+      "evidence": [
+        "Platforms/emscripten/browser_test/package-lock.json#667"
+      ],
+      "downloadLocation": "https://registry.npmjs.org/locate-path/-/locate-path-6.0.0.tgz"
+    },
+    {
+      "purl": "pkg:npm/lru-cache@6.0.0",
+      "evidence": [
+        "Platforms/emscripten/browser_test/package-lock.json#682"
+      ],
+      "downloadLocation": "https://registry.npmjs.org/lru-cache/-/lru-cache-6.0.0.tgz"
+    },
+    {
+      "purl": "pkg:npm/map-obj@1.0.1",
+      "evidence": [
+        "Platforms/emscripten/browser_test/package-lock.json#277"
+      ],
+      "downloadLocation": "https://registry.npmjs.org/map-obj/-/map-obj-1.0.1.tgz"
+    },
+    {
+      "purl": "pkg:npm/map-obj@4.3.0",
+      "evidence": [
+        "Platforms/emscripten/browser_test/package-lock.json#694"
+      ],
+      "downloadLocation": "https://registry.npmjs.org/map-obj/-/map-obj-4.3.0.tgz"
+    },
+    {
+      "purl": "pkg:npm/math-intrinsics@1.1.0",
+      "evidence": [
+        "Platforms/emscripten/browser_test/package-lock.json#706"
+      ],
+      "downloadLocation": "https://registry.npmjs.org/math-intrinsics/-/math-intrinsics-1.1.0.tgz"
+    },
+    {
+      "purl": "pkg:npm/meow@10.1.5",
+      "evidence": [
+        "Platforms/emscripten/browser_test/package-lock.json#715"
+      ],
+      "downloadLocation": "https://registry.npmjs.org/meow/-/meow-10.1.5.tgz"
+    },
+    {
+      "purl": "pkg:npm/mime@1.6.0",
+      "evidence": [
+        "Platforms/emscripten/browser_test/package-lock.json#741"
+      ],
+      "downloadLocation": "https://registry.npmjs.org/mime/-/mime-1.6.0.tgz"
+    },
+    {
+      "purl": "pkg:npm/minimist-options@4.1.0",
+      "evidence": [
+        "Platforms/emscripten/browser_test/package-lock.json#762"
+      ],
+      "downloadLocation": "https://registry.npmjs.org/minimist-options/-/minimist-options-4.1.0.tgz"
+    },
+    {
+      "purl": "pkg:npm/minimist@1.2.8",
+      "evidence": [
+        "Platforms/emscripten/browser_test/package-lock.json#753"
+      ],
+      "downloadLocation": "https://registry.npmjs.org/minimist/-/minimist-1.2.8.tgz"
+    },
+    {
+      "purl": "pkg:npm/ms@2.1.3",
+      "evidence": [
+        "Platforms/emscripten/browser_test/package-lock.json#776"
+      ],
+      "downloadLocation": "https://registry.npmjs.org/ms/-/ms-2.1.3.tgz"
+    },
+    {
+      "purl": "pkg:npm/normalize-package-data@3.0.3",
+      "evidence": [
+        "Platforms/emscripten/browser_test/package-lock.json#782"
+      ],
+      "downloadLocation": "https://registry.npmjs.org/normalize-package-data/-/normalize-package-data-3.0.3.tgz"
+    },
+    {
+      "purl": "pkg:npm/object-inspect@1.13.4",
+      "evidence": [
+        "Platforms/emscripten/browser_test/package-lock.json#797"
+      ],
+      "downloadLocation": "https://registry.npmjs.org/object-inspect/-/object-inspect-1.13.4.tgz"
+    },
+    {
+      "purl": "pkg:npm/opener@1.5.2",
+      "evidence": [
+        "Platforms/emscripten/browser_test/package-lock.json#809"
+      ],
+      "downloadLocation": "https://registry.npmjs.org/opener/-/opener-1.5.2.tgz"
+    },
+    {
+      "purl": "pkg:npm/p-limit@3.1.0",
+      "evidence": [
+        "Platforms/emscripten/browser_test/package-lock.json#818"
+      ],
+      "downloadLocation": "https://registry.npmjs.org/p-limit/-/p-limit-3.1.0.tgz"
+    },
+    {
+      "purl": "pkg:npm/p-locate@5.0.0",
+      "evidence": [
+        "Platforms/emscripten/browser_test/package-lock.json#833"
+      ],
+      "downloadLocation": "https://registry.npmjs.org/p-locate/-/p-locate-5.0.0.tgz"
+    },
+    {
+      "purl": "pkg:npm/parse-json@5.2.0",
+      "evidence": [
+        "Platforms/emscripten/browser_test/package-lock.json#848"
+      ],
+      "downloadLocation": "https://registry.npmjs.org/parse-json/-/parse-json-5.2.0.tgz"
+    },
+    {
+      "purl": "pkg:npm/path-exists@4.0.0",
+      "evidence": [
+        "Platforms/emscripten/browser_test/package-lock.json#866"
+      ],
+      "downloadLocation": "https://registry.npmjs.org/path-exists/-/path-exists-4.0.0.tgz"
+    },
+    {
+      "purl": "pkg:npm/picocolors@1.1.1",
+      "evidence": [
+        "Platforms/emscripten/browser_test/package-lock.json#875"
+      ],
+      "downloadLocation": "https://registry.npmjs.org/picocolors/-/picocolors-1.1.1.tgz"
+    },
+    {
+      "purl": "pkg:npm/playwright-core@1.63.0",
+      "evidence": [
+        "Platforms/emscripten/browser_test/package-lock.json#896"
+      ],
+      "downloadLocation": "https://registry.npmjs.org/playwright-core/-/playwright-core-1.63.0.tgz"
+    },
+    {
+      "purl": "pkg:npm/playwright@1.63.0",
+      "evidence": [
+        "Platforms/emscripten/browser_test/package-lock.json#881"
+      ],
+      "downloadLocation": "https://registry.npmjs.org/playwright/-/playwright-1.63.0.tgz"
+    },
+    {
+      "purl": "pkg:npm/portfinder@1.0.37",
+      "evidence": [
+        "Platforms/emscripten/browser_test/package-lock.json#908"
+      ],
+      "downloadLocation": "https://registry.npmjs.org/portfinder/-/portfinder-1.0.37.tgz"
+    },
+    {
+      "purl": "pkg:npm/qs@6.15.0",
+      "evidence": [
+        "Platforms/emscripten/browser_test/package-lock.json#921"
+      ],
+      "downloadLocation": "https://registry.npmjs.org/qs/-/qs-6.15.0.tgz"
+    },
+    {
+      "purl": "pkg:npm/quick-lru@5.1.1",
+      "evidence": [
+        "Platforms/emscripten/browser_test/package-lock.json#936"
+      ],
+      "downloadLocation": "https://registry.npmjs.org/quick-lru/-/quick-lru-5.1.1.tgz"
+    },
+    {
+      "purl": "pkg:npm/read-pkg-up@8.0.0",
+      "evidence": [
+        "Platforms/emscripten/browser_test/package-lock.json#966"
+      ],
+      "downloadLocation": "https://registry.npmjs.org/read-pkg-up/-/read-pkg-up-8.0.0.tgz"
+    },
+    {
+      "purl": "pkg:npm/read-pkg@6.0.0",
+      "evidence": [
+        "Platforms/emscripten/browser_test/package-lock.json#948"
+      ],
+      "downloadLocation": "https://registry.npmjs.org/read-pkg/-/read-pkg-6.0.0.tgz"
+    },
+    {
+      "purl": "pkg:npm/redent@4.0.0",
+      "evidence": [
+        "Platforms/emscripten/browser_test/package-lock.json#983"
+      ],
+      "downloadLocation": "https://registry.npmjs.org/redent/-/redent-4.0.0.tgz"
+    },
+    {
+      "purl": "pkg:npm/requires-port@1.0.0",
+      "evidence": [
+        "Platforms/emscripten/browser_test/package-lock.json#999"
+      ],
+      "downloadLocation": "https://registry.npmjs.org/requires-port/-/requires-port-1.0.0.tgz"
+    },
+    {
+      "purl": "pkg:npm/safe-buffer@5.1.2",
+      "evidence": [
+        "Platforms/emscripten/browser_test/package-lock.json#1005"
+      ],
+      "downloadLocation": "https://registry.npmjs.org/safe-buffer/-/safe-buffer-5.1.2.tgz"
+    },
+    {
+      "purl": "pkg:npm/safer-buffer@2.1.2",
+      "evidence": [
+        "Platforms/emscripten/browser_test/package-lock.json#1011"
+      ],
+      "downloadLocation": "https://registry.npmjs.org/safer-buffer/-/safer-buffer-2.1.2.tgz"
+    },
+    {
+      "purl": "pkg:npm/secure-compare@3.0.1",
+      "evidence": [
+        "Platforms/emscripten/browser_test/package-lock.json#1017"
+      ],
+      "downloadLocation": "https://registry.npmjs.org/secure-compare/-/secure-compare-3.0.1.tgz"
+    },
+    {
+      "purl": "pkg:npm/semver@7.7.4",
+      "evidence": [
+        "Platforms/emscripten/browser_test/package-lock.json#1023"
+      ],
+      "downloadLocation": "https://registry.npmjs.org/semver/-/semver-7.7.4.tgz"
+    },
+    {
+      "purl": "pkg:npm/side-channel-list@1.0.0",
+      "evidence": [
+        "Platforms/emscripten/browser_test/package-lock.json#1054"
+      ],
+      "downloadLocation": "https://registry.npmjs.org/side-channel-list/-/side-channel-list-1.0.0.tgz"
+    },
+    {
+      "purl": "pkg:npm/side-channel-map@1.0.1",
+      "evidence": [
+        "Platforms/emscripten/browser_test/package-lock.json#1070"
+      ],
+      "downloadLocation": "https://registry.npmjs.org/side-channel-map/-/side-channel-map-1.0.1.tgz"
+    },
+    {
+      "purl": "pkg:npm/side-channel-weakmap@1.0.2",
+      "evidence": [
+        "Platforms/emscripten/browser_test/package-lock.json#1088"
+      ],
+      "downloadLocation": "https://registry.npmjs.org/side-channel-weakmap/-/side-channel-weakmap-1.0.2.tgz"
+    },
+    {
+      "purl": "pkg:npm/side-channel@1.1.0",
+      "evidence": [
+        "Platforms/emscripten/browser_test/package-lock.json#1035"
+      ],
+      "downloadLocation": "https://registry.npmjs.org/side-channel/-/side-channel-1.1.0.tgz"
+    },
+    {
+      "purl": "pkg:npm/spdx-correct@3.2.0",
+      "evidence": [
+        "Platforms/emscripten/browser_test/package-lock.json#1107"
+      ],
+      "downloadLocation": "https://registry.npmjs.org/spdx-correct/-/spdx-correct-3.2.0.tgz"
+    },
+    {
+      "purl": "pkg:npm/spdx-exceptions@2.5.0",
+      "evidence": [
+        "Platforms/emscripten/browser_test/package-lock.json#1117"
+      ],
+      "downloadLocation": "https://registry.npmjs.org/spdx-exceptions/-/spdx-exceptions-2.5.0.tgz"
+    },
+    {
+      "purl": "pkg:npm/spdx-expression-parse@3.0.1",
+      "evidence": [
+        "Platforms/emscripten/browser_test/package-lock.json#1123"
+      ],
+      "downloadLocation": "https://registry.npmjs.org/spdx-expression-parse/-/spdx-expression-parse-3.0.1.tgz"
+    },
+    {
+      "purl": "pkg:npm/spdx-license-ids@3.0.23",
+      "evidence": [
+        "Platforms/emscripten/browser_test/package-lock.json#1133"
+      ],
+      "downloadLocation": "https://registry.npmjs.org/spdx-license-ids/-/spdx-license-ids-3.0.23.tgz"
+    },
+    {
+      "purl": "pkg:npm/strip-indent@4.1.1",
+      "evidence": [
+        "Platforms/emscripten/browser_test/package-lock.json#1139"
+      ],
+      "downloadLocation": "https://registry.npmjs.org/strip-indent/-/strip-indent-4.1.1.tgz"
+    },
+    {
+      "purl": "pkg:npm/supports-color@7.2.0",
+      "evidence": [
+        "Platforms/emscripten/browser_test/package-lock.json#1151"
+      ],
+      "downloadLocation": "https://registry.npmjs.org/supports-color/-/supports-color-7.2.0.tgz"
+    },
+    {
+      "purl": "pkg:npm/trim-newlines@4.1.1",
+      "evidence": [
+        "Platforms/emscripten/browser_test/package-lock.json#1163"
+      ],
+      "downloadLocation": "https://registry.npmjs.org/trim-newlines/-/trim-newlines-4.1.1.tgz"
+    },
+    {
+      "purl": "pkg:npm/type-fest@1.4.0",
+      "evidence": [
+        "Platforms/emscripten/browser_test/package-lock.json#1175"
+      ],
+      "downloadLocation": "https://registry.npmjs.org/type-fest/-/type-fest-1.4.0.tgz"
+    },
+    {
+      "purl": "pkg:npm/undici-types@8.9.0",
+      "evidence": [
+        "Platforms/emscripten/browser_test/package-lock.json#1187"
+      ],
+      "downloadLocation": "https://registry.npmjs.org/undici-types/-/undici-types-8.9.0.tgz"
+    },
+    {
+      "purl": "pkg:npm/union@0.5.0",
+      "evidence": [
+        "Platforms/emscripten/browser_test/package-lock.json#1193"
+      ],
+      "downloadLocation": "https://registry.npmjs.org/union/-/union-0.5.0.tgz"
+    },
+    {
+      "purl": "pkg:npm/url-join@4.0.1",
+      "evidence": [
+        "Platforms/emscripten/browser_test/package-lock.json#1204"
+      ],
+      "downloadLocation": "https://registry.npmjs.org/url-join/-/url-join-4.0.1.tgz"
+    },
+    {
+      "purl": "pkg:npm/validate-npm-package-license@3.0.4",
+      "evidence": [
+        "Platforms/emscripten/browser_test/package-lock.json#1210"
+      ],
+      "downloadLocation": "https://registry.npmjs.org/validate-npm-package-license/-/validate-npm-package-license-3.0.4.tgz"
+    },
+    {
+      "purl": "pkg:npm/whatwg-encoding@2.0.0",
+      "evidence": [
+        "Platforms/emscripten/browser_test/package-lock.json#1220"
+      ],
+      "downloadLocation": "https://registry.npmjs.org/whatwg-encoding/-/whatwg-encoding-2.0.0.tgz"
+    },
+    {
+      "purl": "pkg:npm/yallist@4.0.0",
+      "evidence": [
+        "Platforms/emscripten/browser_test/package-lock.json#1232"
+      ],
+      "downloadLocation": "https://registry.npmjs.org/yallist/-/yallist-4.0.0.tgz"
+    },
+    {
+      "purl": "pkg:npm/yargs-parser@20.2.9",
+      "evidence": [
+        "Platforms/emscripten/browser_test/package-lock.json#1238"
+      ],
+      "downloadLocation": "https://registry.npmjs.org/yargs-parser/-/yargs-parser-20.2.9.tgz"
+    },
+    {
+      "purl": "pkg:npm/yocto-queue@0.1.0",
+      "evidence": [
+        "Platforms/emscripten/browser_test/package-lock.json#1247"
+      ],
+      "downloadLocation": "https://registry.npmjs.org/yocto-queue/-/yocto-queue-0.1.0.tgz"
+    },
+    {
+      "purl": "pkg:pypi/alabaster@1.0.0",
+      "evidence": [
+        "Doc/pylock.toml#8"
+      ]
+    },
+    {
+      "purl": "pkg:pypi/babel@2.18.0",
+      "evidence": [
+        "Doc/pylock.toml#14"
+      ]
+    },
+    {
+      "purl": "pkg:pypi/blurb",
+      "evidence": [
+        "Doc/requirements.txt#14"
+      ]
+    },
+    {
+      "purl": "pkg:pypi/blurb@2.3.0",
+      "evidence": [
+        "Doc/pylock.toml#20"
+      ]
+    },
+    {
+      "purl": "pkg:pypi/certifi@2026.10.19",
+      "evidence": [
+        "Doc/pylock.toml#26"
+      ]
+    },
+    {
+      "purl": "pkg:pypi/charset-normalizer@3.5.2",
+      "evidence": [
+        "Doc/pylock.toml#32"
+      ]
+    },
+    {
+      "purl": "pkg:pypi/colorama@0.4.6",
+      "evidence": [
+        "Doc/pylock.toml#162"
+      ]
+    },
+    {
+      "purl": "pkg:pypi/docutils@0.22.4",
+      "evidence": [
+        "Doc/pylock.toml#169"
+      ]
+    },
+    {
+      "purl": "pkg:pypi/hypothesis",
+      "evidence": [
+        "Tools/requirements-hypothesis.txt#4"
+      ]
+    },
+    {
+      "purl": "pkg:pypi/idna@3.20",
+      "evidence": [
+        "Doc/pylock.toml#175"
+      ]
+    },
+    {
+      "purl": "pkg:pypi/imagesize@1.5.0",
+      "evidence": [
+        "Doc/pylock.toml#181"
+      ]
+    },
+    {
+      "purl": "pkg:pypi/jinja2@3.1.6",
+      "evidence": [
+        "Doc/pylock.toml#187"
+      ]
+    },
+    {
+      "purl": "pkg:pypi/markupsafe@2.1.5",
+      "evidence": [
+        "Doc/pylock.toml#193"
+      ]
+    },
+    {
+      "purl": "pkg:pypi/mypy",
+      "evidence": [
+        "Tools/requirements-dev.txt#3"
+      ]
+    },
+    {
+      "purl": "pkg:pypi/packaging@24.2",
+      "evidence": [
+        "Doc/pylock.toml#210"
+      ]
+    },
+    {
+      "purl": "pkg:pypi/pygments",
+      "evidence": [
+        "Doc/requirements.txt#12"
+      ]
+    },
+    {
+      "purl": "pkg:pypi/pygments@2.21.0",
+      "evidence": [
+        "Doc/pylock.toml#216"
+      ]
+    },
+    {
+      "purl": "pkg:pypi/python-docs-theme",
+      "evidence": [
+        "Doc/requirements.txt#23"
+      ]
+    },
+    {
+      "purl": "pkg:pypi/python-docs-theme@2026.9.1",
+      "evidence": [
+        "Doc/pylock.toml#222"
+      ]
+    },
+    {
+      "purl": "pkg:pypi/requests@2.34.2",
+      "evidence": [
+        "Doc/pylock.toml#228"
+      ]
+    },
+    {
+      "purl": "pkg:pypi/roman-numerals@4.1.0",
+      "evidence": [
+        "Doc/pylock.toml#234"
+      ]
+    },
+    {
+      "purl": "pkg:pypi/snowballstemmer@2.2.0",
+      "evidence": [
+        "Doc/pylock.toml#240"
+      ]
+    },
+    {
+      "purl": "pkg:pypi/sphinx",
+      "evidence": [
+        "Doc/requirements.txt#10"
+      ]
+    },
+    {
+      "purl": "pkg:pypi/sphinx-linklint",
+      "evidence": [
+        "Doc/requirements.txt#16"
+      ]
+    },
+    {
+      "purl": "pkg:pypi/sphinx-linklint@2.0.2",
+      "evidence": [
+        "Doc/pylock.toml#252"
+      ]
+    },
+    {
+      "purl": "pkg:pypi/sphinx-notfound-page",
+      "evidence": [
+        "Doc/requirements.txt#17"
+      ]
+    },
+    {
+      "purl": "pkg:pypi/sphinx-notfound-page@1.0.4",
+      "evidence": [
+        "Doc/pylock.toml#258"
+      ]
+    },
+    {
+      "purl": "pkg:pypi/sphinx@9.1.1",
+      "evidence": [
+        "Doc/pylock.toml#246"
+      ]
+    },
+    {
+      "purl": "pkg:pypi/sphinxcontrib-applehelp@2.0.0",
+      "evidence": [
+        "Doc/pylock.toml#264"
+      ]
+    },
+    {
+      "purl": "pkg:pypi/sphinxcontrib-devhelp@2.0.0",
+      "evidence": [
+        "Doc/pylock.toml#270"
+      ]
+    },
+    {
+      "purl": "pkg:pypi/sphinxcontrib-htmlhelp@2.1.0",
+      "evidence": [
+        "Doc/pylock.toml#276"
+      ]
+    },
+    {
+      "purl": "pkg:pypi/sphinxcontrib-jsmath@1.0.1",
+      "evidence": [
+        "Doc/pylock.toml#282"
+      ]
+    },
+    {
+      "purl": "pkg:pypi/sphinxcontrib-qthelp@2.0.0",
+      "evidence": [
+        "Doc/pylock.toml#288"
+      ]
+    },
+    {
+      "purl": "pkg:pypi/sphinxcontrib-serializinghtml@2.0.0",
+      "evidence": [
+        "Doc/pylock.toml#294"
+      ]
+    },
+    {
+      "purl": "pkg:pypi/sphinxext-opengraph",
+      "evidence": [
+        "Doc/requirements.txt#18"
+      ]
+    },
+    {
+      "purl": "pkg:pypi/sphinxext-opengraph@0.13.0",
+      "evidence": [
+        "Doc/pylock.toml#300"
+      ]
+    },
+    {
+      "purl": "pkg:pypi/sphinxext-rediraffe",
+      "evidence": [
+        "Doc/requirements.txt#19"
+      ]
+    },
+    {
+      "purl": "pkg:pypi/sphinxext-rediraffe@0.3.0",
+      "evidence": [
+        "Doc/pylock.toml#306"
+      ]
+    },
+    {
+      "purl": "pkg:pypi/types-psutil",
+      "evidence": [
+        "Tools/requirements-dev.txt#6"
+      ]
+    },
+    {
+      "purl": "pkg:pypi/types-setuptools",
+      "evidence": [
+        "Tools/requirements-dev.txt#7"
+      ]
+    },
+    {
+      "purl": "pkg:pypi/urllib3@2.8.0",
+      "evidence": [
+        "Doc/pylock.toml#312"
+      ]
+    }
+  ],
+  "subprojects": [
+    {
+      "purl": "pkg:npm/browser_test@1.0.0",
+      "definitionFile": "Platforms/emscripten/browser_test/package.json",
+      "scopes": [
+        {
+          "scope": "dependencies",
+          "packages": [
+            "pkg:npm/%40playwright/test@1.63.0",
+            "pkg:npm/%40types/node@26.6.3",
+            "pkg:npm/get-port-cli@3.0.0",
+            "pkg:npm/http-server@14.1.1",
+            "pkg:npm/playwright@1.63.0"
+          ]
+        }
+      ]
+    },
+    {
+      "purl": "pkg:pypi/doc",
+      "definitionFile": "Doc/pylock.toml",
+      "scopes": [
+        {
+          "scope": "dependencies",
+          "packages": [
+            "pkg:pypi/alabaster@1.0.0",
+            "pkg:pypi/babel@2.18.0",
+            "pkg:pypi/blurb@2.3.0",
+            "pkg:pypi/certifi@2026.10.19",
+            "pkg:pypi/charset-normalizer@3.5.2",
+            "pkg:pypi/colorama@0.4.6",
+            "pkg:pypi/docutils@0.22.4",
+            "pkg:pypi/idna@3.20",
+            "pkg:pypi/imagesize@1.5.0",
+            "pkg:pypi/jinja2@3.1.6",
+            "pkg:pypi/markupsafe@2.1.5",
+            "pkg:pypi/packaging@24.2",
+            "pkg:pypi/pygments@2.21.0",
+            "pkg:pypi/python-docs-theme@2026.9.1",
+            "pkg:pypi/requests@2.34.2",
+            "pkg:pypi/roman-numerals@4.1.0",
+            "pkg:pypi/snowballstemmer@2.2.0",
+            "pkg:pypi/sphinx-linklint@2.0.2",
+            "pkg:pypi/sphinx-notfound-page@1.0.4",
+            "pkg:pypi/sphinx@9.1.1",
+            "pkg:pypi/sphinxcontrib-applehelp@2.0.0",
+            "pkg:pypi/sphinxcontrib-devhelp@2.0.0",
+            "pkg:pypi/sphinxcontrib-htmlhelp@2.1.0",
+            "pkg:pypi/sphinxcontrib-jsmath@1.0.1",
+            "pkg:pypi/sphinxcontrib-qthelp@2.0.0",
+            "pkg:pypi/sphinxcontrib-serializinghtml@2.0.0",
+            "pkg:pypi/sphinxext-opengraph@0.13.0",
+            "pkg:pypi/sphinxext-rediraffe@0.3.0",
+            "pkg:pypi/urllib3@2.8.0"
+          ]
+        }
+      ]
+    }
+  ],
+  "relationships": [
+    {
+      "from": "pkg:npm/%40babel/code-frame@7.29.0",
+      "to": [
+        "pkg:npm/%40babel/helper-validator-identifier@7.28.5",
+        "pkg:npm/js-tokens@4.0.0",
+        "pkg:npm/picocolors@1.1.1"
+      ]
+    },
+    {
+      "from": "pkg:npm/%40playwright/test@1.63.0",
+      "to": [
+        "pkg:npm/playwright@1.63.0"
+      ]
+    },
+    {
+      "from": "pkg:npm/%40types/node@26.6.3",
+      "to": [
+        "pkg:npm/undici-types@8.9.0"
+      ]
+    },
+    {
+      "from": "pkg:npm/ansi-styles@4.3.0",
+      "to": [
+        "pkg:npm/color-convert@2.0.1"
+      ]
+    },
+    {
+      "from": "pkg:npm/basic-auth@2.0.1",
+      "to": [
+        "pkg:npm/safe-buffer@5.1.2"
+      ]
+    },
+    {
+      "from": "pkg:npm/call-bind-apply-helpers@1.0.2",
+      "to": [
+        "pkg:npm/es-errors@1.3.0",
+        "pkg:npm/function-bind@1.1.2"
+      ]
+    },
+    {
+      "from": "pkg:npm/call-bound@1.0.4",
+      "to": [
+        "pkg:npm/call-bind-apply-helpers@1.0.2",
+        "pkg:npm/get-intrinsic@1.3.0"
+      ]
+    },
+    {
+      "from": "pkg:npm/camelcase-keys@7.0.2",
+      "to": [
+        "pkg:npm/camelcase@6.3.0",
+        "pkg:npm/map-obj@4.3.0",
+        "pkg:npm/quick-lru@5.1.1",
+        "pkg:npm/type-fest@1.4.0"
+      ]
+    },
+    {
+      "from": "pkg:npm/chalk@4.1.2",
+      "to": [
+        "pkg:npm/ansi-styles@4.3.0",
+        "pkg:npm/supports-color@7.2.0"
+      ]
+    },
+    {
+      "from": "pkg:npm/color-convert@2.0.1",
+      "to": [
+        "pkg:npm/color-name@1.1.4"
+      ]
+    },
+    {
+      "from": "pkg:npm/debug@4.4.1",
+      "to": [
+        "pkg:npm/ms@2.1.3"
+      ]
+    },
+    {
+      "from": "pkg:npm/decamelize-keys@1.1.1",
+      "to": [
+        "pkg:npm/decamelize@1.2.0",
+        "pkg:npm/map-obj@1.0.1"
+      ]
+    },
+    {
+      "from": "pkg:npm/dunder-proto@1.0.1",
+      "to": [
+        "pkg:npm/call-bind-apply-helpers@1.0.2",
+        "pkg:npm/es-errors@1.3.0",
+        "pkg:npm/gopd@1.2.0"
+      ]
+    },
+    {
+      "from": "pkg:npm/error-ex@1.3.4",
+      "to": [
+        "pkg:npm/is-arrayish@0.2.1"
+      ]
+    },
+    {
+      "from": "pkg:npm/es-object-atoms@1.1.1",
+      "to": [
+        "pkg:npm/es-errors@1.3.0"
+      ]
+    },
+    {
+      "from": "pkg:npm/find-up@5.0.0",
+      "to": [
+        "pkg:npm/locate-path@6.0.0",
+        "pkg:npm/path-exists@4.0.0"
+      ]
+    },
+    {
+      "from": "pkg:npm/get-intrinsic@1.3.0",
+      "to": [
+        "pkg:npm/call-bind-apply-helpers@1.0.2",
+        "pkg:npm/es-define-property@1.0.1",
+        "pkg:npm/es-errors@1.3.0",
+        "pkg:npm/es-object-atoms@1.1.1",
+        "pkg:npm/function-bind@1.1.2",
+        "pkg:npm/get-proto@1.0.1",
+        "pkg:npm/gopd@1.2.0",
+        "pkg:npm/has-symbols@1.1.0",
+        "pkg:npm/hasown@2.0.2",
+        "pkg:npm/math-intrinsics@1.1.0"
+      ]
+    },
+    {
+      "from": "pkg:npm/get-port-cli@3.0.0",
+      "to": [
+        "pkg:npm/get-port@6.1.2",
+        "pkg:npm/meow@10.1.5"
+      ]
+    },
+    {
+      "from": "pkg:npm/get-proto@1.0.1",
+      "to": [
+        "pkg:npm/dunder-proto@1.0.1",
+        "pkg:npm/es-object-atoms@1.1.1"
+      ]
+    },
+    {
+      "from": "pkg:npm/hasown@2.0.2",
+      "to": [
+        "pkg:npm/function-bind@1.1.2"
+      ]
+    },
+    {
+      "from": "pkg:npm/hosted-git-info@4.1.0",
+      "to": [
+        "pkg:npm/lru-cache@6.0.0"
+      ]
+    },
+    {
+      "from": "pkg:npm/html-encoding-sniffer@3.0.0",
+      "to": [
+        "pkg:npm/whatwg-encoding@2.0.0"
+      ]
+    },
+    {
+      "from": "pkg:npm/http-proxy@1.18.1",
+      "to": [
+        "pkg:npm/eventemitter3@4.0.7",
+        "pkg:npm/follow-redirects@1.16.0",
+        "pkg:npm/requires-port@1.0.0"
+      ]
+    },
+    {
+      "from": "pkg:npm/http-server@14.1.1",
+      "to": [
+        "pkg:npm/basic-auth@2.0.1",
+        "pkg:npm/chalk@4.1.2",
+        "pkg:npm/corser@2.0.1",
+        "pkg:npm/he@1.2.0",
+        "pkg:npm/html-encoding-sniffer@3.0.0",
+        "pkg:npm/http-proxy@1.18.1",
+        "pkg:npm/mime@1.6.0",
+        "pkg:npm/minimist@1.2.8",
+        "pkg:npm/opener@1.5.2",
+        "pkg:npm/portfinder@1.0.37",
+        "pkg:npm/secure-compare@3.0.1",
+        "pkg:npm/union@0.5.0",
+        "pkg:npm/url-join@4.0.1"
+      ]
+    },
+    {
+      "from": "pkg:npm/iconv-lite@0.6.3",
+      "to": [
+        "pkg:npm/safer-buffer@2.1.2"
+      ]
+    },
+    {
+      "from": "pkg:npm/is-core-module@2.16.1",
+      "to": [
+        "pkg:npm/hasown@2.0.2"
+      ]
+    },
+    {
+      "from": "pkg:npm/locate-path@6.0.0",
+      "to": [
+        "pkg:npm/p-locate@5.0.0"
+      ]
+    },
+    {
+      "from": "pkg:npm/lru-cache@6.0.0",
+      "to": [
+        "pkg:npm/yallist@4.0.0"
+      ]
+    },
+    {
+      "from": "pkg:npm/meow@10.1.5",
+      "to": [
+        "pkg:npm/%40types/minimist@1.2.5",
+        "pkg:npm/camelcase-keys@7.0.2",
+        "pkg:npm/decamelize-keys@1.1.1",
+        "pkg:npm/decamelize@5.0.1",
+        "pkg:npm/hard-rejection@2.1.0",
+        "pkg:npm/minimist-options@4.1.0",
+        "pkg:npm/normalize-package-data@3.0.3",
+        "pkg:npm/read-pkg-up@8.0.0",
+        "pkg:npm/redent@4.0.0",
+        "pkg:npm/trim-newlines@4.1.1",
+        "pkg:npm/type-fest@1.4.0",
+        "pkg:npm/yargs-parser@20.2.9"
+      ]
+    },
+    {
+      "from": "pkg:npm/minimist-options@4.1.0",
+      "to": [
+        "pkg:npm/arrify@1.0.1",
+        "pkg:npm/is-plain-obj@1.1.0",
+        "pkg:npm/kind-of@6.0.3"
+      ]
+    },
+    {
+      "from": "pkg:npm/normalize-package-data@3.0.3",
+      "to": [
+        "pkg:npm/hosted-git-info@4.1.0",
+        "pkg:npm/is-core-module@2.16.1",
+        "pkg:npm/semver@7.7.4",
+        "pkg:npm/validate-npm-package-license@3.0.4"
+      ]
+    },
+    {
+      "from": "pkg:npm/p-limit@3.1.0",
+      "to": [
+        "pkg:npm/yocto-queue@0.1.0"
+      ]
+    },
+    {
+      "from": "pkg:npm/p-locate@5.0.0",
+      "to": [
+        "pkg:npm/p-limit@3.1.0"
+      ]
+    },
+    {
+      "from": "pkg:npm/parse-json@5.2.0",
+      "to": [
+        "pkg:npm/%40babel/code-frame@7.29.0",
+        "pkg:npm/error-ex@1.3.4",
+        "pkg:npm/json-parse-even-better-errors@2.3.1",
+        "pkg:npm/lines-and-columns@1.2.4"
+      ]
+    },
+    {
+      "from": "pkg:npm/playwright@1.63.0",
+      "to": [
+        "pkg:npm/playwright-core@1.63.0"
+      ]
+    },
+    {
+      "from": "pkg:npm/portfinder@1.0.37",
+      "to": [
+        "pkg:npm/async@3.2.6",
+        "pkg:npm/debug@4.4.1"
+      ]
+    },
+    {
+      "from": "pkg:npm/qs@6.15.0",
+      "to": [
+        "pkg:npm/side-channel@1.1.0"
+      ]
+    },
+    {
+      "from": "pkg:npm/read-pkg-up@8.0.0",
+      "to": [
+        "pkg:npm/find-up@5.0.0",
+        "pkg:npm/read-pkg@6.0.0",
+        "pkg:npm/type-fest@1.4.0"
+      ]
+    },
+    {
+      "from": "pkg:npm/read-pkg@6.0.0",
+      "to": [
+        "pkg:npm/%40types/normalize-package-data@2.4.4",
+        "pkg:npm/normalize-package-data@3.0.3",
+        "pkg:npm/parse-json@5.2.0",
+        "pkg:npm/type-fest@1.4.0"
+      ]
+    },
+    {
+      "from": "pkg:npm/redent@4.0.0",
+      "to": [
+        "pkg:npm/indent-string@5.0.0",
+        "pkg:npm/strip-indent@4.1.1"
+      ]
+    },
+    {
+      "from": "pkg:npm/side-channel-list@1.0.0",
+      "to": [
+        "pkg:npm/es-errors@1.3.0",
+        "pkg:npm/object-inspect@1.13.4"
+      ]
+    },
+    {
+      "from": "pkg:npm/side-channel-map@1.0.1",
+      "to": [
+        "pkg:npm/call-bound@1.0.4",
+        "pkg:npm/es-errors@1.3.0",
+        "pkg:npm/get-intrinsic@1.3.0",
+        "pkg:npm/object-inspect@1.13.4"
+      ]
+    },
+    {
+      "from": "pkg:npm/side-channel-weakmap@1.0.2",
+      "to": [
+        "pkg:npm/call-bound@1.0.4",
+        "pkg:npm/es-errors@1.3.0",
+        "pkg:npm/get-intrinsic@1.3.0",
+        "pkg:npm/object-inspect@1.13.4",
+        "pkg:npm/side-channel-map@1.0.1"
+      ]
+    },
+    {
+      "from": "pkg:npm/side-channel@1.1.0",
+      "to": [
+        "pkg:npm/es-errors@1.3.0",
+        "pkg:npm/object-inspect@1.13.4",
+        "pkg:npm/side-channel-list@1.0.0",
+        "pkg:npm/side-channel-map@1.0.1",
+        "pkg:npm/side-channel-weakmap@1.0.2"
+      ]
+    },
+    {
+      "from": "pkg:npm/spdx-correct@3.2.0",
+      "to": [
+        "pkg:npm/spdx-expression-parse@3.0.1",
+        "pkg:npm/spdx-license-ids@3.0.23"
+      ]
+    },
+    {
+      "from": "pkg:npm/spdx-expression-parse@3.0.1",
+      "to": [
+        "pkg:npm/spdx-exceptions@2.5.0",
+        "pkg:npm/spdx-license-ids@3.0.23"
+      ]
+    },
+    {
+      "from": "pkg:npm/supports-color@7.2.0",
+      "to": [
+        "pkg:npm/has-flag@4.0.0"
+      ]
+    },
+    {
+      "from": "pkg:npm/union@0.5.0",
+      "to": [
+        "pkg:npm/qs@6.15.0"
+      ]
+    },
+    {
+      "from": "pkg:npm/validate-npm-package-license@3.0.4",
+      "to": [
+        "pkg:npm/spdx-correct@3.2.0",
+        "pkg:npm/spdx-expression-parse@3.0.1"
+      ]
+    },
+    {
+      "from": "pkg:npm/whatwg-encoding@2.0.0",
+      "to": [
+        "pkg:npm/iconv-lite@0.6.3"
+      ]
+    }
+  ],
+  "issues": [
+    {
+      "code": "requirementstxt.unresolved_dependencies",
+      "severity": "WARNING",
+      "message": "requirements.txt dependencies are unresolved and emitted as versionless PyPI PURLs. Use a lockfile for resolved versions and transitive relationships.",
+      "file": "Doc/requirements.txt"
+    },
+    {
+      "code": "requirementstxt.unresolved_dependencies",
+      "severity": "WARNING",
+      "message": "requirements.txt dependencies are unresolved and emitted as versionless PyPI PURLs. Use a lockfile for resolved versions and transitive relationships.",
+      "file": "Tools/requirements-dev.txt"
+    },
+    {
+      "code": "requirementstxt.unresolved_dependencies",
+      "severity": "WARNING",
+      "message": "requirements.txt dependencies are unresolved and emitted as versionless PyPI PURLs. Use a lockfile for resolved versions and transitive relationships.",
+      "file": "Tools/requirements-hypothesis.txt"
+    }
+  ]
+}

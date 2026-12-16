@@ -1,0 +1,535 @@
+{
+  "packages": [
+    {
+      "purl": "pkg:pypi/accessible-pygments@0.0.5",
+      "evidence": [
+        "pylock.docs.toml#6"
+      ]
+    },
+    {
+      "purl": "pkg:pypi/alabaster@1.0.0",
+      "evidence": [
+        "pylock.docs.toml#13"
+      ]
+    },
+    {
+      "purl": "pkg:pypi/anyio@4.15.1",
+      "evidence": [
+        "pylock.docs.toml#20"
+      ]
+    },
+    {
+      "purl": "pkg:pypi/astroid@4.3.1",
+      "evidence": [
+        "pylock.docs.toml#27"
+      ]
+    },
+    {
+      "purl": "pkg:pypi/babel@2.18.0",
+      "evidence": [
+        "pylock.docs.toml#34"
+      ]
+    },
+    {
+      "purl": "pkg:pypi/backports-tarfile@1.2.0",
+      "evidence": [
+        "pylock.package.toml#6"
+      ]
+    },
+    {
+      "purl": "pkg:pypi/beautifulsoup4@4.15.0",
+      "evidence": [
+        "pylock.docs.toml#41"
+      ]
+    },
+    {
+      "purl": "pkg:pypi/build@1.6.1",
+      "evidence": [
+        "pylock.package.toml#13"
+      ]
+    },
+    {
+      "purl": "pkg:pypi/certifi@2026.7.22",
+      "evidence": [
+        "pylock.docs.toml#48",
+        "pylock.package.toml#19"
+      ]
+    },
+    {
+      "purl": "pkg:pypi/cffi@2.1.1",
+      "evidence": [
+        "pylock.package.toml#25"
+      ]
+    },
+    {
+      "purl": "pkg:pypi/charset-normalizer@3.5.1",
+      "evidence": [
+        "pylock.docs.toml#55",
+        "pylock.package.toml#77"
+      ]
+    },
+    {
+      "purl": "pkg:pypi/click@8.5.0",
+      "evidence": [
+        "pylock.docs.toml#218"
+      ]
+    },
+    {
+      "purl": "pkg:pypi/colorama@0.4.6",
+      "evidence": [
+        "pylock.docs.toml#225",
+        "pylock.package.toml#239"
+      ]
+    },
+    {
+      "purl": "pkg:pypi/cryptography@50.0.1",
+      "evidence": [
+        "pylock.package.toml#246"
+      ]
+    },
+    {
+      "purl": "pkg:pypi/docutils@0.21.2",
+      "evidence": [
+        "pylock.docs.toml#232"
+      ]
+    },
+    {
+      "purl": "pkg:pypi/docutils@0.22.4",
+      "evidence": [
+        "pylock.docs.toml#239"
+      ]
+    },
+    {
+      "purl": "pkg:pypi/docutils@0.23",
+      "evidence": [
+        "pylock.package.toml#285"
+      ]
+    },
+    {
+      "purl": "pkg:pypi/exceptiongroup@1.3.1",
+      "evidence": [
+        "pylock.docs.toml#246"
+      ]
+    },
+    {
+      "purl": "pkg:pypi/furo@2025.12.19",
+      "evidence": [
+        "pylock.docs.toml#253"
+      ]
+    },
+    {
+      "purl": "pkg:pypi/h11@0.16.0",
+      "evidence": [
+        "pylock.docs.toml#260"
+      ]
+    },
+    {
+      "purl": "pkg:pypi/id@1.6.1",
+      "evidence": [
+        "pylock.package.toml#291"
+      ]
+    },
+    {
+      "purl": "pkg:pypi/idna@3.19",
+      "evidence": [
+        "pylock.docs.toml#267",
+        "pylock.package.toml#297"
+      ]
+    },
+    {
+      "purl": "pkg:pypi/imagesize@2.0.1",
+      "evidence": [
+        "pylock.docs.toml#274"
+      ]
+    },
+    {
+      "purl": "pkg:pypi/importlib-metadata@9.0.1",
+      "evidence": [
+        "pylock.package.toml#303"
+      ]
+    },
+    {
+      "purl": "pkg:pypi/jaraco-classes@3.4.0",
+      "evidence": [
+        "pylock.package.toml#310"
+      ]
+    },
+    {
+      "purl": "pkg:pypi/jaraco-context@6.1.2",
+      "evidence": [
+        "pylock.package.toml#317"
+      ]
+    },
+    {
+      "purl": "pkg:pypi/jaraco-functools@4.6.0",
+      "evidence": [
+        "pylock.package.toml#324"
+      ]
+    },
+    {
+      "purl": "pkg:pypi/jeepney@0.9.0",
+      "evidence": [
+        "pylock.package.toml#331"
+      ]
+    },
+    {
+      "purl": "pkg:pypi/jinja2@3.1.6",
+      "evidence": [
+        "pylock.docs.toml#281"
+      ]
+    },
+    {
+      "purl": "pkg:pypi/keyring@25.7.0",
+      "evidence": [
+        "pylock.package.toml#338"
+      ]
+    },
+    {
+      "purl": "pkg:pypi/markdown-it-py@4.2.0",
+      "evidence": [
+        "pylock.package.toml#345"
+      ]
+    },
+    {
+      "purl": "pkg:pypi/markupsafe@3.0.3",
+      "evidence": [
+        "pylock.docs.toml#288"
+      ]
+    },
+    {
+      "purl": "pkg:pypi/mdurl@0.1.2",
+      "evidence": [
+        "pylock.package.toml#351"
+      ]
+    },
+    {
+      "purl": "pkg:pypi/more-itertools@11.1.0",
+      "evidence": [
+        "pylock.package.toml#357"
+      ]
+    },
+    {
+      "purl": "pkg:pypi/nh3@0.3.7",
+      "evidence": [
+        "pylock.package.toml#364"
+      ]
+    },
+    {
+      "purl": "pkg:pypi/packaging@26.3",
+      "evidence": [
+        "pylock.docs.toml#373",
+        "pylock.package.toml#397"
+      ]
+    },
+    {
+      "purl": "pkg:pypi/pycparser@3.0",
+      "evidence": [
+        "pylock.package.toml#403"
+      ]
+    },
+    {
+      "purl": "pkg:pypi/pygments@2.21.0",
+      "evidence": [
+        "pylock.docs.toml#380",
+        "pylock.package.toml#410"
+      ]
+    },
+    {
+      "purl": "pkg:pypi/pyproject-hooks@1.2.0",
+      "evidence": [
+        "pylock.package.toml#416"
+      ]
+    },
+    {
+      "purl": "pkg:pypi/pywin32-ctypes@0.2.3",
+      "evidence": [
+        "pylock.package.toml#422"
+      ]
+    },
+    {
+      "purl": "pkg:pypi/pyyaml@6.0.3",
+      "evidence": [
+        "pylock.docs.toml#387"
+      ]
+    },
+    {
+      "purl": "pkg:pypi/readme-renderer@46.0",
+      "evidence": [
+        "pylock.package.toml#429"
+      ]
+    },
+    {
+      "purl": "pkg:pypi/requests-toolbelt@1.0.0",
+      "evidence": [
+        "pylock.package.toml#441"
+      ]
+    },
+    {
+      "purl": "pkg:pypi/requests@2.34.2",
+      "evidence": [
+        "pylock.docs.toml#451",
+        "pylock.package.toml#435"
+      ]
+    },
+    {
+      "purl": "pkg:pypi/rfc3986@2.0.0",
+      "evidence": [
+        "pylock.package.toml#447"
+      ]
+    },
+    {
+      "purl": "pkg:pypi/rich@15.0.0",
+      "evidence": [
+        "pylock.package.toml#453"
+      ]
+    },
+    {
+      "purl": "pkg:pypi/roman-numerals@4.1.0",
+      "evidence": [
+        "pylock.docs.toml#458"
+      ]
+    },
+    {
+      "purl": "pkg:pypi/ruff@0.16.7",
+      "evidence": [
+        "pylock.code.toml#6"
+      ]
+    },
+    {
+      "purl": "pkg:pypi/secretstorage@3.5.0",
+      "evidence": [
+        "pylock.package.toml#459"
+      ]
+    },
+    {
+      "purl": "pkg:pypi/snowballstemmer@3.1.1",
+      "evidence": [
+        "pylock.docs.toml#465"
+      ]
+    },
+    {
+      "purl": "pkg:pypi/soupsieve@2.9.2",
+      "evidence": [
+        "pylock.docs.toml#472"
+      ]
+    },
+    {
+      "purl": "pkg:pypi/sphinx-autoapi@3.8.1",
+      "evidence": [
+        "pylock.docs.toml#500"
+      ]
+    },
+    {
+      "purl": "pkg:pypi/sphinx-autobuild@2024.10.3",
+      "evidence": [
+        "pylock.docs.toml#507"
+      ]
+    },
+    {
+      "purl": "pkg:pypi/sphinx-autobuild@2025.8.25",
+      "evidence": [
+        "pylock.docs.toml#514"
+      ]
+    },
+    {
+      "purl": "pkg:pypi/sphinx-basic-ng@1.0.0b2",
+      "evidence": [
+        "pylock.docs.toml#521"
+      ]
+    },
+    {
+      "purl": "pkg:pypi/sphinx-copybutton@0.5.2",
+      "evidence": [
+        "pylock.docs.toml#528"
+      ]
+    },
+    {
+      "purl": "pkg:pypi/sphinx-design@0.6.1",
+      "evidence": [
+        "pylock.docs.toml#535"
+      ]
+    },
+    {
+      "purl": "pkg:pypi/sphinx-design@0.7.0",
+      "evidence": [
+        "pylock.docs.toml#542"
+      ]
+    },
+    {
+      "purl": "pkg:pypi/sphinx-issues@6.0.0",
+      "evidence": [
+        "pylock.docs.toml#549"
+      ]
+    },
+    {
+      "purl": "pkg:pypi/sphinx-version-warning@1.1.2",
+      "evidence": [
+        "pylock.docs.toml#556"
+      ]
+    },
+    {
+      "purl": "pkg:pypi/sphinx@8.1.3",
+      "evidence": [
+        "pylock.docs.toml#479"
+      ]
+    },
+    {
+      "purl": "pkg:pypi/sphinx@9.0.4",
+      "evidence": [
+        "pylock.docs.toml#486"
+      ]
+    },
+    {
+      "purl": "pkg:pypi/sphinx@9.1.0",
+      "evidence": [
+        "pylock.docs.toml#493"
+      ]
+    },
+    {
+      "purl": "pkg:pypi/sphinxcontrib-applehelp@2.0.0",
+      "evidence": [
+        "pylock.docs.toml#563"
+      ]
+    },
+    {
+      "purl": "pkg:pypi/sphinxcontrib-devhelp@2.0.0",
+      "evidence": [
+        "pylock.docs.toml#570"
+      ]
+    },
+    {
+      "purl": "pkg:pypi/sphinxcontrib-htmlhelp@2.1.0",
+      "evidence": [
+        "pylock.docs.toml#577"
+      ]
+    },
+    {
+      "purl": "pkg:pypi/sphinxcontrib-jsmath@1.0.1",
+      "evidence": [
+        "pylock.docs.toml#584"
+      ]
+    },
+    {
+      "purl": "pkg:pypi/sphinxcontrib-qthelp@2.0.0",
+      "evidence": [
+        "pylock.docs.toml#591"
+      ]
+    },
+    {
+      "purl": "pkg:pypi/sphinxcontrib-serializinghtml@2.0.0",
+      "evidence": [
+        "pylock.docs.toml#598"
+      ]
+    },
+    {
+      "purl": "pkg:pypi/starlette@1.6.0",
+      "evidence": [
+        "pylock.docs.toml#605"
+      ]
+    },
+    {
+      "purl": "pkg:pypi/tomli@2.4.1",
+      "evidence": [
+        "pylock.docs.toml#612",
+        "pylock.package.toml#466"
+      ]
+    },
+    {
+      "purl": "pkg:pypi/twine@7.0.0",
+      "evidence": [
+        "pylock.package.toml#520"
+      ]
+    },
+    {
+      "purl": "pkg:pypi/typing-extensions@4.16.0",
+      "evidence": [
+        "pylock.docs.toml#666",
+        "pylock.package.toml#526"
+      ]
+    },
+    {
+      "purl": "pkg:pypi/urllib3@2.7.0",
+      "evidence": [
+        "pylock.docs.toml#673",
+        "pylock.package.toml#533"
+      ]
+    },
+    {
+      "purl": "pkg:pypi/uvicorn@0.52.4",
+      "evidence": [
+        "pylock.docs.toml#680"
+      ]
+    },
+    {
+      "purl": "pkg:pypi/watchfiles@1.2.0",
+      "evidence": [
+        "pylock.docs.toml#687"
+      ]
+    },
+    {
+      "purl": "pkg:pypi/websockets@16.1.1",
+      "evidence": [
+        "pylock.docs.toml#801"
+      ]
+    },
+    {
+      "purl": "pkg:pypi/websockets@17.1",
+      "evidence": [
+        "pylock.docs.toml#917"
+      ]
+    },
+    {
+      "purl": "pkg:pypi/zipp@4.1.0",
+      "evidence": [
+        "pylock.package.toml#539"
+      ]
+    }
+  ],
+  "subprojects": [
+    {
+      "purl": "pkg:pypi/cloup",
+      "definitionFile": "pyproject.toml",
+      "scopes": [
+        {
+          "scope": "dependencies",
+          "packages": [
+            "pkg:pypi/click@8.5.0",
+            "pkg:pypi/typing-extensions@4.16.0"
+          ]
+        },
+        {
+          "scope": "env.code",
+          "packages": [
+            "pkg:pypi/ruff@0.16.7"
+          ]
+        },
+        {
+          "scope": "env.docs",
+          "packages": [
+            "pkg:pypi/furo@2025.12.19",
+            "pkg:pypi/sphinx-autoapi@3.8.1",
+            "pkg:pypi/sphinx-autobuild@2024.10.3",
+            "pkg:pypi/sphinx-autobuild@2025.8.25",
+            "pkg:pypi/sphinx-copybutton@0.5.2",
+            "pkg:pypi/sphinx-design@0.6.1",
+            "pkg:pypi/sphinx-design@0.7.0",
+            "pkg:pypi/sphinx-issues@6.0.0",
+            "pkg:pypi/sphinx-version-warning@1.1.2",
+            "pkg:pypi/sphinx@8.1.3",
+            "pkg:pypi/sphinx@9.0.4",
+            "pkg:pypi/sphinx@9.1.0"
+          ]
+        },
+        {
+          "scope": "env.package",
+          "packages": [
+            "pkg:pypi/build@1.6.1",
+            "pkg:pypi/twine@7.0.0"
+          ]
+        }
+      ]
+    }
+  ],
+  "relationships": [],
+  "issues": []
+}
