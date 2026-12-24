@@ -84,6 +84,61 @@ view identity or graph equivalence from a digest. Serialization of a complete no
 result uses the same deterministic encoding. These conventions do not authorize
 rewriting IDs in imported results.
 
+## Compact encoding
+
+Results are written for persistent storage and transfer. The sections above define the
+**expanded** representation, which is the result model itself. `encodeResult` produces
+an equivalent **compact** representation, marked by `"encoding": "compact/1"`, and
+`decodeResult` restores the expanded result. The encoding is lossless: decoding yields
+a result deeply equal to the one encoded, including record order, absent fields and
+additive data. It changes no identity, topology or selection semantics and needs no
+new format version. A reader that does not know a result's `encoding` value must
+reject it. The expanded representation has no `encoding` field, so `encoding`,
+`defaults`, `views` and `edges` are not available as additive top-level fields.
+
+A compact result keeps `formatVersion`, `codebase`, `packages`, `subprojects`, `issues`
+and additive top-level fields unchanged, and adds:
+
+| Field      | Content                                                                     |
+| ---------- | --------------------------------------------------------------------------- |
+| `views`    | Table of distinct dependency view records                                   |
+| `edges`    | Table of distinct dependency records                                        |
+| `defaults` | `view` and `edge` objects giving the most frequent value of selected fields |
+| `graphs`   | Graph records whose `nodes` and `edges` are index lists into the two tables |
+
+Each of the following substitutions is reversed exactly by the decoder:
+
+- **Shared records.** A view or dependency record that is equal in several graphs is
+  stored once. Each graph still lists its own nodes and edges, in order, so sharing a
+  record never makes one graph's adjacency reachable in another. An index list element
+  is either one index or a run `[first, count]` of consecutive indexes.
+- **View references.** A dependency's `from` and `to` are indexes into `views`.
+- **Catalog references.** A package view's `purl` is the index of its catalog entry in
+  `packages`. A project view whose `project` holds only `purl` and `definitionFile`
+  stores the index of that entry in `subprojects` as `project` and omits `purl`. An
+  integer in a package view's `artifacts` is an index into the `artifacts` of its
+  catalog entry.
+- **Defaults.** A record omits a field equal to its default. Where a default exists
+  and the original field is absent, the record stores `null`. Defaults apply only to
+  the view fields `dependencyCompleteness` and `evidence` and the dependency fields
+  `relation`, `status`, `selection`, `kind`, `optional` and `evidence`, none of which
+  can be `null` in the expanded representation.
+- **Conventional request IDs.** `requested.id` equal to the JSON text of
+  `[from view ID, kind, requested.name]` is stored as `0`.
+- **Roots.** A root omits `node` when it equals the root's `id`, and `project` when
+  it equals the `project` of its view.
+
+`serializeResult` writes the compact representation as deterministic text: object
+keys sorted as in the reference encoding, no insignificant whitespace, and one line
+per record of the top-level tables so large results stay diffable. `deserializeResult`
+reads either representation.
+
+`omitAttributes` is separate and **lossy**. It removes named attributes from views and
+dependencies, typically verbatim copies of native lockfile records that the normalized
+fields already cover. Topology and queries are unaffected because attributes never
+redefine them. Graph IDs are not recomputed: an ID keeps identifying the full
+observation, so it no longer equals the content digest of the reduced graph.
+
 ## Conformance inputs
 
 [wire-fixtures.json](./wire-fixtures.json) contains small language-neutral structural

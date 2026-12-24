@@ -235,6 +235,9 @@ of a relationship kind; `NoAssertionElement` records unknown coverage and never 
 a fabricated component or dependency request.
 
 The CLI writes format 2 and retains extractor failures as unknown-coverage observations.
+Its output uses the lossless [compact encoding](./WIRE_FORMAT.md#compact-encoding) and
+omits verbatim native lockfile records unless `--native-records` is given; `--format
+expanded` writes the indented result model instead.
 Native adapters also exist for Go modules, Maven trees, Gradle configuration snapshots,
 Python requirements/pyproject/Pipfile/Poetry/PDM, UV exports, Dockerfiles, GitHub Actions,
 Conan and vcpkg. These preserve the capabilities of the existing extractors; no new

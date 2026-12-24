@@ -26,6 +26,15 @@ export type {
 export { analyzerResultSchema, parseResult, validateResult } from "./validate.ts";
 export { createDependencyGraph, normalizeDependencyGraph, normalizeResult } from "./normalize.ts";
 export { createEmptyResult, mergeResults } from "./merge.ts";
+export { omitAttributes } from "./attributes.ts";
+export {
+  COMPACT_ENCODING,
+  decodeResult,
+  deserializeResult,
+  encodeResult,
+  serializeResult,
+} from "./compact.ts";
+export type { CompactAnalyzerResult } from "./compact.ts";
 export { queryDependencies } from "./query.ts";
 export { filesExtractor } from "./files-extractor.ts";
 export type {

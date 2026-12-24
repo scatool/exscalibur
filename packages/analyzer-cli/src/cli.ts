@@ -9,12 +9,14 @@ import {
   pnpmLockExtractor,
   yarnBerryExtractor,
   yarnLockExtractor,
+  nativeRecordAttributes as javascriptNativeRecords,
 } from "@scatool/analyzer-plugin-javascript";
 import { dockerfileExtractor } from "@scatool/analyzer-plugin-containers";
 import { gradleExtractor } from "@scatool/analyzer-plugin-gradle";
 import { gomodExtractor } from "@scatool/analyzer-plugin-go";
 import { extractor as uvExtractor } from "@scatool/analyzer-plugin-uv";
 import { writeTextFile } from "@scatool/analyzer-core";
+import { formatResult, type OutputFormat } from "./output.ts";
 import { analyze } from "./analysis.ts";
 import { extractor as githubActionsExtractor } from "@scatool/analyzer-plugin-github-actions";
 import {
@@ -23,8 +25,12 @@ import {
   pdmLockExtractor,
   pyprojectTomlExtractor,
   requirementsTxtExtractor,
+  nativeRecordAttributes as pythonNativeRecords,
 } from "@scatool/analyzer-plugin-python";
-import { cargoLockExtractor } from "@scatool/analyzer-plugin-rust";
+import {
+  cargoLockExtractor,
+  nativeRecordAttributes as rustNativeRecords,
+} from "@scatool/analyzer-plugin-rust";
 import { mavenExtractor } from "@scatool/analyzer-plugin-maven";
 import { extractor as cyclonedxExtractor } from "@scatool/analyzer-plugin-cdx";
 import { extractor as spdxExtractor } from "@scatool/analyzer-plugin-spdx";
@@ -173,6 +179,23 @@ program
       }
     },
   )
+  .option(
+    "--format <format>",
+    "Output representation: compact (lossless storage encoding) or expanded (indented result model)",
+    (value: string): OutputFormat => {
+      if (value !== "compact" && value !== "expanded") {
+        console.error(`Invalid value given for --format: '${value}' has to be compact or expanded`);
+        process.exit(1);
+      }
+      return value;
+    },
+    "compact" as OutputFormat,
+  )
+  .option(
+    "--native-records",
+    "Keep verbatim copies of lockfile records on dependency views (much larger output)",
+    false,
+  )
   .addHelpText(
     "after",
     `
@@ -204,6 +227,7 @@ Examples:
   exscalibur /repo /output.json
   exscalibur --enable packagejson,bunlock /repo /output.json
   exscalibur --disable gradle,maven /repo /output.json
+  exscalibur --format expanded --native-records /repo /output.json
   exscalibur --ignore "**/node_modules/**,test/repositories/**,**/__fixtures__/**" /repo /output.json
   exscalibur --extractor-options 'packagejson.ignore=["**/node_modules/**", "**/additional_dir/**"]' /repo /output.json
   exscalibur --extractor-options-json '{"packagejson":{"ignore":["**/node_modules/**", "**/additional_dir/**"]}}' /repo /output.json
@@ -275,6 +299,7 @@ Examples:
         extractors,
         parsedOptions,
         options.ignore,
+        { format: options.format, nativeRecords: options.nativeRecords },
       );
     } catch (error) {
       console.error("Fatal error:", error instanceof Error ? error.message : String(error));
@@ -306,6 +331,7 @@ async function runAnalysis(
   extractors: Extractor[],
   options: ExtractorOptions,
   globalIgnorePatterns: string[],
+  output: { format: OutputFormat; nativeRecords: boolean },
 ): Promise<void> {
   console.error("Running analysis...");
   const mergedResult = await analyze(codebasePath, extractors, options, globalIgnorePatterns);
@@ -316,6 +342,14 @@ async function runAnalysis(
 
   console.error("");
   console.error(`Writing output to ${outputPath}...`);
-  await writeTextFile(outputPath, JSON.stringify(mergedResult, null, 2));
+  await writeTextFile(
+    outputPath,
+    formatResult(mergedResult, {
+      format: output.format,
+      omitAttributes: output.nativeRecords
+        ? []
+        : [...javascriptNativeRecords, ...pythonNativeRecords, ...rustNativeRecords],
+    }),
+  );
   console.error("Done!");
 }
