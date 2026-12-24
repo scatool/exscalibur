@@ -111,6 +111,14 @@ activation or synthesize the transitive effects of newly requested extras. Those
 changes require a native resolved observation or an explicit condition evaluator
 with sufficient source data.
 
+`listScopePackages` is the simple package-level reading for consumers that do not need
+views: for every root of every graph it returns the PURLs in that root's closure, which
+of them are direct, which are only conditionally reachable, and the unresolved requests.
+It is computed per root from the contextual graph, so a package shared by two scopes
+never lends one scope the dependencies it has in the other. Graphs are not merged. A
+project scope described by several observations yields one entry per observation, and
+the caller chooses by `interpretation`.
+
 ### Conservative query contract
 
 `definite` means at least one traversed path was proven applicable. `conditional`

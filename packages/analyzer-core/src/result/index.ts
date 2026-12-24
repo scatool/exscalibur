@@ -36,7 +36,8 @@ export {
   serializeResult,
 } from "./compact.ts";
 export type { CompactAnalyzerResult } from "./compact.ts";
-export { queryDependencies } from "./query.ts";
+export { listScopePackages, queryDependencies } from "./query.ts";
+export type { ScopePackages } from "./query.ts";
 export { filesExtractor } from "./files-extractor.ts";
 export type {
   ExtractionRuntimeOptions,
