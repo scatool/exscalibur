@@ -1,205 +1,56 @@
 {
-  "packages": [
-    {
-      "purl": "pkg:npm/%40arethetypeswrong/cli@0.17.1",
-      "evidence": [
-        "package.json#69"
-      ]
-    },
-    {
-      "purl": "pkg:npm/%40ljharb/eslint-config@21.1.1",
-      "evidence": [
-        "package.json#70"
-      ]
-    },
-    {
-      "purl": "pkg:npm/%40ljharb/tsconfig@0.2.2",
-      "evidence": [
-        "package.json#71"
-      ]
-    },
-    {
-      "purl": "pkg:npm/%40types/call-bind@1.0.5",
-      "evidence": [
-        "package.json#72"
-      ]
-    },
-    {
-      "purl": "pkg:npm/%40types/es-abstract@1.17.9",
-      "evidence": [
-        "package.json#73"
-      ]
-    },
-    {
-      "purl": "pkg:npm/%40types/for-each@0.3.3",
-      "evidence": [
-        "package.json#74"
-      ]
-    },
-    {
-      "purl": "pkg:npm/%40types/gopd@1.0.3",
-      "evidence": [
-        "package.json#75"
-      ]
-    },
-    {
-      "purl": "pkg:npm/%40types/is-callable@1.1.2",
-      "evidence": [
-        "package.json#76"
-      ]
-    },
-    {
-      "purl": "pkg:npm/%40types/make-arrow-function@1.2.2",
-      "evidence": [
-        "package.json#77"
-      ]
-    },
-    {
-      "purl": "pkg:npm/%40types/make-generator-function@2.0.3",
-      "evidence": [
-        "package.json#78"
-      ]
-    },
-    {
-      "purl": "pkg:npm/%40types/object-inspect@1.13.0",
-      "evidence": [
-        "package.json#79"
-      ]
-    },
-    {
-      "purl": "pkg:npm/%40types/tape@5.8.0",
-      "evidence": [
-        "package.json#80"
-      ]
-    },
-    {
-      "purl": "pkg:npm/auto-changelog@2.5.0",
-      "evidence": [
-        "package.json#81"
-      ]
-    },
-    {
-      "purl": "pkg:npm/available-typed-arrays@1.0.7",
-      "evidence": [
-        "package.json#60"
-      ]
-    },
-    {
-      "purl": "pkg:npm/call-bind@1.0.8",
-      "evidence": [
-        "package.json#61"
-      ]
-    },
-    {
-      "purl": "pkg:npm/eslint@8.8.0",
-      "evidence": [
-        "package.json#82"
-      ]
-    },
-    {
-      "purl": "pkg:npm/evalmd@0.0.19",
-      "evidence": [
-        "package.json#83"
-      ]
-    },
-    {
-      "purl": "pkg:npm/for-each@0.3.3",
-      "evidence": [
-        "package.json#62"
-      ]
-    },
-    {
-      "purl": "pkg:npm/gopd@1.2.0",
-      "evidence": [
-        "package.json#63"
-      ]
-    },
-    {
-      "purl": "pkg:npm/has-proto@1.2.0",
-      "evidence": [
-        "package.json#64"
-      ]
-    },
-    {
-      "purl": "pkg:npm/in-publish@2.0.1",
-      "evidence": [
-        "package.json#84"
-      ]
-    },
-    {
-      "purl": "pkg:npm/is-callable@1.2.7",
-      "evidence": [
-        "package.json#85"
-      ]
-    },
-    {
-      "purl": "pkg:npm/is-typed-array@1.1.15",
-      "evidence": [
-        "package.json#65"
-      ]
-    },
-    {
-      "purl": "pkg:npm/make-arrow-function@1.2.0",
-      "evidence": [
-        "package.json#86"
-      ]
-    },
-    {
-      "purl": "pkg:npm/make-generator-function@2.0.0",
-      "evidence": [
-        "package.json#87"
-      ]
-    },
-    {
-      "purl": "pkg:npm/npmignore@0.3.1",
-      "evidence": [
-        "package.json#88"
-      ]
-    },
-    {
-      "purl": "pkg:npm/nyc@10.3.2",
-      "evidence": [
-        "package.json#89"
-      ]
-    },
-    {
-      "purl": "pkg:npm/object-inspect@1.13.3",
-      "evidence": [
-        "package.json#90"
-      ]
-    },
-    {
-      "purl": "pkg:npm/possible-typed-array-names@1.0.0",
-      "evidence": [
-        "package.json#91"
-      ]
-    },
-    {
-      "purl": "pkg:npm/reflect.getprototypeof@1.0.9",
-      "evidence": [
-        "package.json#66"
-      ]
-    },
-    {
-      "purl": "pkg:npm/safe-publish-latest@2.0.0",
-      "evidence": [
-        "package.json#14"
-      ]
-    },
-    {
-      "purl": "pkg:npm/tape@5.9.0",
-      "evidence": [
-        "package.json#93"
-      ]
-    },
-    {
-      "purl": "pkg:npm/typescript@next",
-      "evidence": [
-        "package.json#94"
-      ]
-    }
-  ],
-  "subprojects": [],
-  "relationships": [],
-  "issues": []
+"codebase":"integration:inspect-js/typed-array-byte-offset@6ec90e8b52ad0ad68644663fe6970928044feb7d",
+"defaults":{"edge":{"evidence":["package.json"],"kind":"devDependencies","optional":false,"relation":"depends-on","selection":"selected","status":"declared"},"view":{"dependencyCompleteness":"complete","evidence":["package.json"]}},
+"edges":[
+{"from":0,"kind":"dependencies","requested":{"id":0,"name":"available-typed-arrays","specifier":"^1.0.7"}},
+{"from":0,"kind":"dependencies","requested":{"id":0,"name":"call-bind","specifier":"^1.0.8"}},
+{"from":0,"kind":"dependencies","requested":{"id":0,"name":"for-each","specifier":"^0.3.3"}},
+{"from":0,"kind":"dependencies","requested":{"id":0,"name":"gopd","specifier":"^1.2.0"}},
+{"from":0,"kind":"dependencies","requested":{"id":0,"name":"has-proto","specifier":"^1.2.0"}},
+{"from":0,"kind":"dependencies","requested":{"id":0,"name":"is-typed-array","specifier":"^1.1.15"}},
+{"from":0,"kind":"dependencies","requested":{"id":0,"name":"reflect.getprototypeof","specifier":"^1.0.9"}},
+{"from":1,"requested":{"id":0,"name":"@arethetypeswrong/cli","specifier":"^0.17.1"}},
+{"from":1,"requested":{"id":0,"name":"@ljharb/eslint-config","specifier":"^21.1.1"}},
+{"from":1,"requested":{"id":0,"name":"@ljharb/tsconfig","specifier":"^0.2.2"}},
+{"from":1,"requested":{"id":0,"name":"@types/call-bind","specifier":"^1.0.5"}},
+{"from":1,"requested":{"id":0,"name":"@types/es-abstract","specifier":"^1.17.9"}},
+{"from":1,"requested":{"id":0,"name":"@types/for-each","specifier":"^0.3.3"}},
+{"from":1,"requested":{"id":0,"name":"@types/gopd","specifier":"^1.0.3"}},
+{"from":1,"requested":{"id":0,"name":"@types/is-callable","specifier":"^1.1.2"}},
+{"from":1,"requested":{"id":0,"name":"@types/make-arrow-function","specifier":"^1.2.2"}},
+{"from":1,"requested":{"id":0,"name":"@types/make-generator-function","specifier":"^2.0.3"}},
+{"from":1,"requested":{"id":0,"name":"@types/object-inspect","specifier":"^1.13.0"}},
+{"from":1,"requested":{"id":0,"name":"@types/tape","specifier":"^5.8.0"}},
+{"from":1,"requested":{"id":0,"name":"auto-changelog","specifier":"^2.5.0"}},
+{"from":1,"requested":{"id":0,"name":"eslint","specifier":"=8.8.0"}},
+{"from":1,"requested":{"id":0,"name":"evalmd","specifier":"^0.0.19"}},
+{"from":1,"requested":{"id":0,"name":"in-publish","specifier":"^2.0.1"}},
+{"from":1,"requested":{"id":0,"name":"is-callable","specifier":"^1.2.7"}},
+{"from":1,"requested":{"id":0,"name":"make-arrow-function","specifier":"^1.2.0"}},
+{"from":1,"requested":{"id":0,"name":"make-generator-function","specifier":"^2.0.0"}},
+{"from":1,"requested":{"id":0,"name":"npmignore","specifier":"^0.3.1"}},
+{"from":1,"requested":{"id":0,"name":"nyc","specifier":"^10.3.2"}},
+{"from":1,"requested":{"id":0,"name":"object-inspect","specifier":"^1.13.3"}},
+{"from":1,"requested":{"id":0,"name":"possible-typed-array-names","specifier":"^1.0.0"}},
+{"from":1,"requested":{"id":0,"name":"safe-publish-latest","specifier":"^2.0.0"}},
+{"from":1,"requested":{"id":0,"name":"tape","specifier":"^5.9.0"}},
+{"from":1,"requested":{"id":0,"name":"typescript","specifier":"next"}}
+],
+"encoding":"compact/1",
+"formatVersion":2,
+"graphs":[
+{"attributes":{},"edges":[[0,33]],"id":"[\"packagejson\",\"package.json\",\"packagejson:ba0f6b992a30ed5f2af1b40fb4f3ec3f00506b592589c706674e88fd31dcc59f\"]","interpretation":"declared","nodes":[[0,5]],"rootCompleteness":"complete","roots":[{"id":"scope:[\"package.json\",\"dependencies\"]","scope":"dependencies"},{"id":"scope:[\"package.json\",\"devDependencies\"]","scope":"devDependencies"},{"id":"scope:[\"package.json\",\"optionalDependencies\"]","scope":"optionalDependencies"},{"id":"scope:[\"package.json\",\"peerDependencies\"]","scope":"peerDependencies"}],"source":{"extractor":"packagejson","files":["package.json"]}}
+],
+"issues":[],
+"packages":[],
+"subprojects":[
+{"definitionFile":"package.json","evidence":["package.json"],"identityObservations":[{"source":{"extractor":"packagejson","files":["package.json"],"key":"\".\""},"synthesizedPurl":false}],"purl":"pkg:npm/typed-array-byte-offset@1.0.4"}
+],
+"views":[
+{"id":"scope:[\"package.json\",\"dependencies\"]","project":0},
+{"id":"scope:[\"package.json\",\"devDependencies\"]","project":0},
+{"id":"scope:[\"package.json\",\"optionalDependencies\"]","project":0},
+{"id":"scope:[\"package.json\",\"peerDependencies\"]","project":0},
+{"attributes":{"npm:projectMetadata":{"engines":{"node":">= 0.4"},"name":"typed-array-byte-offset","version":"1.0.4"}},"dependencyCompleteness":"unknown","id":"workspace:\".\"","locator":".","project":0}
+]
 }

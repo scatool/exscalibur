@@ -1,55 +1,31 @@
 {
-  "packages": [
-    {
-      "purl": "pkg:npm/%40codemirror/autocomplete@6.0.0",
-      "evidence": [
-        "package.json#29"
-      ]
-    },
-    {
-      "purl": "pkg:npm/%40codemirror/buildhelper@1.0.0",
-      "evidence": [
-        "package.json#38"
-      ]
-    },
-    {
-      "purl": "pkg:npm/%40codemirror/commands@6.0.0",
-      "evidence": [
-        "package.json#30"
-      ]
-    },
-    {
-      "purl": "pkg:npm/%40codemirror/language@6.0.0",
-      "evidence": [
-        "package.json#31"
-      ]
-    },
-    {
-      "purl": "pkg:npm/%40codemirror/lint@6.0.0",
-      "evidence": [
-        "package.json#32"
-      ]
-    },
-    {
-      "purl": "pkg:npm/%40codemirror/search@6.0.0",
-      "evidence": [
-        "package.json#33"
-      ]
-    },
-    {
-      "purl": "pkg:npm/%40codemirror/state@6.0.0",
-      "evidence": [
-        "package.json#34"
-      ]
-    },
-    {
-      "purl": "pkg:npm/%40codemirror/view@6.0.0",
-      "evidence": [
-        "package.json#35"
-      ]
-    }
-  ],
-  "subprojects": [],
-  "relationships": [],
-  "issues": []
+"codebase":"integration:codemirror/basic-setup@76462c05acb10fe77e0f04edd7fcddfeb9987abd",
+"defaults":{"edge":{"evidence":["package.json"],"kind":"dependencies","optional":false,"relation":"depends-on","selection":"selected","status":"declared"},"view":{"dependencyCompleteness":"complete","evidence":["package.json"]}},
+"edges":[
+{"from":0,"requested":{"id":0,"name":"@codemirror/autocomplete","specifier":"^6.0.0"}},
+{"from":0,"requested":{"id":0,"name":"@codemirror/commands","specifier":"^6.0.0"}},
+{"from":0,"requested":{"id":0,"name":"@codemirror/language","specifier":"^6.0.0"}},
+{"from":0,"requested":{"id":0,"name":"@codemirror/lint","specifier":"^6.0.0"}},
+{"from":0,"requested":{"id":0,"name":"@codemirror/search","specifier":"^6.0.0"}},
+{"from":0,"requested":{"id":0,"name":"@codemirror/state","specifier":"^6.0.0"}},
+{"from":0,"requested":{"id":0,"name":"@codemirror/view","specifier":"^6.0.0"}},
+{"from":1,"kind":"devDependencies","requested":{"id":0,"name":"@codemirror/buildhelper","specifier":"^1.0.0"}}
+],
+"encoding":"compact/1",
+"formatVersion":2,
+"graphs":[
+{"attributes":{},"edges":[[0,8]],"id":"[\"packagejson\",\"package.json\",\"packagejson:ce536c115ebf7603e5c4e6160daf5b3187877d6d5fdb99331792031bfe7e9659\"]","interpretation":"declared","nodes":[[0,5]],"rootCompleteness":"complete","roots":[{"id":"scope:[\"package.json\",\"dependencies\"]","scope":"dependencies"},{"id":"scope:[\"package.json\",\"devDependencies\"]","scope":"devDependencies"},{"id":"scope:[\"package.json\",\"optionalDependencies\"]","scope":"optionalDependencies"},{"id":"scope:[\"package.json\",\"peerDependencies\"]","scope":"peerDependencies"}],"source":{"extractor":"packagejson","files":["package.json"]}}
+],
+"issues":[],
+"packages":[],
+"subprojects":[
+{"definitionFile":"package.json","evidence":["package.json"],"identityObservations":[{"source":{"extractor":"packagejson","files":["package.json"],"key":"\".\""},"synthesizedPurl":false}],"purl":"pkg:npm/codemirror@6.0.2"}
+],
+"views":[
+{"id":"scope:[\"package.json\",\"dependencies\"]","project":0},
+{"id":"scope:[\"package.json\",\"devDependencies\"]","project":0},
+{"id":"scope:[\"package.json\",\"optionalDependencies\"]","project":0},
+{"id":"scope:[\"package.json\",\"peerDependencies\"]","project":0},
+{"attributes":{"npm:projectMetadata":{"name":"codemirror","type":"module","version":"6.0.2"}},"dependencyCompleteness":"unknown","id":"workspace:\".\"","locator":".","project":0}
+]
 }

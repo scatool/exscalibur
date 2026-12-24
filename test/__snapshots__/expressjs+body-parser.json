@@ -1,121 +1,42 @@
 {
-  "packages": [
-    {
-      "purl": "pkg:npm/bytes@3.1.2",
-      "evidence": [
-        "package.json#16"
-      ]
-    },
-    {
-      "purl": "pkg:npm/content-type@1.0.5",
-      "evidence": [
-        "package.json#17"
-      ]
-    },
-    {
-      "purl": "pkg:npm/debug@4.4.3",
-      "evidence": [
-        "package.json#18"
-      ]
-    },
-    {
-      "purl": "pkg:npm/eslint-config-standard@14.1.1",
-      "evidence": [
-        "package.json#28"
-      ]
-    },
-    {
-      "purl": "pkg:npm/eslint-plugin-import@2.31.0",
-      "evidence": [
-        "package.json#29"
-      ]
-    },
-    {
-      "purl": "pkg:npm/eslint-plugin-markdown@3.0.1",
-      "evidence": [
-        "package.json#30"
-      ]
-    },
-    {
-      "purl": "pkg:npm/eslint-plugin-node@11.1.0",
-      "evidence": [
-        "package.json#31"
-      ]
-    },
-    {
-      "purl": "pkg:npm/eslint-plugin-promise@6.6.0",
-      "evidence": [
-        "package.json#32"
-      ]
-    },
-    {
-      "purl": "pkg:npm/eslint-plugin-standard@4.1.0",
-      "evidence": [
-        "package.json#33"
-      ]
-    },
-    {
-      "purl": "pkg:npm/eslint@8.57.1",
-      "evidence": [
-        "package.json#27"
-      ]
-    },
-    {
-      "purl": "pkg:npm/http-errors@2.0.0",
-      "evidence": [
-        "package.json#19"
-      ]
-    },
-    {
-      "purl": "pkg:npm/iconv-lite@0.7.0",
-      "evidence": [
-        "package.json#20"
-      ]
-    },
-    {
-      "purl": "pkg:npm/mocha@11.1.0",
-      "evidence": [
-        "package.json#34"
-      ]
-    },
-    {
-      "purl": "pkg:npm/nyc@17.1.0",
-      "evidence": [
-        "package.json#35"
-      ]
-    },
-    {
-      "purl": "pkg:npm/on-finished@2.4.1",
-      "evidence": [
-        "package.json#21"
-      ]
-    },
-    {
-      "purl": "pkg:npm/qs@6.14.0",
-      "evidence": [
-        "package.json#22"
-      ]
-    },
-    {
-      "purl": "pkg:npm/raw-body@3.0.1",
-      "evidence": [
-        "package.json#23"
-      ]
-    },
-    {
-      "purl": "pkg:npm/supertest@7.0.0",
-      "evidence": [
-        "package.json#36"
-      ]
-    },
-    {
-      "purl": "pkg:npm/type-is@2.0.1",
-      "evidence": [
-        "package.json#24"
-      ]
-    }
-  ],
-  "subprojects": [],
-  "relationships": [],
-  "issues": []
+"codebase":"integration:expressjs/body-parser@b85fe580d3c924d042e73ab5ba416374c2a55f6b",
+"defaults":{"edge":{"evidence":["package.json"],"kind":"devDependencies","optional":false,"relation":"depends-on","selection":"selected","status":"declared"},"view":{"dependencyCompleteness":"complete","evidence":["package.json"]}},
+"edges":[
+{"from":0,"kind":"dependencies","requested":{"id":0,"name":"bytes","specifier":"^3.1.2"}},
+{"from":0,"kind":"dependencies","requested":{"id":0,"name":"content-type","specifier":"^1.0.5"}},
+{"from":0,"kind":"dependencies","requested":{"id":0,"name":"debug","specifier":"^4.4.3"}},
+{"from":0,"kind":"dependencies","requested":{"id":0,"name":"http-errors","specifier":"^2.0.0"}},
+{"from":0,"kind":"dependencies","requested":{"id":0,"name":"iconv-lite","specifier":"^0.7.0"}},
+{"from":0,"kind":"dependencies","requested":{"id":0,"name":"on-finished","specifier":"^2.4.1"}},
+{"from":0,"kind":"dependencies","requested":{"id":0,"name":"qs","specifier":"^6.14.0"}},
+{"from":0,"kind":"dependencies","requested":{"id":0,"name":"raw-body","specifier":"^3.0.1"}},
+{"from":0,"kind":"dependencies","requested":{"id":0,"name":"type-is","specifier":"^2.0.1"}},
+{"from":1,"requested":{"id":0,"name":"eslint-config-standard","specifier":"^14.1.1"}},
+{"from":1,"requested":{"id":0,"name":"eslint-plugin-import","specifier":"^2.31.0"}},
+{"from":1,"requested":{"id":0,"name":"eslint-plugin-markdown","specifier":"^3.0.1"}},
+{"from":1,"requested":{"id":0,"name":"eslint-plugin-node","specifier":"^11.1.0"}},
+{"from":1,"requested":{"id":0,"name":"eslint-plugin-promise","specifier":"^6.6.0"}},
+{"from":1,"requested":{"id":0,"name":"eslint-plugin-standard","specifier":"^4.1.0"}},
+{"from":1,"requested":{"id":0,"name":"eslint","specifier":"^8.57.1"}},
+{"from":1,"requested":{"id":0,"name":"mocha","specifier":"^11.1.0"}},
+{"from":1,"requested":{"id":0,"name":"nyc","specifier":"^17.1.0"}},
+{"from":1,"requested":{"id":0,"name":"supertest","specifier":"^7.0.0"}}
+],
+"encoding":"compact/1",
+"formatVersion":2,
+"graphs":[
+{"attributes":{},"edges":[[0,19]],"id":"[\"packagejson\",\"package.json\",\"packagejson:465c35a1f7e6e1d1d336f8ae1e4851355e2e5d7ed004a014bdd92102100a49a4\"]","interpretation":"declared","nodes":[[0,5]],"rootCompleteness":"complete","roots":[{"id":"scope:[\"package.json\",\"dependencies\"]","scope":"dependencies"},{"id":"scope:[\"package.json\",\"devDependencies\"]","scope":"devDependencies"},{"id":"scope:[\"package.json\",\"optionalDependencies\"]","scope":"optionalDependencies"},{"id":"scope:[\"package.json\",\"peerDependencies\"]","scope":"peerDependencies"}],"source":{"extractor":"packagejson","files":["package.json"]}}
+],
+"issues":[],
+"packages":[],
+"subprojects":[
+{"definitionFile":"package.json","evidence":["package.json"],"identityObservations":[{"source":{"extractor":"packagejson","files":["package.json"],"key":"\".\""},"synthesizedPurl":false}],"purl":"pkg:npm/body-parser@2.2.0"}
+],
+"views":[
+{"id":"scope:[\"package.json\",\"dependencies\"]","project":0},
+{"id":"scope:[\"package.json\",\"devDependencies\"]","project":0},
+{"id":"scope:[\"package.json\",\"optionalDependencies\"]","project":0},
+{"id":"scope:[\"package.json\",\"peerDependencies\"]","project":0},
+{"attributes":{"npm:projectMetadata":{"engines":{"node":">=18"},"name":"body-parser","version":"2.2.0"}},"dependencyCompleteness":"unknown","id":"workspace:\".\"","locator":".","project":0}
+]
 }

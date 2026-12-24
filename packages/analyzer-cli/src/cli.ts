@@ -14,7 +14,9 @@ import { dockerfileExtractor } from "@scatool/analyzer-plugin-containers";
 import { gradleExtractor } from "@scatool/analyzer-plugin-gradle";
 import { gomodExtractor } from "@scatool/analyzer-plugin-go";
 import { extractor as uvExtractor } from "@scatool/analyzer-plugin-uv";
-import { mergeResults, writeTextFile } from "@scatool/analyzer-core";
+import { writeTextFile } from "@scatool/analyzer-core";
+import { formatResult, type OutputFormat } from "./output.ts";
+import { analyze } from "./analysis.ts";
 import { extractor as githubActionsExtractor } from "@scatool/analyzer-plugin-github-actions";
 import {
   pipfileLockExtractor,
@@ -29,7 +31,7 @@ import { mavenExtractor } from "@scatool/analyzer-plugin-maven";
 import { extractor as cyclonedxExtractor } from "@scatool/analyzer-plugin-cdx";
 import { extractor as spdxExtractor } from "@scatool/analyzer-plugin-spdx";
 import { ortExtractor } from "@scatool/analyzer-plugin-ort";
-import type { AnalyzerResult, ExtractionRuntimeOptions, Extractor } from "@scatool/analyzer-core";
+import type { DetailLevel, Extractor } from "@scatool/analyzer-core";
 import { resolve } from "path";
 import { z } from "zod";
 
@@ -173,6 +175,33 @@ program
       }
     },
   )
+  .option(
+    "--format <format>",
+    "Output representation: compact (lossless storage encoding) or expanded (indented result model)",
+    (value: string): OutputFormat => {
+      if (value !== "compact" && value !== "expanded") {
+        console.error(`Invalid value given for --format: '${value}' has to be compact or expanded`);
+        process.exit(1);
+      }
+      return value;
+    },
+    "compact" as OutputFormat,
+  )
+  .option(
+    "--detail <level>",
+    "How much of each observation to store: essential (dependency graphs only), standard, " +
+      "extended (adds native attributes and lockfile records) or full (everything extracted)",
+    (value: string): DetailLevel => {
+      if (!["essential", "standard", "extended", "full"].includes(value)) {
+        console.error(
+          `Invalid value given for --detail: '${value}' has to be essential, standard, extended or full`,
+        );
+        process.exit(1);
+      }
+      return value as DetailLevel;
+    },
+    "standard" as DetailLevel,
+  )
   .addHelpText(
     "after",
     `
@@ -205,9 +234,14 @@ Examples:
   exscalibur /repo /output.json
   exscalibur --enable packagejson,bunlock /repo /output.json
   exscalibur --disable gradle,maven /repo /output.json
+  exscalibur --detail essential /repo /output.json
+  exscalibur --format expanded --detail full /repo /output.json
   exscalibur --ignore "**/node_modules/**,test/repositories/**,**/__fixtures__/**" /repo /output.json
   exscalibur --extractor-options 'packagejson.ignore=["**/node_modules/**", "**/additional_dir/**"]' /repo /output.json
   exscalibur --extractor-options-json '{"packagejson":{"ignore":["**/node_modules/**", "**/additional_dir/**"]}}' /repo /output.json
+
+The output is plain JSON. Store and transfer it compressed: gzip typically makes it 6-8 times
+smaller, for example "gzip /output.json".
 `,
   )
   .action(async (codebasePath, outputPath, options) => {
@@ -277,6 +311,7 @@ Examples:
         extractors,
         parsedOptions,
         options.ignore,
+        { format: options.format, detail: options.detail },
       );
     } catch (error) {
       console.error("Fatal error:", error instanceof Error ? error.message : String(error));
@@ -308,49 +343,24 @@ async function runAnalysis(
   extractors: Extractor[],
   options: ExtractorOptions,
   globalIgnorePatterns: string[],
+  output: { format: OutputFormat; detail: DetailLevel },
 ): Promise<void> {
-  const extractionRuntimeOptions: ExtractionRuntimeOptions = { ignore: globalIgnorePatterns };
-
   console.error("Running analysis...");
-  console.error(`Codebase: ${codebasePath}`);
-  console.error(`Output: ${outputPath}`);
-  console.error(`Active extractors: ${extractors.map((e) => e.name).join(", ")}`);
-  if (globalIgnorePatterns.length > 0) {
-    console.error(`Global ignore patterns: ${globalIgnorePatterns.join(", ")}`);
-  }
-  console.error("");
-
-  const results: AnalyzerResult[] = [];
-
-  for (const extractor of extractors) {
-    try {
-      console.error(`Running ${extractor.name} extractor (version ${extractor.version})...`);
-      const extractorOptions = options[extractor.name] as Partial<unknown> | undefined;
-      const result = await extractor.extract(
-        codebasePath.replaceAll("\\", "/"),
-        extractorOptions,
-        extractionRuntimeOptions,
-      );
-      results.push(result);
-      console.error(`  Found ${result.packages.length} packages`);
-      console.error(`  Found ${result.subprojects.length} subprojects`);
-      console.error(`  Found ${result.relationships.length} relationships`);
-    } catch (error) {
-      console.error(`  Error: ${error instanceof Error ? error.message : String(error)}`);
-    }
-  }
-
-  console.error("");
-  console.error("Merging results...");
-
-  const mergedResult = mergeResults(results);
+  const mergedResult = await analyze(codebasePath, extractors, options, globalIgnorePatterns);
 
   console.error(`Total packages: ${mergedResult.packages.length}`);
   console.error(`Total subprojects: ${mergedResult.subprojects.length}`);
-  console.error(`Total relationships: ${mergedResult.relationships.length}`);
+  console.error(`Total observations: ${mergedResult.graphs.length}`);
 
   console.error("");
   console.error(`Writing output to ${outputPath}...`);
-  await writeTextFile(outputPath, JSON.stringify(mergedResult, null, 2));
+  await writeTextFile(
+    outputPath,
+    formatResult(mergedResult, {
+      format: output.format,
+      detail: output.detail,
+      attributeTiers: Object.assign({}, ...extractors.map((extractor) => extractor.attributeTiers)),
+    }),
+  );
   console.error("Done!");
 }

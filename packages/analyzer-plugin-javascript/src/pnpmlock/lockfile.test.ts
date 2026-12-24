@@ -7,7 +7,6 @@ import {
   buildLineIndex,
   parsePnpmLockfile,
 } from "./lockfile.ts";
-import { resolveInside } from "../npm-utils.ts";
 
 describe("parsePackageKey", () => {
   test("parses simple package key", () => {
@@ -270,28 +269,5 @@ describe("parsePnpmLockfile", () => {
 
   test("throws on an empty file", () => {
     expect(() => parsePnpmLockfile("")).toThrow("does not contain a lockfile document");
-  });
-});
-
-describe("resolveInside", () => {
-  test("resolves paths inside of the directory", () => {
-    expect(resolveInside("/repo", ".")).toBe("/repo");
-    expect(resolveInside("/repo", "packages/a")).toBe("/repo/packages/a");
-    expect(resolveInside("/repo", "./local")).toBe("/repo/local");
-    expect(resolveInside("/repo", "packages/../local")).toBe("/repo/local");
-    expect(resolveInside("/repo", "..local")).toBe("/repo/..local");
-  });
-
-  test("rejects paths climbing above the directory", () => {
-    expect(resolveInside("/repo", "..")).toBeNull();
-    expect(resolveInside("/repo", "../sibling")).toBeNull();
-    expect(resolveInside("/repo", "packages/../../sibling")).toBeNull();
-    expect(resolveInside("/repo", "..\\sibling")).toBeNull();
-  });
-
-  test("rejects absolute paths", () => {
-    expect(resolveInside("/repo", "/etc")).toBeNull();
-    expect(resolveInside("/repo", "C:\\Users")).toBeNull();
-    expect(resolveInside("/repo", "C:/Users")).toBeNull();
   });
 });

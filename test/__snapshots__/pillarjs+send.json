@@ -1,139 +1,45 @@
 {
-  "packages": [
-    {
-      "purl": "pkg:npm/after@0.8.2",
-      "evidence": [
-        "package.json#36"
-      ]
-    },
-    {
-      "purl": "pkg:npm/debug@4.3.5",
-      "evidence": [
-        "package.json#23"
-      ]
-    },
-    {
-      "purl": "pkg:npm/encodeurl@2.0.0",
-      "evidence": [
-        "package.json#24"
-      ]
-    },
-    {
-      "purl": "pkg:npm/escape-html@1.0.3",
-      "evidence": [
-        "package.json#25"
-      ]
-    },
-    {
-      "purl": "pkg:npm/eslint-config-standard@14.1.1",
-      "evidence": [
-        "package.json#38"
-      ]
-    },
-    {
-      "purl": "pkg:npm/eslint-plugin-import@2.25.4",
-      "evidence": [
-        "package.json#39"
-      ]
-    },
-    {
-      "purl": "pkg:npm/eslint-plugin-markdown@2.2.1",
-      "evidence": [
-        "package.json#40"
-      ]
-    },
-    {
-      "purl": "pkg:npm/eslint-plugin-node@11.1.0",
-      "evidence": [
-        "package.json#41"
-      ]
-    },
-    {
-      "purl": "pkg:npm/eslint-plugin-promise@5.2.0",
-      "evidence": [
-        "package.json#42"
-      ]
-    },
-    {
-      "purl": "pkg:npm/eslint-plugin-standard@4.1.0",
-      "evidence": [
-        "package.json#43"
-      ]
-    },
-    {
-      "purl": "pkg:npm/eslint@7.32.0",
-      "evidence": [
-        "package.json#37"
-      ]
-    },
-    {
-      "purl": "pkg:npm/etag@1.8.1",
-      "evidence": [
-        "package.json#26"
-      ]
-    },
-    {
-      "purl": "pkg:npm/fresh@2.0.0",
-      "evidence": [
-        "package.json#27"
-      ]
-    },
-    {
-      "purl": "pkg:npm/http-errors@2.0.0",
-      "evidence": [
-        "package.json#28"
-      ]
-    },
-    {
-      "purl": "pkg:npm/mime-types@3.0.1",
-      "evidence": [
-        "package.json#29"
-      ]
-    },
-    {
-      "purl": "pkg:npm/mocha@10.7.0",
-      "evidence": [
-        "package.json#44"
-      ]
-    },
-    {
-      "purl": "pkg:npm/ms@2.1.3",
-      "evidence": [
-        "package.json#30"
-      ]
-    },
-    {
-      "purl": "pkg:npm/nyc@17.0.0",
-      "evidence": [
-        "package.json#45"
-      ]
-    },
-    {
-      "purl": "pkg:npm/on-finished@2.4.1",
-      "evidence": [
-        "package.json#31"
-      ]
-    },
-    {
-      "purl": "pkg:npm/range-parser@1.2.1",
-      "evidence": [
-        "package.json#32"
-      ]
-    },
-    {
-      "purl": "pkg:npm/statuses@2.0.1",
-      "evidence": [
-        "package.json#33"
-      ]
-    },
-    {
-      "purl": "pkg:npm/supertest@6.2.2",
-      "evidence": [
-        "package.json#46"
-      ]
-    }
-  ],
-  "subprojects": [],
-  "relationships": [],
-  "issues": []
+"codebase":"integration:pillarjs/send@a7e482178debf1294a9460ec606877761b079780",
+"defaults":{"edge":{"evidence":["package.json"],"kind":"devDependencies","optional":false,"relation":"depends-on","selection":"selected","status":"declared"},"view":{"dependencyCompleteness":"complete","evidence":["package.json"]}},
+"edges":[
+{"from":0,"kind":"dependencies","requested":{"id":0,"name":"debug","specifier":"^4.3.5"}},
+{"from":0,"kind":"dependencies","requested":{"id":0,"name":"encodeurl","specifier":"^2.0.0"}},
+{"from":0,"kind":"dependencies","requested":{"id":0,"name":"escape-html","specifier":"^1.0.3"}},
+{"from":0,"kind":"dependencies","requested":{"id":0,"name":"etag","specifier":"^1.8.1"}},
+{"from":0,"kind":"dependencies","requested":{"id":0,"name":"fresh","specifier":"^2.0.0"}},
+{"from":0,"kind":"dependencies","requested":{"id":0,"name":"http-errors","specifier":"^2.0.0"}},
+{"from":0,"kind":"dependencies","requested":{"id":0,"name":"mime-types","specifier":"^3.0.1"}},
+{"from":0,"kind":"dependencies","requested":{"id":0,"name":"ms","specifier":"^2.1.3"}},
+{"from":0,"kind":"dependencies","requested":{"id":0,"name":"on-finished","specifier":"^2.4.1"}},
+{"from":0,"kind":"dependencies","requested":{"id":0,"name":"range-parser","specifier":"^1.2.1"}},
+{"from":0,"kind":"dependencies","requested":{"id":0,"name":"statuses","specifier":"^2.0.1"}},
+{"from":1,"requested":{"id":0,"name":"after","specifier":"^0.8.2"}},
+{"from":1,"requested":{"id":0,"name":"eslint-config-standard","specifier":"14.1.1"}},
+{"from":1,"requested":{"id":0,"name":"eslint-plugin-import","specifier":"2.25.4"}},
+{"from":1,"requested":{"id":0,"name":"eslint-plugin-markdown","specifier":"2.2.1"}},
+{"from":1,"requested":{"id":0,"name":"eslint-plugin-node","specifier":"11.1.0"}},
+{"from":1,"requested":{"id":0,"name":"eslint-plugin-promise","specifier":"5.2.0"}},
+{"from":1,"requested":{"id":0,"name":"eslint-plugin-standard","specifier":"4.1.0"}},
+{"from":1,"requested":{"id":0,"name":"eslint","specifier":"7.32.0"}},
+{"from":1,"requested":{"id":0,"name":"mocha","specifier":"^10.7.0"}},
+{"from":1,"requested":{"id":0,"name":"nyc","specifier":"^17.0.0"}},
+{"from":1,"requested":{"id":0,"name":"supertest","specifier":"6.2.2"}}
+],
+"encoding":"compact/1",
+"formatVersion":2,
+"graphs":[
+{"attributes":{},"edges":[[0,22]],"id":"[\"packagejson\",\"package.json\",\"packagejson:aec5a09d2e2c0e5f22c3ecdff4d827dd2b0c8fb16aaab26cb345539e0d18c6ee\"]","interpretation":"declared","nodes":[[0,5]],"rootCompleteness":"complete","roots":[{"id":"scope:[\"package.json\",\"dependencies\"]","scope":"dependencies"},{"id":"scope:[\"package.json\",\"devDependencies\"]","scope":"devDependencies"},{"id":"scope:[\"package.json\",\"optionalDependencies\"]","scope":"optionalDependencies"},{"id":"scope:[\"package.json\",\"peerDependencies\"]","scope":"peerDependencies"}],"source":{"extractor":"packagejson","files":["package.json"]}}
+],
+"issues":[],
+"packages":[],
+"subprojects":[
+{"definitionFile":"package.json","evidence":["package.json"],"identityObservations":[{"source":{"extractor":"packagejson","files":["package.json"],"key":"\".\""},"synthesizedPurl":false}],"purl":"pkg:npm/send@1.2.0"}
+],
+"views":[
+{"id":"scope:[\"package.json\",\"dependencies\"]","project":0},
+{"id":"scope:[\"package.json\",\"devDependencies\"]","project":0},
+{"id":"scope:[\"package.json\",\"optionalDependencies\"]","project":0},
+{"id":"scope:[\"package.json\",\"peerDependencies\"]","project":0},
+{"attributes":{"npm:projectMetadata":{"engines":{"node":">= 18"},"name":"send","version":"1.2.0"}},"dependencyCompleteness":"unknown","id":"workspace:\".\"","locator":".","project":0}
+]
 }

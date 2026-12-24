@@ -1,145 +1,46 @@
 {
-  "packages": [
-    {
-      "purl": "pkg:npm/%40types/hast@3.0.0",
-      "evidence": [
-        "package.json#36"
-      ]
-    },
-    {
-      "purl": "pkg:npm/%40types/mdast@4.0.0",
-      "evidence": [
-        "package.json#37"
-      ]
-    },
-    {
-      "purl": "pkg:npm/%40types/node@20.0.0",
-      "evidence": [
-        "package.json#47"
-      ]
-    },
-    {
-      "purl": "pkg:npm/%40types/ungap__structured-clone@1.0.0",
-      "evidence": [
-        "package.json#48"
-      ]
-    },
-    {
-      "purl": "pkg:npm/%40ungap/structured-clone@1.0.0",
-      "evidence": [
-        "package.json#38"
-      ]
-    },
-    {
-      "purl": "pkg:npm/c8@9.0.0",
-      "evidence": [
-        "package.json#49"
-      ]
-    },
-    {
-      "purl": "pkg:npm/devlop@1.0.0",
-      "evidence": [
-        "package.json#39"
-      ]
-    },
-    {
-      "purl": "pkg:npm/hast-util-to-html@9.0.0",
-      "evidence": [
-        "package.json#50"
-      ]
-    },
-    {
-      "purl": "pkg:npm/hastscript@9.0.0",
-      "evidence": [
-        "package.json#51"
-      ]
-    },
-    {
-      "purl": "pkg:npm/mdast-util-from-markdown@2.0.0",
-      "evidence": [
-        "package.json#52"
-      ]
-    },
-    {
-      "purl": "pkg:npm/mdast-util-gfm@3.0.0",
-      "evidence": [
-        "package.json#53"
-      ]
-    },
-    {
-      "purl": "pkg:npm/micromark-extension-gfm@3.0.0",
-      "evidence": [
-        "package.json#54"
-      ]
-    },
-    {
-      "purl": "pkg:npm/micromark-util-sanitize-uri@2.0.0",
-      "evidence": [
-        "package.json#40"
-      ]
-    },
-    {
-      "purl": "pkg:npm/prettier@3.0.0",
-      "evidence": [
-        "package.json#55"
-      ]
-    },
-    {
-      "purl": "pkg:npm/remark-cli@12.0.0",
-      "evidence": [
-        "package.json#56"
-      ]
-    },
-    {
-      "purl": "pkg:npm/remark-preset-wooorm@10.0.0",
-      "evidence": [
-        "package.json#57"
-      ]
-    },
-    {
-      "purl": "pkg:npm/trim-lines@3.0.0",
-      "evidence": [
-        "package.json#41"
-      ]
-    },
-    {
-      "purl": "pkg:npm/type-coverage@2.0.0",
-      "evidence": [
-        "package.json#58"
-      ]
-    },
-    {
-      "purl": "pkg:npm/typescript@5.5.1-rc",
-      "evidence": [
-        "package.json#59"
-      ]
-    },
-    {
-      "purl": "pkg:npm/unist-util-position@5.0.0",
-      "evidence": [
-        "package.json#42"
-      ]
-    },
-    {
-      "purl": "pkg:npm/unist-util-visit@5.0.0",
-      "evidence": [
-        "package.json#43"
-      ]
-    },
-    {
-      "purl": "pkg:npm/vfile@6.0.0",
-      "evidence": [
-        "package.json#44"
-      ]
-    },
-    {
-      "purl": "pkg:npm/xo@0.58.0",
-      "evidence": [
-        "package.json#60"
-      ]
-    }
-  ],
-  "subprojects": [],
-  "relationships": [],
-  "issues": []
+"codebase":"integration:syntax-tree/mdast-util-to-hast@f511a93817b131fb73419bf7d24d73a5b8b0f0c2",
+"defaults":{"edge":{"evidence":["package.json"],"kind":"devDependencies","optional":false,"relation":"depends-on","selection":"selected","status":"declared"},"view":{"dependencyCompleteness":"complete","evidence":["package.json"]}},
+"edges":[
+{"from":0,"kind":"dependencies","requested":{"id":0,"name":"@types/hast","specifier":"^3.0.0"}},
+{"from":0,"kind":"dependencies","requested":{"id":0,"name":"@types/mdast","specifier":"^4.0.0"}},
+{"from":0,"kind":"dependencies","requested":{"id":0,"name":"@ungap/structured-clone","specifier":"^1.0.0"}},
+{"from":0,"kind":"dependencies","requested":{"id":0,"name":"devlop","specifier":"^1.0.0"}},
+{"from":0,"kind":"dependencies","requested":{"id":0,"name":"micromark-util-sanitize-uri","specifier":"^2.0.0"}},
+{"from":0,"kind":"dependencies","requested":{"id":0,"name":"trim-lines","specifier":"^3.0.0"}},
+{"from":0,"kind":"dependencies","requested":{"id":0,"name":"unist-util-position","specifier":"^5.0.0"}},
+{"from":0,"kind":"dependencies","requested":{"id":0,"name":"unist-util-visit","specifier":"^5.0.0"}},
+{"from":0,"kind":"dependencies","requested":{"id":0,"name":"vfile","specifier":"^6.0.0"}},
+{"from":1,"requested":{"id":0,"name":"@types/node","specifier":"^20.0.0"}},
+{"from":1,"requested":{"id":0,"name":"@types/ungap__structured-clone","specifier":"^1.0.0"}},
+{"from":1,"requested":{"id":0,"name":"c8","specifier":"^9.0.0"}},
+{"from":1,"requested":{"id":0,"name":"hast-util-to-html","specifier":"^9.0.0"}},
+{"from":1,"requested":{"id":0,"name":"hastscript","specifier":"^9.0.0"}},
+{"from":1,"requested":{"id":0,"name":"mdast-util-from-markdown","specifier":"^2.0.0"}},
+{"from":1,"requested":{"id":0,"name":"mdast-util-gfm","specifier":"^3.0.0"}},
+{"from":1,"requested":{"id":0,"name":"micromark-extension-gfm","specifier":"^3.0.0"}},
+{"from":1,"requested":{"id":0,"name":"prettier","specifier":"^3.0.0"}},
+{"from":1,"requested":{"id":0,"name":"remark-cli","specifier":"^12.0.0"}},
+{"from":1,"requested":{"id":0,"name":"remark-preset-wooorm","specifier":"^10.0.0"}},
+{"from":1,"requested":{"id":0,"name":"type-coverage","specifier":"^2.0.0"}},
+{"from":1,"requested":{"id":0,"name":"typescript","specifier":"^5.5.1-rc"}},
+{"from":1,"requested":{"id":0,"name":"xo","specifier":"^0.58.0"}}
+],
+"encoding":"compact/1",
+"formatVersion":2,
+"graphs":[
+{"attributes":{},"edges":[[0,23]],"id":"[\"packagejson\",\"package.json\",\"packagejson:ca0e51fbf4bf9b1fdb48bd64b39ee6db6400679d0bbc4c8f581f2d350cdadf7a\"]","interpretation":"declared","nodes":[[0,5]],"rootCompleteness":"complete","roots":[{"id":"scope:[\"package.json\",\"dependencies\"]","scope":"dependencies"},{"id":"scope:[\"package.json\",\"devDependencies\"]","scope":"devDependencies"},{"id":"scope:[\"package.json\",\"optionalDependencies\"]","scope":"optionalDependencies"},{"id":"scope:[\"package.json\",\"peerDependencies\"]","scope":"peerDependencies"}],"source":{"extractor":"packagejson","files":["package.json"]}}
+],
+"issues":[],
+"packages":[],
+"subprojects":[
+{"definitionFile":"package.json","evidence":["package.json"],"identityObservations":[{"source":{"extractor":"packagejson","files":["package.json"],"key":"\".\""},"synthesizedPurl":false}],"purl":"pkg:npm/mdast-util-to-hast@13.2.0"}
+],
+"views":[
+{"id":"scope:[\"package.json\",\"dependencies\"]","project":0},
+{"id":"scope:[\"package.json\",\"devDependencies\"]","project":0},
+{"id":"scope:[\"package.json\",\"optionalDependencies\"]","project":0},
+{"id":"scope:[\"package.json\",\"peerDependencies\"]","project":0},
+{"attributes":{"npm:projectMetadata":{"name":"mdast-util-to-hast","type":"module","version":"13.2.0"}},"dependencyCompleteness":"unknown","id":"workspace:\".\"","locator":".","project":0}
+]
 }

@@ -1,115 +1,41 @@
 {
-  "packages": [
-    {
-      "purl": "pkg:npm/%40types/hast@3.0.0",
-      "evidence": [
-        "package.json#36"
-      ]
-    },
-    {
-      "purl": "pkg:npm/%40types/json-stringify-safe@5.0.0",
-      "evidence": [
-        "package.json#45"
-      ]
-    },
-    {
-      "purl": "pkg:npm/%40types/node@20.0.0",
-      "evidence": [
-        "package.json#46"
-      ]
-    },
-    {
-      "purl": "pkg:npm/c8@8.0.0",
-      "evidence": [
-        "package.json#47"
-      ]
-    },
-    {
-      "purl": "pkg:npm/comma-separated-tokens@2.0.0",
-      "evidence": [
-        "package.json#37"
-      ]
-    },
-    {
-      "purl": "pkg:npm/devlop@1.0.0",
-      "evidence": [
-        "package.json#38"
-      ]
-    },
-    {
-      "purl": "pkg:npm/json-stringify-safe@5.0.0",
-      "evidence": [
-        "package.json#48"
-      ]
-    },
-    {
-      "purl": "pkg:npm/parse5@7.0.0",
-      "evidence": [
-        "package.json#13"
-      ]
-    },
-    {
-      "purl": "pkg:npm/prettier@3.0.0",
-      "evidence": [
-        "package.json#50"
-      ]
-    },
-    {
-      "purl": "pkg:npm/property-information@6.0.0",
-      "evidence": [
-        "package.json#39"
-      ]
-    },
-    {
-      "purl": "pkg:npm/remark-cli@11.0.0",
-      "evidence": [
-        "package.json#51"
-      ]
-    },
-    {
-      "purl": "pkg:npm/remark-preset-wooorm@9.0.0",
-      "evidence": [
-        "package.json#52"
-      ]
-    },
-    {
-      "purl": "pkg:npm/space-separated-tokens@2.0.0",
-      "evidence": [
-        "package.json#40"
-      ]
-    },
-    {
-      "purl": "pkg:npm/type-coverage@2.0.0",
-      "evidence": [
-        "package.json#53"
-      ]
-    },
-    {
-      "purl": "pkg:npm/typescript@5.0.0",
-      "evidence": [
-        "package.json#54"
-      ]
-    },
-    {
-      "purl": "pkg:npm/web-namespaces@2.0.0",
-      "evidence": [
-        "package.json#41"
-      ]
-    },
-    {
-      "purl": "pkg:npm/xo@0.55.0",
-      "evidence": [
-        "package.json#55"
-      ]
-    },
-    {
-      "purl": "pkg:npm/zwitch@2.0.0",
-      "evidence": [
-        "package.json#42"
-      ]
-    }
-  ],
-  "subprojects": [],
-  "relationships": [],
-  "issues": []
+"codebase":"integration:syntax-tree/hast-util-to-parse5@b92b23d91ce311ac5d81c0eaee94865387e6dcc5",
+"defaults":{"edge":{"evidence":["package.json"],"kind":"devDependencies","optional":false,"relation":"depends-on","selection":"selected","status":"declared"},"view":{"dependencyCompleteness":"complete","evidence":["package.json"]}},
+"edges":[
+{"from":0,"kind":"dependencies","requested":{"id":0,"name":"@types/hast","specifier":"^3.0.0"}},
+{"from":0,"kind":"dependencies","requested":{"id":0,"name":"comma-separated-tokens","specifier":"^2.0.0"}},
+{"from":0,"kind":"dependencies","requested":{"id":0,"name":"devlop","specifier":"^1.0.0"}},
+{"from":0,"kind":"dependencies","requested":{"id":0,"name":"property-information","specifier":"^6.0.0"}},
+{"from":0,"kind":"dependencies","requested":{"id":0,"name":"space-separated-tokens","specifier":"^2.0.0"}},
+{"from":0,"kind":"dependencies","requested":{"id":0,"name":"web-namespaces","specifier":"^2.0.0"}},
+{"from":0,"kind":"dependencies","requested":{"id":0,"name":"zwitch","specifier":"^2.0.0"}},
+{"from":1,"requested":{"id":0,"name":"@types/json-stringify-safe","specifier":"^5.0.0"}},
+{"from":1,"requested":{"id":0,"name":"@types/node","specifier":"^20.0.0"}},
+{"from":1,"requested":{"id":0,"name":"c8","specifier":"^8.0.0"}},
+{"from":1,"requested":{"id":0,"name":"json-stringify-safe","specifier":"^5.0.0"}},
+{"from":1,"requested":{"id":0,"name":"parse5","specifier":"^7.0.0"}},
+{"from":1,"requested":{"id":0,"name":"prettier","specifier":"^3.0.0"}},
+{"from":1,"requested":{"id":0,"name":"remark-cli","specifier":"^11.0.0"}},
+{"from":1,"requested":{"id":0,"name":"remark-preset-wooorm","specifier":"^9.0.0"}},
+{"from":1,"requested":{"id":0,"name":"type-coverage","specifier":"^2.0.0"}},
+{"from":1,"requested":{"id":0,"name":"typescript","specifier":"^5.0.0"}},
+{"from":1,"requested":{"id":0,"name":"xo","specifier":"^0.55.0"}}
+],
+"encoding":"compact/1",
+"formatVersion":2,
+"graphs":[
+{"attributes":{},"edges":[[0,18]],"id":"[\"packagejson\",\"package.json\",\"packagejson:a8ad8d9b1ef4daab8978aac8d0cf7c48c228624fe0a25b79784a05bfe7743efa\"]","interpretation":"declared","nodes":[[0,5]],"rootCompleteness":"complete","roots":[{"id":"scope:[\"package.json\",\"dependencies\"]","scope":"dependencies"},{"id":"scope:[\"package.json\",\"devDependencies\"]","scope":"devDependencies"},{"id":"scope:[\"package.json\",\"optionalDependencies\"]","scope":"optionalDependencies"},{"id":"scope:[\"package.json\",\"peerDependencies\"]","scope":"peerDependencies"}],"source":{"extractor":"packagejson","files":["package.json"]}}
+],
+"issues":[],
+"packages":[],
+"subprojects":[
+{"definitionFile":"package.json","evidence":["package.json"],"identityObservations":[{"source":{"extractor":"packagejson","files":["package.json"],"key":"\".\""},"synthesizedPurl":false}],"purl":"pkg:npm/hast-util-to-parse5@8.0.0"}
+],
+"views":[
+{"id":"scope:[\"package.json\",\"dependencies\"]","project":0},
+{"id":"scope:[\"package.json\",\"devDependencies\"]","project":0},
+{"id":"scope:[\"package.json\",\"optionalDependencies\"]","project":0},
+{"id":"scope:[\"package.json\",\"peerDependencies\"]","project":0},
+{"attributes":{"npm:projectMetadata":{"name":"hast-util-to-parse5","type":"module","version":"8.0.0"}},"dependencyCompleteness":"unknown","id":"workspace:\".\"","locator":".","project":0}
+]
 }

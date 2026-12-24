@@ -1,85 +1,36 @@
 {
-  "packages": [
-    {
-      "purl": "pkg:npm/ansi-align@3.0.1",
-      "evidence": [
-        "package.json#42"
-      ]
-    },
-    {
-      "purl": "pkg:npm/ava@6.1.3",
-      "evidence": [
-        "package.json#53"
-      ]
-    },
-    {
-      "purl": "pkg:npm/camelcase@8.0.0",
-      "evidence": [
-        "package.json#43"
-      ]
-    },
-    {
-      "purl": "pkg:npm/chalk@5.3.0",
-      "evidence": [
-        "package.json#44"
-      ]
-    },
-    {
-      "purl": "pkg:npm/cli-boxes@3.0.0",
-      "evidence": [
-        "package.json#45"
-      ]
-    },
-    {
-      "purl": "pkg:npm/nyc@17.0.0",
-      "evidence": [
-        "package.json#54"
-      ]
-    },
-    {
-      "purl": "pkg:npm/slice-ansi@7.1.2",
-      "evidence": [
-        "package.json#46"
-      ]
-    },
-    {
-      "purl": "pkg:npm/string-width@7.2.0",
-      "evidence": [
-        "package.json#47"
-      ]
-    },
-    {
-      "purl": "pkg:npm/tsd@0.31.1",
-      "evidence": [
-        "package.json#55"
-      ]
-    },
-    {
-      "purl": "pkg:npm/type-fest@4.21.0",
-      "evidence": [
-        "package.json#48"
-      ]
-    },
-    {
-      "purl": "pkg:npm/widest-line@5.0.0",
-      "evidence": [
-        "package.json#49"
-      ]
-    },
-    {
-      "purl": "pkg:npm/wrap-ansi@9.0.0",
-      "evidence": [
-        "package.json#50"
-      ]
-    },
-    {
-      "purl": "pkg:npm/xo@0.58.0",
-      "evidence": [
-        "package.json#56"
-      ]
-    }
-  ],
-  "subprojects": [],
-  "relationships": [],
-  "issues": []
+"codebase":"integration:sindresorhus/boxen@af0098901175156af7829cbf24259df1dcb8e41d",
+"defaults":{"edge":{"evidence":["package.json"],"kind":"dependencies","optional":false,"relation":"depends-on","selection":"selected","status":"declared"},"view":{"dependencyCompleteness":"complete","evidence":["package.json"]}},
+"edges":[
+{"from":0,"requested":{"id":0,"name":"ansi-align","specifier":"^3.0.1"}},
+{"from":0,"requested":{"id":0,"name":"camelcase","specifier":"^8.0.0"}},
+{"from":0,"requested":{"id":0,"name":"chalk","specifier":"^5.3.0"}},
+{"from":0,"requested":{"id":0,"name":"cli-boxes","specifier":"^3.0.0"}},
+{"from":0,"requested":{"id":0,"name":"slice-ansi","specifier":"^7.1.2"}},
+{"from":0,"requested":{"id":0,"name":"string-width","specifier":"^7.2.0"}},
+{"from":0,"requested":{"id":0,"name":"type-fest","specifier":"^4.21.0"}},
+{"from":0,"requested":{"id":0,"name":"widest-line","specifier":"^5.0.0"}},
+{"from":0,"requested":{"id":0,"name":"wrap-ansi","specifier":"^9.0.0"}},
+{"from":1,"kind":"devDependencies","requested":{"id":0,"name":"ava","specifier":"^6.1.3"}},
+{"from":1,"kind":"devDependencies","requested":{"id":0,"name":"nyc","specifier":"^17.0.0"}},
+{"from":1,"kind":"devDependencies","requested":{"id":0,"name":"tsd","specifier":"^0.31.1"}},
+{"from":1,"kind":"devDependencies","requested":{"id":0,"name":"xo","specifier":"^0.58.0"}}
+],
+"encoding":"compact/1",
+"formatVersion":2,
+"graphs":[
+{"attributes":{},"edges":[[0,13]],"id":"[\"packagejson\",\"package.json\",\"packagejson:6199109b0f9d6a9d13eed07b15fdc94e12f1090cb815ec2d3240f688491ca2a4\"]","interpretation":"declared","nodes":[[0,5]],"rootCompleteness":"complete","roots":[{"id":"scope:[\"package.json\",\"dependencies\"]","scope":"dependencies"},{"id":"scope:[\"package.json\",\"devDependencies\"]","scope":"devDependencies"},{"id":"scope:[\"package.json\",\"optionalDependencies\"]","scope":"optionalDependencies"},{"id":"scope:[\"package.json\",\"peerDependencies\"]","scope":"peerDependencies"}],"source":{"extractor":"packagejson","files":["package.json"]}}
+],
+"issues":[],
+"packages":[],
+"subprojects":[
+{"definitionFile":"package.json","evidence":["package.json"],"identityObservations":[{"source":{"extractor":"packagejson","files":["package.json"],"key":"\".\""},"synthesizedPurl":false}],"purl":"pkg:npm/boxen@8.0.1"}
+],
+"views":[
+{"id":"scope:[\"package.json\",\"dependencies\"]","project":0},
+{"id":"scope:[\"package.json\",\"devDependencies\"]","project":0},
+{"id":"scope:[\"package.json\",\"optionalDependencies\"]","project":0},
+{"id":"scope:[\"package.json\",\"peerDependencies\"]","project":0},
+{"attributes":{"npm:projectMetadata":{"engines":{"node":">=18"},"name":"boxen","type":"module","version":"8.0.1"}},"dependencyCompleteness":"unknown","id":"workspace:\".\"","locator":".","project":0}
+]
 }

@@ -1,265 +1,273 @@
+import { dirname, join, normalize } from "node:path/posix";
 import {
-  type AnalyzerResult,
-  type DependencyScope,
-  type Extractor,
   filesExtractor,
-  type Issue,
-  type Subproject,
-  addRelationship,
-  ensurePackageExists,
-  buildResult,
-  initializeExtractionMaps,
-  readNormalizedTextFile,
+  mergeResults,
+  readTextFile,
   scanAndMarkFiles,
 } from "@scatool/analyzer-core";
-import { dirname, join } from "node:path/posix";
-import {
-  buildLineIndex,
-  getImporters,
-  getKeyFormat,
-  getPackageKeyCandidates,
-  parsePackageKey,
-  parsePnpmLockfile,
-  type PnpmKeyFormat,
-  type PnpmLockfile,
-  type PnpmLockfileV9,
-  type PnpmPackageEntry,
-  type PnpmPackageMetadata,
-  stripPeerDepSuffix,
-} from "./lockfile.ts";
-import {
-  createNpmPurl,
-  getProjectName,
-  NPM_DEPENDENCY_SCOPES,
-  readPackageJson,
-  resolveInside,
-} from "../npm-utils.ts";
-import type { JavaScriptOptions } from "../options.ts";
-import { optionSchema } from "../options.ts";
+import { NPM_DEPENDENCY_SCOPES } from "../npm-utils.ts";
+import { NpmGraph, json, type NpmProject, type NpmRecord } from "../npm-graph.ts";
+import { addCurrentManifestObservation, loadNpmManifest, table } from "../npm-manifest.ts";
+import { optionSchema, type JavaScriptOptions } from "../options.ts";
+import { parsePnpmLockfile } from "./lockfile.ts";
+import { PnpmSnapshotIndex, readPnpmRecord, readPnpmDependencyReference } from "./snapshots.ts";
 
-type PackageMap = Map<string, { purl: string; evidence: Set<string> }>;
-type RelationshipsMap = Map<string, Set<string>>;
-type DependencyGroups = Partial<
-  Record<"dependencies" | "devDependencies" | "optionalDependencies", Record<string, string>>
->;
+type PnpmProjects = Map<string, { project: NpmProject; importer: NpmRecord }>;
+type ResolveDependency = (name: string, reference: string, owner: string) => string | undefined;
 
-export const extractor: Extractor<JavaScriptOptions> = filesExtractor<JavaScriptOptions>({
+export const extractor = filesExtractor<JavaScriptOptions>({
   name: "pnpmlock",
   version: 1,
   optionsSchema: optionSchema,
-  markFiles: async function (codebase: string, options: JavaScriptOptions) {
+  markFiles: async function (codebase, options) {
     await scanAndMarkFiles(this, codebase, "**/pnpm-lock.yaml", options.ignore);
   },
-  extractFile: async (file: string): Promise<AnalyzerResult> => {
-    const dir = dirname(file);
+  extractFile: async (file, _options, context) => {
+    // Recent pnpm versions put an "env" document, which locks the package manager itself,
+    // before the lockfile of the project. Only the latter describes project dependencies.
+    const document = readPnpmRecord(parsePnpmLockfile(await readTextFile(file)).lockfile);
+    const version =
+      typeof document.lockfileVersion === "number"
+        ? document.lockfileVersion
+        : typeof document.lockfileVersion === "string"
+          ? Number.parseFloat(document.lockfileVersion)
+          : Number.NaN;
+    if (
+      !Number.isFinite(version) ||
+      version < 5 ||
+      (version >= 7 && version < 9) ||
+      version >= 10
+    ) {
+      throw new Error(
+        `Unsupported pnpm lockfile version: ${JSON.stringify(document.lockfileVersion)}`,
+      );
+    }
 
-    const { packageMap, relationshipsMap } = initializeExtractionMaps();
-    const subprojects: Subproject[] = [];
+    const lockedObservation = new NpmGraph(context, "pnpmlock");
+    const currentDeclarations = new NpmGraph(context, "packagejson", "declared");
+    currentDeclarations.sourceFiles.clear();
 
-    const lockfileContent = await readNormalizedTextFile(file);
-    const { lockfile, startLine } = parsePnpmLockfile(lockfileContent);
-    const issues: Issue[] = [];
-    // Paths of the lockfile are untrusted, files outside of its directory are not read
-    const reportOutside = (path: string) =>
-      issues.push({
-        code: "pnpmlock.path_outside_lockfile_directory",
-        message: `Skipped package.json of "${path}": the path is outside of the directory of the lockfile`,
+    lockedObservation.attributes["pnpm:lockfileVersion"] = json(document.lockfileVersion);
+    for (const key of [
+      "settings",
+      "overrides",
+      "patchedDependencies",
+      "packageExtensionsChecksum",
+    ]) {
+      if (document[key] !== undefined)
+        lockedObservation.attributes[`pnpm:${key}`] = json(document[key]);
+    }
+
+    // Preserve native peer/patch contexts before any importer or package binding can refer to them.
+    const snapshotIndex = new PnpmSnapshotIndex(lockedObservation, document, version);
+
+    const missingImporters = version >= 9 && document.importers == null;
+    const importers =
+      document.importers === undefined && version < 9
+        ? { ".": document }
+        : table(document, "importers");
+    if (missingImporters) {
+      lockedObservation.rootCompleteness = "unknown";
+      lockedObservation.result.issues.push({
+        code: "pnpm.importers_missing",
         severity: "WARNING",
-        file,
+        file: context.relativeFile,
+        message: "The v9 importer table is missing; native project roots cannot be established",
       });
-    const resolver = await PackageResolver.create(lockfile, dir, reportOutside);
-    const lineIndex = buildLineIndex(lockfileContent, startLine);
-    const importers = Object.entries(getImporters(lockfile));
-
-    // Read the package.json of every importer (workspace package). Their PURLs are needed up
-    // front so that workspace dependencies (link:) can be resolved by the linked directory.
-    // Name and version are optional: private packages, especially workspace roots, often have
-    // neither.
-    const workspacePurls = new Map<string, string>();
-    const importerInfos = [];
-    // Read one by one: a workspace can have thousands of importers
-    for (const [importerPath, importer] of importers) {
-      const importerDir = resolveInside(dir, importerPath);
-      if (!importerDir) {
-        reportOutside(importerPath);
-        continue;
-      }
-      const packageJsonPath = join(importerDir, "package.json");
-      const packageInfo = await readPackageJson(packageJsonPath);
-      if (!packageInfo) continue;
-      const purl = createNpmPurl(getProjectName(packageInfo, importerDir), packageInfo.version);
-      workspacePurls.set(importerDir, purl);
-      importerInfos.push({ importer, importerDir, packageJsonPath, purl });
+      const loaded = await loadNpmManifest(
+        join(dirname(file), "package.json"),
+        {},
+        lockedObservation,
+      );
+      if (loaded.available)
+        addCurrentManifestObservation(
+          currentDeclarations,
+          ".",
+          join(dirname(context.relativeFile), "package.json"),
+          loaded.manifest,
+        );
     }
 
-    // Process importers to create subprojects
-    for (const { importer, importerDir, packageJsonPath, purl } of importerInfos) {
-      // Map each dependency type to resolved versions
-      const scopes: DependencyScope[] = [];
+    // Locked importer requests and current declarations are separate observations.
+    const projects = new Map<string, { project: NpmProject; importer: NpmRecord }>();
+    for (const [location, value] of Object.entries(importers)) {
+      const importer = readPnpmRecord(value);
+      const loaded = await loadNpmManifest(
+        join(dirname(file), location, "package.json"),
+        {},
+        lockedObservation,
+      );
+      const definitionFile = loaded.available
+        ? join(dirname(context.relativeFile), location, "package.json")
+        : `${context.relativeFile}#importers/${encodeURIComponent(location)}`;
 
-      for (const scopeName of NPM_DEPENDENCY_SCOPES) {
-        const depsInScope: string[] = [];
-        const importerDeps = importer?.[scopeName];
-        if (!importerDeps || typeof importerDeps !== "object") continue;
-
-        for (const [depName, depRef] of Object.entries(importerDeps)) {
-          // Lockfile v6+ stores { specifier, version }, v5 only the version
-          const version = typeof depRef === "string" ? depRef : depRef?.version;
-          if (typeof version !== "string") continue;
-
-          if (version.startsWith("link:")) {
-            // Include workspace packages, which are linked by their directory (the dependency
-            // may be installed under an alias), and skip links to anything else
-            const workspacePurl = workspacePurls.get(
-              join(importerDir, version.substring("link:".length)),
-            );
-            if (workspacePurl) depsInScope.push(workspacePurl);
-            continue;
-          }
-
-          depsInScope.push(resolver.resolve(depName, version));
-        }
-
-        if (depsInScope.length > 0) {
-          scopes.push({ scope: scopeName, packages: depsInScope });
-        }
+      const specs: NpmRecord = {};
+      for (const key of ["name", "version", "private", "os", "cpu", "libc"]) {
+        if (loaded.manifest[key] !== undefined) specs[key] = loaded.manifest[key];
       }
 
-      subprojects.push({
-        purl,
-        definitionFile: packageJsonPath,
-        scopes,
-      });
-    }
-
-    // Packages section: one entry per package. Before v9 the entries also hold the
-    // dependency relationships (keys include peer dependency suffixes).
-    const packages: Record<string, PnpmPackageEntry | null> = lockfile.packages ?? {};
-    for (const [packageKey, packageEntry] of Object.entries(packages)) {
-      const purl = resolver.purlOfKey(packageKey);
-      if (!purl) continue;
-
-      ensurePackageExists(packageMap, purl);
-
-      const lineNumber = lineIndex.get(packageKey);
-      if (lineNumber) {
-        packageMap.get(purl)!.evidence.add(`${file}#${lineNumber}`);
+      for (const scope of NPM_DEPENDENCY_SCOPES) {
+        specs[scope] = Object.fromEntries(
+          Object.entries(table(importer, scope)).map(([name, value]) => {
+            const ref = readPnpmDependencyReference(value);
+            const original = table(importer, "specifiers")[name];
+            return [name, ref.specifier ?? (typeof original === "string" ? original : ref.version)];
+          }),
+        );
       }
 
-      if (packageEntry) {
-        processDependencies(packageEntry, purl, resolver, packageMap, relationshipsMap);
+      const project = lockedObservation.addProject(location, definitionFile, specs, true);
+      projects.set(normalize(location), { project, importer });
+
+      if (loaded.available) {
+        lockedObservation.sourceFiles.add(definitionFile);
+        // Importers encode a selected dependency observation, not necessarily every current
+        // manifest declaration (notably peer requirements). Keep the source declaration separately.
+        addCurrentManifestObservation(
+          currentDeclarations,
+          location,
+          definitionFile,
+          loaded.manifest,
+        );
       }
     }
 
-    // Snapshots section (v9+): dependency relationships, keyed with peer dependency suffixes
-    const { snapshots } = lockfile as PnpmLockfileV9;
-    for (const [snapshotKey, snapshotEntry] of Object.entries(snapshots ?? {})) {
-      const purl = resolver.purlOfKey(stripPeerDepSuffix(snapshotKey, resolver.format));
-      if (!purl || !snapshotEntry) continue;
+    const resolveDependency: ResolveDependency = (name, reference, owner) => {
+      if (reference.startsWith("link:")) {
+        return projects.get(normalize(join(owner, reference.slice(5))))?.project.consumer;
+      }
 
-      processDependencies(snapshotEntry, purl, resolver, packageMap, relationshipsMap);
-    }
+      return snapshotIndex.resolvePackage(name, reference);
+    };
 
-    return buildResult(packageMap, relationshipsMap, subprojects, issues);
+    addImporterDependencies(lockedObservation, projects, snapshotIndex, resolveDependency);
+    addSnapshotDependencies(lockedObservation, snapshotIndex, resolveDependency);
+
+    return currentDeclarations.result.subprojects.length > 0
+      ? mergeResults([lockedObservation.finish(), currentDeclarations.finish()])
+      : lockedObservation.finish();
   },
 });
 
-function processDependencies(
-  deps: DependencyGroups,
-  purl: string,
-  resolver: PackageResolver,
-  packageMap: PackageMap,
-  relationshipsMap: RelationshipsMap,
+/** Importer roots retain scopes; consumer views exclude development dependencies. */
+function addImporterDependencies(
+  lockedObservation: NpmGraph,
+  projects: PnpmProjects,
+  snapshotIndex: PnpmSnapshotIndex,
+  resolveDependency: ResolveDependency,
 ): void {
-  const depTypes = ["dependencies", "devDependencies", "optionalDependencies"] as const;
-  for (const depType of depTypes) {
-    const depsInScope = deps[depType];
-    if (!depsInScope || typeof depsInScope !== "object") continue;
+  for (const [location, { project, importer }] of projects) {
+    for (const scope of NPM_DEPENDENCY_SCOPES) {
+      const root = lockedObservation.addRoot(project, scope);
+      for (const [name, value] of Object.entries(table(importer, scope))) {
+        const reference = readPnpmDependencyReference(value);
+        const target = resolveDependency(name, reference.version, location);
+        const specifier = table(project.manifest, scope)[name] as string;
 
-    for (const [depName, depVersion] of Object.entries(depsInScope)) {
-      if (typeof depVersion !== "string" || depVersion.startsWith("link:")) continue;
+        const overridden =
+          scope === "dependencies" && Object.hasOwn(table(importer, "optionalDependencies"), name);
+        const optional = scope === "optionalDependencies";
+        const selection = overridden
+          ? "excluded"
+          : (optional && target === undefined) ||
+              (target !== undefined && snapshotIndex.hasMissingMetadata(target))
+            ? "unknown"
+            : "selected";
 
-      const depPurl = resolver.resolve(depName, depVersion);
-      addRelationship(relationshipsMap, purl, depPurl);
-      ensurePackageExists(packageMap, depPurl);
+        const options = {
+          optional,
+          selection,
+          ...(optional && target === undefined && { status: "declared" as const }),
+          requested: {
+            name,
+            ...((reference.specifier !== undefined ||
+              typeof table(importer, "specifiers")[name] === "string") && { specifier }),
+          },
+          attributes: { "pnpm:dependencyReference": reference.version },
+        } as const;
+
+        lockedObservation.dependency(root, name, specifier, scope, target, options);
+        lockedObservation.dependency(project.consumer, name, specifier, scope, target, {
+          ...options,
+          selection: overridden || scope === "devDependencies" ? "excluded" : options.selection,
+        });
+      }
     }
   }
 }
 
-/**
- * Maps package keys and dependency references of a lockfile to PURLs.
- *
- * Dependency references are looked up in the packages section rather than parsed on their own:
- * git and tarball packages are referenced by URL while their real version is only stored in
- * the package entry, and aliases reference a package under a different name.
- */
-class PackageResolver {
-  readonly format: PnpmKeyFormat;
-  private readonly purls = new Map<string, string>();
+/** Native snapshot bindings and unbound peer declarations remain distinct observations. */
+function addSnapshotDependencies(
+  lockedObservation: NpmGraph,
+  snapshotIndex: PnpmSnapshotIndex,
+  resolveDependency: ResolveDependency,
+): void {
+  for (const [key, value] of Object.entries(snapshotIndex.snapshots)) {
+    const snapshot = readPnpmRecord(value);
+    const from = snapshotIndex.viewIdFor(key)!;
+    const metadata = snapshotIndex.metadataForSnapshot(key);
 
-  private constructor(format: PnpmKeyFormat) {
-    this.format = format;
-  }
+    const peers = table(metadata, "peerDependencies");
+    const peerMeta = table(metadata, "peerDependenciesMeta");
+    const bound = new Set<string>();
 
-  /**
-   * @param dir directory of the lockfile, used to read local `file:` dependencies
-   * @param reportOutside called for local dependencies outside of `dir`, which are not read
-   */
-  static async create(
-    lockfile: PnpmLockfile,
-    dir: string,
-    reportOutside: (path: string) => void,
-  ): Promise<PackageResolver> {
-    const resolver = new PackageResolver(getKeyFormat(lockfile));
-    const packages: Record<string, PnpmPackageMetadata | null> = lockfile.packages ?? {};
+    for (const scope of NPM_DEPENDENCY_SCOPES) {
+      // In legacy locks the package metadata and snapshot share a record. Its peer ranges
+      // are declarations; actual peer bindings are in dependencies/optionalDependencies.
+      if (scope === "peerDependencies") continue;
 
-    for (const [key, entry] of Object.entries(packages)) {
-      const parsed = parsePackageKey(key, resolver.format);
-      const name = entry?.name ?? parsed?.name;
-      if (!name) continue;
+      for (const [name, value] of Object.entries(table(snapshot, scope))) {
+        const reference = readPnpmDependencyReference(value);
+        // Snapshot links are relative to the lockfile root, unlike importer-relative links.
+        const target = resolveDependency(name, reference.version, ".");
+        const peer = Object.hasOwn(peers, name);
+        const optional =
+          scope === "optionalDependencies" || (peer && table(peerMeta, name).optional === true);
+        const original = peers[name];
+        const selection =
+          scope === "devDependencies"
+            ? "excluded"
+            : (optional && target === undefined) ||
+                (target !== undefined && snapshotIndex.hasMissingMetadata(target))
+              ? "unknown"
+              : "selected";
 
-      const directory =
-        entry?.resolution?.type === "directory" ? entry.resolution.directory : undefined;
-      if (typeof directory === "string") {
-        // Local directory (file:): the lockfile has no reliable version, so read it from the
-        // package itself and fall back to a version-less PURL
-        const packageDir = resolveInside(dir, directory);
-        if (!packageDir) reportOutside(directory);
-        const packageInfo = packageDir
-          ? await readPackageJson(join(packageDir, "package.json"))
-          : null;
-        const version = packageInfo?.version ?? entry?.version;
-        resolver.purls.set(key, createNpmPurl(name, version));
-        continue;
+        lockedObservation.dependency(
+          from,
+          name,
+          reference.version,
+          peer ? "peerDependencies" : scope,
+          target,
+          {
+            optional,
+            selection,
+            ...(optional && target === undefined && { status: "declared" as const }),
+            requested: {
+              name,
+              ...(peer && typeof original === "string" && { specifier: original }),
+            },
+            attributes: {
+              "pnpm:dependencyReference": reference.version,
+              "pnpm:bindingScope": scope,
+            },
+          },
+        );
+        bound.add(name);
       }
-
-      // Non-registry packages store their real version in the entry, the key holds a URL
-      const version = entry?.version ?? parsed?.version;
-      if (version) resolver.purls.set(key, createNpmPurl(name, version));
     }
 
-    return resolver;
-  }
+    // Unbound peer requirements are declarations, never inferred package edges.
+    for (const [name, specifier] of Object.entries(peers)) {
+      if (bound.has(name)) continue;
+      if (typeof specifier !== "string")
+        throw new Error(`Invalid pnpm peer declaration for '${name}'`);
 
-  /** PURL of a key of the packages section */
-  purlOfKey(key: string): string | undefined {
-    return this.purls.get(key);
-  }
-
-  /** PURL of a dependency reference, e.g. `react: 19.2.0(...)` or `alias: string-width@4.2.3` */
-  resolve(depName: string, ref: string): string {
-    for (const key of getPackageKeyCandidates(depName, ref, this.format)) {
-      const purl = this.purls.get(key);
-      if (purl) return purl;
+      const optional = table(peerMeta, name).optional === true;
+      lockedObservation.dependency(from, name, specifier, "peerDependencies", undefined, {
+        optional,
+        status: "declared",
+        selection: optional ? "excluded" : "unknown",
+      });
     }
-
-    // Not part of the packages section (e.g. an incomplete lockfile): derive it from the
-    // reference, which is a package key for aliases and a plain version otherwise
-    const version = stripPeerDepSuffix(ref, this.format);
-    const alias =
-      /^\/?@?[^@/:]/.test(version) && !/^\d/.test(version) && !version.includes(":")
-        ? parsePackageKey(ref, this.format)
-        : null;
-    return createNpmPurl(alias?.name ?? depName, alias?.version ?? version);
   }
 }

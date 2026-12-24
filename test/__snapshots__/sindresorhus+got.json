@@ -1,343 +1,79 @@
 {
-  "packages": [
-    {
-      "purl": "pkg:npm/%40hapi/bourne@3.0.0",
-      "evidence": [
-        "package.json#68"
-      ]
-    },
-    {
-      "purl": "pkg:npm/%40sindresorhus/is@7.0.1",
-      "evidence": [
-        "package.json#54"
-      ]
-    },
-    {
-      "purl": "pkg:npm/%40sindresorhus/tsconfig@6.0.0",
-      "evidence": [
-        "package.json#69"
-      ]
-    },
-    {
-      "purl": "pkg:npm/%40sinonjs/fake-timers@11.2.2",
-      "evidence": [
-        "package.json#70"
-      ]
-    },
-    {
-      "purl": "pkg:npm/%40szmarczak/http-timer@5.0.1",
-      "evidence": [
-        "package.json#55"
-      ]
-    },
-    {
-      "purl": "pkg:npm/%40types/benchmark@2.1.5",
-      "evidence": [
-        "package.json#71"
-      ]
-    },
-    {
-      "purl": "pkg:npm/%40types/express@5.0.0",
-      "evidence": [
-        "package.json#72"
-      ]
-    },
-    {
-      "purl": "pkg:npm/%40types/node@22.7.5",
-      "evidence": [
-        "package.json#73"
-      ]
-    },
-    {
-      "purl": "pkg:npm/%40types/pem@1.14.4",
-      "evidence": [
-        "package.json#74"
-      ]
-    },
-    {
-      "purl": "pkg:npm/%40types/readable-stream@4.0.14",
-      "evidence": [
-        "package.json#75"
-      ]
-    },
-    {
-      "purl": "pkg:npm/%40types/request@2.48.12",
-      "evidence": [
-        "package.json#76"
-      ]
-    },
-    {
-      "purl": "pkg:npm/%40types/sinon@17.0.2",
-      "evidence": [
-        "package.json#77"
-      ]
-    },
-    {
-      "purl": "pkg:npm/%40types/sinonjs__fake-timers@8.1.5",
-      "evidence": [
-        "package.json#78"
-      ]
-    },
-    {
-      "purl": "pkg:npm/ava@5.3.1",
-      "evidence": [
-        "package.json#79"
-      ]
-    },
-    {
-      "purl": "pkg:npm/axios@1.7.7",
-      "evidence": [
-        "package.json#48"
-      ]
-    },
-    {
-      "purl": "pkg:npm/benchmark@2.1.4",
-      "evidence": [
-        "package.json#81"
-      ]
-    },
-    {
-      "purl": "pkg:npm/bluebird@3.7.2",
-      "evidence": [
-        "package.json#82"
-      ]
-    },
-    {
-      "purl": "pkg:npm/body-parser@1.20.3",
-      "evidence": [
-        "package.json#83"
-      ]
-    },
-    {
-      "purl": "pkg:npm/c8@10.1.3",
-      "evidence": [
-        "package.json#84"
-      ]
-    },
-    {
-      "purl": "pkg:npm/cacheable-lookup@7.0.0",
-      "evidence": [
-        "package.json#56"
-      ]
-    },
-    {
-      "purl": "pkg:npm/cacheable-request@13.0.12",
-      "evidence": [
-        "package.json#57"
-      ]
-    },
-    {
-      "purl": "pkg:npm/chunk-data@0.1.0",
-      "evidence": [
-        "package.json#85"
-      ]
-    },
-    {
-      "purl": "pkg:npm/create-cert@1.0.6",
-      "evidence": [
-        "package.json#86"
-      ]
-    },
-    {
-      "purl": "pkg:npm/create-test-server@3.0.1",
-      "evidence": [
-        "package.json#87"
-      ]
-    },
-    {
-      "purl": "pkg:npm/decompress-response@10.0.0",
-      "evidence": [
-        "package.json#58"
-      ]
-    },
-    {
-      "purl": "pkg:npm/del-cli@6.0.0",
-      "evidence": [
-        "package.json#88"
-      ]
-    },
-    {
-      "purl": "pkg:npm/delay@6.0.0",
-      "evidence": [
-        "package.json#89"
-      ]
-    },
-    {
-      "purl": "pkg:npm/expect-type@1.0.0",
-      "evidence": [
-        "package.json#90"
-      ]
-    },
-    {
-      "purl": "pkg:npm/express@4.21.1",
-      "evidence": [
-        "package.json#91"
-      ]
-    },
-    {
-      "purl": "pkg:npm/form-data-encoder@4.0.2",
-      "evidence": [
-        "package.json#59"
-      ]
-    },
-    {
-      "purl": "pkg:npm/form-data@4.0.0",
-      "evidence": [
-        "package.json#92"
-      ]
-    },
-    {
-      "purl": "pkg:npm/formdata-node@6.0.3",
-      "evidence": [
-        "package.json#93"
-      ]
-    },
-    {
-      "purl": "pkg:npm/get-stream@9.0.1",
-      "evidence": [
-        "package.json#94"
-      ]
-    },
-    {
-      "purl": "pkg:npm/http2-wrapper@2.2.1",
-      "evidence": [
-        "package.json#60"
-      ]
-    },
-    {
-      "purl": "pkg:npm/keyv@5.5.3",
-      "evidence": [
-        "package.json#61"
-      ]
-    },
-    {
-      "purl": "pkg:npm/lowercase-keys@3.0.0",
-      "evidence": [
-        "package.json#62"
-      ]
-    },
-    {
-      "purl": "pkg:npm/nock@13.5.5",
-      "evidence": [
-        "package.json#95"
-      ]
-    },
-    {
-      "purl": "pkg:npm/node-fetch@3.3.2",
-      "evidence": [
-        "package.json#50"
-      ]
-    },
-    {
-      "purl": "pkg:npm/np@10.0.5",
-      "evidence": [
-        "package.json#20"
-      ]
-    },
-    {
-      "purl": "pkg:npm/p-cancelable@4.0.1",
-      "evidence": [
-        "package.json#63"
-      ]
-    },
-    {
-      "purl": "pkg:npm/p-event@6.0.1",
-      "evidence": [
-        "package.json#98"
-      ]
-    },
-    {
-      "purl": "pkg:npm/pem@1.14.8",
-      "evidence": [
-        "package.json#99"
-      ]
-    },
-    {
-      "purl": "pkg:npm/pify@6.1.0",
-      "evidence": [
-        "package.json#100"
-      ]
-    },
-    {
-      "purl": "pkg:npm/quick-lru@7.2.0",
-      "evidence": [
-        "package.json#101"
-      ]
-    },
-    {
-      "purl": "pkg:npm/readable-stream@4.4.2",
-      "evidence": [
-        "package.json#102"
-      ]
-    },
-    {
-      "purl": "pkg:npm/request@2.88.2",
-      "evidence": [
-        "package.json#35"
-      ]
-    },
-    {
-      "purl": "pkg:npm/responselike@4.0.2",
-      "evidence": [
-        "package.json#64"
-      ]
-    },
-    {
-      "purl": "pkg:npm/sinon@19.0.2",
-      "evidence": [
-        "package.json#104"
-      ]
-    },
-    {
-      "purl": "pkg:npm/slow-stream@0.0.4",
-      "evidence": [
-        "package.json#105"
-      ]
-    },
-    {
-      "purl": "pkg:npm/tempy@3.1.0",
-      "evidence": [
-        "package.json#106"
-      ]
-    },
-    {
-      "purl": "pkg:npm/then-busboy@5.2.1",
-      "evidence": [
-        "package.json#107"
-      ]
-    },
-    {
-      "purl": "pkg:npm/tough-cookie@4.1.4",
-      "evidence": [
-        "package.json#108"
-      ]
-    },
-    {
-      "purl": "pkg:npm/tsx@4.19.1",
-      "evidence": [
-        "package.json#109"
-      ]
-    },
-    {
-      "purl": "pkg:npm/type-fest@4.26.1",
-      "evidence": [
-        "package.json#65"
-      ]
-    },
-    {
-      "purl": "pkg:npm/typescript@5.6.3",
-      "evidence": [
-        "package.json#110"
-      ]
-    },
-    {
-      "purl": "pkg:npm/xo@0.56.0",
-      "evidence": [
-        "package.json#111"
-      ]
-    }
-  ],
-  "subprojects": [],
-  "relationships": [],
-  "issues": []
+"codebase":"integration:sindresorhus/got@f9faa7a40599001636c3ae2a68e875e3419e5084",
+"defaults":{"edge":{"evidence":["package.json"],"kind":"devDependencies","optional":false,"relation":"depends-on","selection":"selected","status":"declared"},"view":{"dependencyCompleteness":"complete","evidence":["package.json"]}},
+"edges":[
+{"from":0,"kind":"dependencies","requested":{"id":0,"name":"@sindresorhus/is","specifier":"^7.0.1"}},
+{"from":0,"kind":"dependencies","requested":{"id":0,"name":"@szmarczak/http-timer","specifier":"^5.0.1"}},
+{"from":0,"kind":"dependencies","requested":{"id":0,"name":"cacheable-lookup","specifier":"^7.0.0"}},
+{"from":0,"kind":"dependencies","requested":{"id":0,"name":"cacheable-request","specifier":"^13.0.12"}},
+{"from":0,"kind":"dependencies","requested":{"id":0,"name":"decompress-response","specifier":"^10.0.0"}},
+{"from":0,"kind":"dependencies","requested":{"id":0,"name":"form-data-encoder","specifier":"^4.0.2"}},
+{"from":0,"kind":"dependencies","requested":{"id":0,"name":"http2-wrapper","specifier":"^2.2.1"}},
+{"from":0,"kind":"dependencies","requested":{"id":0,"name":"keyv","specifier":"^5.5.3"}},
+{"from":0,"kind":"dependencies","requested":{"id":0,"name":"lowercase-keys","specifier":"^3.0.0"}},
+{"from":0,"kind":"dependencies","requested":{"id":0,"name":"p-cancelable","specifier":"^4.0.1"}},
+{"from":0,"kind":"dependencies","requested":{"id":0,"name":"responselike","specifier":"^4.0.2"}},
+{"from":0,"kind":"dependencies","requested":{"id":0,"name":"type-fest","specifier":"^4.26.1"}},
+{"from":1,"requested":{"id":0,"name":"@hapi/bourne","specifier":"^3.0.0"}},
+{"from":1,"requested":{"id":0,"name":"@sindresorhus/tsconfig","specifier":"^6.0.0"}},
+{"from":1,"requested":{"id":0,"name":"@sinonjs/fake-timers","specifier":"^11.2.2"}},
+{"from":1,"requested":{"id":0,"name":"@types/benchmark","specifier":"^2.1.5"}},
+{"from":1,"requested":{"id":0,"name":"@types/express","specifier":"^5.0.0"}},
+{"from":1,"requested":{"id":0,"name":"@types/node","specifier":"^22.7.5"}},
+{"from":1,"requested":{"id":0,"name":"@types/pem","specifier":"^1.14.4"}},
+{"from":1,"requested":{"id":0,"name":"@types/readable-stream","specifier":"^4.0.14"}},
+{"from":1,"requested":{"id":0,"name":"@types/request","specifier":"^2.48.12"}},
+{"from":1,"requested":{"id":0,"name":"@types/sinon","specifier":"^17.0.2"}},
+{"from":1,"requested":{"id":0,"name":"@types/sinonjs__fake-timers","specifier":"^8.1.5"}},
+{"from":1,"requested":{"id":0,"name":"ava","specifier":"^5.3.1"}},
+{"from":1,"requested":{"id":0,"name":"axios","specifier":"^1.7.7"}},
+{"from":1,"requested":{"id":0,"name":"benchmark","specifier":"^2.1.4"}},
+{"from":1,"requested":{"id":0,"name":"bluebird","specifier":"^3.7.2"}},
+{"from":1,"requested":{"id":0,"name":"body-parser","specifier":"^1.20.3"}},
+{"from":1,"requested":{"id":0,"name":"c8","specifier":"^10.1.3"}},
+{"from":1,"requested":{"id":0,"name":"chunk-data","specifier":"^0.1.0"}},
+{"from":1,"requested":{"id":0,"name":"create-cert","specifier":"^1.0.6"}},
+{"from":1,"requested":{"id":0,"name":"create-test-server","specifier":"^3.0.1"}},
+{"from":1,"requested":{"id":0,"name":"del-cli","specifier":"^6.0.0"}},
+{"from":1,"requested":{"id":0,"name":"delay","specifier":"^6.0.0"}},
+{"from":1,"requested":{"id":0,"name":"expect-type","specifier":"^1.0.0"}},
+{"from":1,"requested":{"id":0,"name":"express","specifier":"^4.21.1"}},
+{"from":1,"requested":{"id":0,"name":"form-data","specifier":"^4.0.0"}},
+{"from":1,"requested":{"id":0,"name":"formdata-node","specifier":"^6.0.3"}},
+{"from":1,"requested":{"id":0,"name":"get-stream","specifier":"^9.0.1"}},
+{"from":1,"requested":{"id":0,"name":"nock","specifier":"^13.5.5"}},
+{"from":1,"requested":{"id":0,"name":"node-fetch","specifier":"^3.3.2"}},
+{"from":1,"requested":{"id":0,"name":"np","specifier":"^10.0.5"}},
+{"from":1,"requested":{"id":0,"name":"p-event","specifier":"^6.0.1"}},
+{"from":1,"requested":{"id":0,"name":"pem","specifier":"^1.14.8"}},
+{"from":1,"requested":{"id":0,"name":"pify","specifier":"^6.1.0"}},
+{"from":1,"requested":{"id":0,"name":"quick-lru","specifier":"^7.2.0"}},
+{"from":1,"requested":{"id":0,"name":"readable-stream","specifier":"^4.4.2"}},
+{"from":1,"requested":{"id":0,"name":"request","specifier":"^2.88.2"}},
+{"from":1,"requested":{"id":0,"name":"sinon","specifier":"^19.0.2"}},
+{"from":1,"requested":{"id":0,"name":"slow-stream","specifier":"0.0.4"}},
+{"from":1,"requested":{"id":0,"name":"tempy","specifier":"^3.1.0"}},
+{"from":1,"requested":{"id":0,"name":"then-busboy","specifier":"^5.2.1"}},
+{"from":1,"requested":{"id":0,"name":"tough-cookie","specifier":"^4.1.4"}},
+{"from":1,"requested":{"id":0,"name":"tsx","specifier":"^4.19.1"}},
+{"from":1,"requested":{"id":0,"name":"typescript","specifier":"^5.6.3"}},
+{"from":1,"requested":{"id":0,"name":"xo","specifier":"^0.56.0"}}
+],
+"encoding":"compact/1",
+"formatVersion":2,
+"graphs":[
+{"attributes":{},"edges":[[0,56]],"id":"[\"packagejson\",\"package.json\",\"packagejson:a84d78782f6486a9c196cd72e06ca464c122455a8f6f64b0deade18c69f9cdc6\"]","interpretation":"declared","nodes":[[0,5]],"rootCompleteness":"complete","roots":[{"id":"scope:[\"package.json\",\"dependencies\"]","scope":"dependencies"},{"id":"scope:[\"package.json\",\"devDependencies\"]","scope":"devDependencies"},{"id":"scope:[\"package.json\",\"optionalDependencies\"]","scope":"optionalDependencies"},{"id":"scope:[\"package.json\",\"peerDependencies\"]","scope":"peerDependencies"}],"source":{"extractor":"packagejson","files":["package.json"]}}
+],
+"issues":[],
+"packages":[],
+"subprojects":[
+{"definitionFile":"package.json","evidence":["package.json"],"identityObservations":[{"source":{"extractor":"packagejson","files":["package.json"],"key":"\".\""},"synthesizedPurl":false}],"purl":"pkg:npm/got@14.6.1"}
+],
+"views":[
+{"id":"scope:[\"package.json\",\"dependencies\"]","project":0},
+{"id":"scope:[\"package.json\",\"devDependencies\"]","project":0},
+{"id":"scope:[\"package.json\",\"optionalDependencies\"]","project":0},
+{"id":"scope:[\"package.json\",\"peerDependencies\"]","project":0},
+{"attributes":{"npm:projectMetadata":{"engines":{"node":">=20"},"name":"got","type":"module","version":"14.6.1"}},"dependencyCompleteness":"unknown","id":"workspace:\".\"","locator":".","project":0}
+]
 }

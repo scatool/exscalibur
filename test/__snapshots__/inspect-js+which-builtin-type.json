@@ -1,289 +1,70 @@
 {
-  "packages": [
-    {
-      "purl": "pkg:npm/%40arethetypeswrong/cli@0.17.1",
-      "evidence": [
-        "package.json#60"
-      ]
-    },
-    {
-      "purl": "pkg:npm/%40ljharb/eslint-config@21.1.1",
-      "evidence": [
-        "package.json#61"
-      ]
-    },
-    {
-      "purl": "pkg:npm/%40ljharb/tsconfig@0.2.2",
-      "evidence": [
-        "package.json#62"
-      ]
-    },
-    {
-      "purl": "pkg:npm/%40types/for-each@0.3.3",
-      "evidence": [
-        "package.json#63"
-      ]
-    },
-    {
-      "purl": "pkg:npm/%40types/function.prototype.name@1.1.4",
-      "evidence": [
-        "package.json#64"
-      ]
-    },
-    {
-      "purl": "pkg:npm/%40types/is-async-function@2.0.3",
-      "evidence": [
-        "package.json#65"
-      ]
-    },
-    {
-      "purl": "pkg:npm/%40types/is-date-object@1.0.4",
-      "evidence": [
-        "package.json#66"
-      ]
-    },
-    {
-      "purl": "pkg:npm/%40types/is-generator-function@1.0.3",
-      "evidence": [
-        "package.json#67"
-      ]
-    },
-    {
-      "purl": "pkg:npm/%40types/is-weakref@1.0.0",
-      "evidence": [
-        "package.json#68"
-      ]
-    },
-    {
-      "purl": "pkg:npm/%40types/make-arrow-function@1.2.2",
-      "evidence": [
-        "package.json#69"
-      ]
-    },
-    {
-      "purl": "pkg:npm/%40types/make-async-function@1.0.2",
-      "evidence": [
-        "package.json#70"
-      ]
-    },
-    {
-      "purl": "pkg:npm/%40types/object-inspect@1.13.0",
-      "evidence": [
-        "package.json#71"
-      ]
-    },
-    {
-      "purl": "pkg:npm/%40types/object.assign@4.1.0",
-      "evidence": [
-        "package.json#72"
-      ]
-    },
-    {
-      "purl": "pkg:npm/%40types/tape@5.6.5",
-      "evidence": [
-        "package.json#73"
-      ]
-    },
-    {
-      "purl": "pkg:npm/%40types/which-boxed-primitive@1.0.3",
-      "evidence": [
-        "package.json#74"
-      ]
-    },
-    {
-      "purl": "pkg:npm/auto-changelog@2.5.0",
-      "evidence": [
-        "package.json#75"
-      ]
-    },
-    {
-      "purl": "pkg:npm/available-typed-arrays@1.0.7",
-      "evidence": [
-        "package.json#76"
-      ]
-    },
-    {
-      "purl": "pkg:npm/call-bound@1.0.2",
-      "evidence": [
-        "package.json#45"
-      ]
-    },
-    {
-      "purl": "pkg:npm/encoding@0.1.13",
-      "evidence": [
-        "package.json#77"
-      ]
-    },
-    {
-      "purl": "pkg:npm/eslint@8.8.0",
-      "evidence": [
-        "package.json#78"
-      ]
-    },
-    {
-      "purl": "pkg:npm/evalmd@0.0.19",
-      "evidence": [
-        "package.json#79"
-      ]
-    },
-    {
-      "purl": "pkg:npm/for-each@0.3.3",
-      "evidence": [
-        "package.json#80"
-      ]
-    },
-    {
-      "purl": "pkg:npm/function.prototype.name@1.1.6",
-      "evidence": [
-        "package.json#46"
-      ]
-    },
-    {
-      "purl": "pkg:npm/has-bigints@1.0.2",
-      "evidence": [
-        "package.json#81"
-      ]
-    },
-    {
-      "purl": "pkg:npm/has-symbols@1.1.0",
-      "evidence": [
-        "package.json#82"
-      ]
-    },
-    {
-      "purl": "pkg:npm/has-tostringtag@1.0.2",
-      "evidence": [
-        "package.json#47"
-      ]
-    },
-    {
-      "purl": "pkg:npm/in-publish@2.0.1",
-      "evidence": [
-        "package.json#83"
-      ]
-    },
-    {
-      "purl": "pkg:npm/is-async-function@2.0.0",
-      "evidence": [
-        "package.json#48"
-      ]
-    },
-    {
-      "purl": "pkg:npm/is-date-object@1.1.0",
-      "evidence": [
-        "package.json#49"
-      ]
-    },
-    {
-      "purl": "pkg:npm/is-finalizationregistry@1.1.0",
-      "evidence": [
-        "package.json#50"
-      ]
-    },
-    {
-      "purl": "pkg:npm/is-generator-function@1.0.10",
-      "evidence": [
-        "package.json#51"
-      ]
-    },
-    {
-      "purl": "pkg:npm/is-regex@1.2.1",
-      "evidence": [
-        "package.json#52"
-      ]
-    },
-    {
-      "purl": "pkg:npm/is-weakref@1.0.2",
-      "evidence": [
-        "package.json#53"
-      ]
-    },
-    {
-      "purl": "pkg:npm/isarray@2.0.5",
-      "evidence": [
-        "package.json#54"
-      ]
-    },
-    {
-      "purl": "pkg:npm/make-arrow-function@1.2.0",
-      "evidence": [
-        "package.json#84"
-      ]
-    },
-    {
-      "purl": "pkg:npm/make-async-function@1.0.0",
-      "evidence": [
-        "package.json#85"
-      ]
-    },
-    {
-      "purl": "pkg:npm/make-generator-function@2.0.0",
-      "evidence": [
-        "package.json#86"
-      ]
-    },
-    {
-      "purl": "pkg:npm/npmignore@0.3.1",
-      "evidence": [
-        "package.json#87"
-      ]
-    },
-    {
-      "purl": "pkg:npm/nyc@10.3.2",
-      "evidence": [
-        "package.json#88"
-      ]
-    },
-    {
-      "purl": "pkg:npm/object-inspect@1.13.3",
-      "evidence": [
-        "package.json#89"
-      ]
-    },
-    {
-      "purl": "pkg:npm/object.assign@4.1.5",
-      "evidence": [
-        "package.json#90"
-      ]
-    },
-    {
-      "purl": "pkg:npm/safe-publish-latest@2.0.0",
-      "evidence": [
-        "package.json#15"
-      ]
-    },
-    {
-      "purl": "pkg:npm/tape@5.9.0",
-      "evidence": [
-        "package.json#92"
-      ]
-    },
-    {
-      "purl": "pkg:npm/typescript@next",
-      "evidence": [
-        "package.json#93"
-      ]
-    },
-    {
-      "purl": "pkg:npm/which-boxed-primitive@1.1.0",
-      "evidence": [
-        "package.json#55"
-      ]
-    },
-    {
-      "purl": "pkg:npm/which-collection@1.0.2",
-      "evidence": [
-        "package.json#56"
-      ]
-    },
-    {
-      "purl": "pkg:npm/which-typed-array@1.1.16",
-      "evidence": [
-        "package.json#57"
-      ]
-    }
-  ],
-  "subprojects": [],
-  "relationships": [],
-  "issues": []
+"codebase":"integration:inspect-js/which-builtin-type@fccdad16413f7a2f2eae328f304d0044edb9a11b",
+"defaults":{"edge":{"evidence":["package.json"],"kind":"devDependencies","optional":false,"relation":"depends-on","selection":"selected","status":"declared"},"view":{"dependencyCompleteness":"complete","evidence":["package.json"]}},
+"edges":[
+{"from":0,"kind":"dependencies","requested":{"id":0,"name":"call-bound","specifier":"^1.0.2"}},
+{"from":0,"kind":"dependencies","requested":{"id":0,"name":"function.prototype.name","specifier":"^1.1.6"}},
+{"from":0,"kind":"dependencies","requested":{"id":0,"name":"has-tostringtag","specifier":"^1.0.2"}},
+{"from":0,"kind":"dependencies","requested":{"id":0,"name":"is-async-function","specifier":"^2.0.0"}},
+{"from":0,"kind":"dependencies","requested":{"id":0,"name":"is-date-object","specifier":"^1.1.0"}},
+{"from":0,"kind":"dependencies","requested":{"id":0,"name":"is-finalizationregistry","specifier":"^1.1.0"}},
+{"from":0,"kind":"dependencies","requested":{"id":0,"name":"is-generator-function","specifier":"^1.0.10"}},
+{"from":0,"kind":"dependencies","requested":{"id":0,"name":"is-regex","specifier":"^1.2.1"}},
+{"from":0,"kind":"dependencies","requested":{"id":0,"name":"is-weakref","specifier":"^1.0.2"}},
+{"from":0,"kind":"dependencies","requested":{"id":0,"name":"isarray","specifier":"^2.0.5"}},
+{"from":0,"kind":"dependencies","requested":{"id":0,"name":"which-boxed-primitive","specifier":"^1.1.0"}},
+{"from":0,"kind":"dependencies","requested":{"id":0,"name":"which-collection","specifier":"^1.0.2"}},
+{"from":0,"kind":"dependencies","requested":{"id":0,"name":"which-typed-array","specifier":"^1.1.16"}},
+{"from":1,"requested":{"id":0,"name":"@arethetypeswrong/cli","specifier":"^0.17.1"}},
+{"from":1,"requested":{"id":0,"name":"@ljharb/eslint-config","specifier":"^21.1.1"}},
+{"from":1,"requested":{"id":0,"name":"@ljharb/tsconfig","specifier":"^0.2.2"}},
+{"from":1,"requested":{"id":0,"name":"@types/for-each","specifier":"^0.3.3"}},
+{"from":1,"requested":{"id":0,"name":"@types/function.prototype.name","specifier":"^1.1.4"}},
+{"from":1,"requested":{"id":0,"name":"@types/is-async-function","specifier":"^2.0.3"}},
+{"from":1,"requested":{"id":0,"name":"@types/is-date-object","specifier":"^1.0.4"}},
+{"from":1,"requested":{"id":0,"name":"@types/is-generator-function","specifier":"^1.0.3"}},
+{"from":1,"requested":{"id":0,"name":"@types/is-weakref","specifier":"^1.0.0"}},
+{"from":1,"requested":{"id":0,"name":"@types/make-arrow-function","specifier":"^1.2.2"}},
+{"from":1,"requested":{"id":0,"name":"@types/make-async-function","specifier":"^1.0.2"}},
+{"from":1,"requested":{"id":0,"name":"@types/object-inspect","specifier":"^1.13.0"}},
+{"from":1,"requested":{"id":0,"name":"@types/object.assign","specifier":"^4.1.0"}},
+{"from":1,"requested":{"id":0,"name":"@types/tape","specifier":"^5.6.5"}},
+{"from":1,"requested":{"id":0,"name":"@types/which-boxed-primitive","specifier":"^1.0.3"}},
+{"from":1,"requested":{"id":0,"name":"auto-changelog","specifier":"^2.5.0"}},
+{"from":1,"requested":{"id":0,"name":"available-typed-arrays","specifier":"^1.0.7"}},
+{"from":1,"requested":{"id":0,"name":"encoding","specifier":"^0.1.13"}},
+{"from":1,"requested":{"id":0,"name":"eslint","specifier":"=8.8.0"}},
+{"from":1,"requested":{"id":0,"name":"evalmd","specifier":"^0.0.19"}},
+{"from":1,"requested":{"id":0,"name":"for-each","specifier":"^0.3.3"}},
+{"from":1,"requested":{"id":0,"name":"has-bigints","specifier":"^1.0.2"}},
+{"from":1,"requested":{"id":0,"name":"has-symbols","specifier":"^1.1.0"}},
+{"from":1,"requested":{"id":0,"name":"in-publish","specifier":"^2.0.1"}},
+{"from":1,"requested":{"id":0,"name":"make-arrow-function","specifier":"^1.2.0"}},
+{"from":1,"requested":{"id":0,"name":"make-async-function","specifier":"^1.0.0"}},
+{"from":1,"requested":{"id":0,"name":"make-generator-function","specifier":"^2.0.0"}},
+{"from":1,"requested":{"id":0,"name":"npmignore","specifier":"^0.3.1"}},
+{"from":1,"requested":{"id":0,"name":"nyc","specifier":"^10.3.2"}},
+{"from":1,"requested":{"id":0,"name":"object-inspect","specifier":"^1.13.3"}},
+{"from":1,"requested":{"id":0,"name":"object.assign","specifier":"^4.1.5"}},
+{"from":1,"requested":{"id":0,"name":"safe-publish-latest","specifier":"^2.0.0"}},
+{"from":1,"requested":{"id":0,"name":"tape","specifier":"^5.9.0"}},
+{"from":1,"requested":{"id":0,"name":"typescript","specifier":"next"}}
+],
+"encoding":"compact/1",
+"formatVersion":2,
+"graphs":[
+{"attributes":{},"edges":[[0,47]],"id":"[\"packagejson\",\"package.json\",\"packagejson:37b367da6b9eb7cc87f065536ee7d58833ce0616f75fc3c9678ce2acb6fb58a7\"]","interpretation":"declared","nodes":[[0,5]],"rootCompleteness":"complete","roots":[{"id":"scope:[\"package.json\",\"dependencies\"]","scope":"dependencies"},{"id":"scope:[\"package.json\",\"devDependencies\"]","scope":"devDependencies"},{"id":"scope:[\"package.json\",\"optionalDependencies\"]","scope":"optionalDependencies"},{"id":"scope:[\"package.json\",\"peerDependencies\"]","scope":"peerDependencies"}],"source":{"extractor":"packagejson","files":["package.json"]}}
+],
+"issues":[],
+"packages":[],
+"subprojects":[
+{"definitionFile":"package.json","evidence":["package.json"],"identityObservations":[{"source":{"extractor":"packagejson","files":["package.json"],"key":"\".\""},"synthesizedPurl":false}],"purl":"pkg:npm/which-builtin-type@1.2.1"}
+],
+"views":[
+{"id":"scope:[\"package.json\",\"dependencies\"]","project":0},
+{"id":"scope:[\"package.json\",\"devDependencies\"]","project":0},
+{"id":"scope:[\"package.json\",\"optionalDependencies\"]","project":0},
+{"id":"scope:[\"package.json\",\"peerDependencies\"]","project":0},
+{"attributes":{"npm:projectMetadata":{"engines":{"node":">= 0.4"},"name":"which-builtin-type","version":"1.2.1"}},"dependencyCompleteness":"unknown","id":"workspace:\".\"","locator":".","project":0}
+]
 }
