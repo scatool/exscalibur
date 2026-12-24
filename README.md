@@ -4,6 +4,17 @@ Exscalibur extracts dependency graphs from software projects.
 
 > **Status:** Exscalibur is under active development. Breaking changes may be introduced in any minor release.
 
+## Output
+
+The CLI writes one JSON file in a compact encoding. `--detail` selects how much of each
+observation is stored (`essential`, `standard`, `extended` or `full`; the default is
+`standard`), and `--format expanded` writes the indented result model instead. See the
+[result contract](packages/analyzer-core/src/result/README.md) for what each level contains.
+
+The file is not compressed. Store and transfer it compressed with a general-purpose tool,
+for example `gzip output.json`: on the integration cases gzip makes results 6–8 times
+smaller, and zstd or brotli do slightly better.
+
 ## Related Tools
 
 - [OSS Review Toolkit](https://github.com/oss-review-toolkit/ort) (Apache-2.0)

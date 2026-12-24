@@ -237,6 +237,9 @@ Examples:
   exscalibur --ignore "**/node_modules/**,test/repositories/**,**/__fixtures__/**" /repo /output.json
   exscalibur --extractor-options 'packagejson.ignore=["**/node_modules/**", "**/additional_dir/**"]' /repo /output.json
   exscalibur --extractor-options-json '{"packagejson":{"ignore":["**/node_modules/**", "**/additional_dir/**"]}}' /repo /output.json
+
+The output is plain JSON. Store and transfer it compressed: gzip typically makes it 6-8 times
+smaller, for example "gzip /output.json".
 `,
   )
   .action(async (codebasePath, outputPath, options) => {
