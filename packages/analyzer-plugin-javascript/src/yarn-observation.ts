@@ -235,10 +235,8 @@ export class YarnObservationProjection {
       optional,
       ...(status && { status }),
       ...(this.targetCondition(target) && { condition: this.targetCondition(target) }),
-      attributes: {
-        "yarn:descriptor": `${dependencyName}@${reference}`,
-        ...(uncertainty && { "yarn:bindingUncertainty": uncertainty }),
-      },
+      // The requested name and specifier already are the native descriptor.
+      ...(uncertainty && { attributes: { "yarn:bindingUncertainty": uncertainty } }),
     });
 
     const policyFile = this.input.rootPolicy?.file;

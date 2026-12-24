@@ -4,7 +4,7 @@ import { createRequire } from "node:module";
 import { dirname, join, normalize } from "node:path/posix";
 import { expect, test } from "vite-plus/test";
 import {
-  parseResult,
+  deserializeResult,
   queryDependencies,
   type DependencyEdge,
   type DependencyGraph,
@@ -62,7 +62,7 @@ test("Babel: issuer overrides remain uncertain without erasing an independent se
   expect(manifest.resolutions["@babel/parser/@babel/types"]).toBe("workspace:*");
   expect(manifest.devDependencies["@babel/preset-env"]).toBe("8.0.0-beta.0");
   expect(manifest.dependencies).toBeUndefined();
-  const result = parseResult(JSON.parse(read(`__snapshots__/${id}.json`)));
+  const result = deserializeResult(read(`__snapshots__/${id}.json`));
 
   for (const graph of result.graphs.filter(
     (candidate) => candidate.source.extractor === "yarnberry",
@@ -127,7 +127,7 @@ test("Algolia: the retained TypeScript compatibility patch prevents false defini
 
   // The pinned Yarn 4.10.3 preparePackage hook independently selected this
   // compatibility descriptor. A raw lock lookup alone cannot select its unpatched twin.
-  const result = parseResult(JSON.parse(read(`__snapshots__/${id}.json`)));
+  const result = deserializeResult(read(`__snapshots__/${id}.json`));
   const observations = result.graphs.filter((graph) => graph.source.extractor === "yarnberry");
   expect(observations).toHaveLength(2);
   for (const graph of observations) {
@@ -344,7 +344,7 @@ function checkYarn(graph: DependencyGraph, source: (path: string) => string) {
     }
   }
   for (const edge of graph.edges.filter((edge) => edge.status === "resolved")) {
-    const descriptor = edge.attributes?.["yarn:descriptor"] as string;
+    const descriptor = `${edge.requested!.name}@${edge.requested!.specifier}`;
     const locator =
       byDescriptor.get(descriptor) ??
       byDescriptor.get(
@@ -723,12 +723,10 @@ for (const id of ids) {
   )(
     `${id}: native lock records, requests and graph-local bindings`,
     () => {
-      const result = parseResult(
-        JSON.parse(
-          candidateDirectory
-            ? readFileSync(join(candidateDirectory, `exscalibur-candidate-${id}.json`), "utf8")
-            : read(`__snapshots__/${id}.json`),
-        ),
+      const result = deserializeResult(
+        candidateDirectory
+          ? readFileSync(join(candidateDirectory, `exscalibur-candidate-${id}.json`), "utf8")
+          : read(`__snapshots__/${id}.json`),
       );
       const source = (path: string) => read(`repositories/${id}/${path}`);
       const evidence = inventory.find((entry) => entry.id === id)!;

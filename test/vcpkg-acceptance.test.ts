@@ -4,7 +4,7 @@ import { readFileSync, readdirSync, lstatSync, readlinkSync } from "node:fs";
 import { join } from "node:path";
 import { test } from "vite-plus/test";
 import { parse as parseToml } from "smol-toml";
-import { parseResult, queryDependencies } from "@scatool/analyzer-core";
+import { deserializeResult, queryDependencies } from "@scatool/analyzer-core";
 const cases = [
   {
     id: "Corvusoft+restbed",
@@ -158,8 +158,8 @@ for (const fixture of cases)
     assert.equal(createHash("sha256").update(nativeBytes).digest("hex"), fixture.nativeSha256);
     const native = JSON.parse(nativeBytes.toString());
     assert.equal(native.toolCommit, "56bb2411609227288b70117ead2c47585ba07713");
-    const result = parseResult(
-      json(join(import.meta.dirname, "__snapshots__", `${fixture.id}.json`)),
+    const result = deserializeResult(
+      readFileSync(join(import.meta.dirname, "__snapshots__", `${fixture.id}.json`), "utf8"),
     );
     assert.equal(
       result.codebase,

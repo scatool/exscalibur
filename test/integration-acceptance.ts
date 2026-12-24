@@ -1,6 +1,6 @@
 import { createHash } from "node:crypto";
 import { isDeepStrictEqual } from "node:util";
-import { parseResult } from "@scatool/analyzer-core";
+import { deserializeResult } from "@scatool/analyzer-core";
 import { z } from "zod";
 
 const hash = z.string().regex(/^[a-f0-9]{64}$/);
@@ -152,7 +152,7 @@ export function validateAcceptedBaseline(
     throw new Error(`Reviewed baseline hash mismatch: ${entry.id}`);
   if (sha256(reviewText) !== entry.reviewEvidence.review.sha256)
     throw new Error(`Semantic review hash mismatch: ${entry.id}`);
-  const result = parseResult(JSON.parse(baselineText));
+  const result = deserializeResult(baselineText);
   if (result.codebase !== `integration:${entry.repository}@${entry.commit}`)
     throw new Error(`Reviewed baseline codebase mismatch: ${entry.id}`);
   return result;

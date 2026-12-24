@@ -6,6 +6,11 @@ historical baseline hashes, local input checkpoints, configured tool requirement
 and separately inferred native-tool use. It is an acceptance inventory, not a new
 expected result and not proof that a repository was successfully extracted.
 
+Baselines are stored at full detail in the lossless compact encoding of the
+[wire contract](../packages/analyzer-core/src/result/WIRE_FORMAT.md#compact-encoding),
+one record per line. Read them with `deserializeResult`; the accepted hash covers
+the stored bytes.
+
 The inventory contains **87 cases: 87 accepted and 0 pending source review**. Reviewed cases carry an accepted format 2 hash
 and source evidence; all other cases remain explicitly pending. The original inventory
 contained 87 legacy baselines, of which eleven contained historical issues;

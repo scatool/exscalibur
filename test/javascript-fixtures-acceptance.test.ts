@@ -3,7 +3,7 @@ import { assertNativeNpmLock } from "./acceptance/native-npm-lock.ts";
 import { readFileSync, readdirSync } from "node:fs";
 import { join } from "node:path";
 import { expect, test } from "vite-plus/test";
-import { parseResult, queryDependencies, type DependencyGraph } from "@scatool/analyzer-core";
+import { deserializeResult, queryDependencies, type DependencyGraph } from "@scatool/analyzer-core";
 
 type Native = Record<string, any>;
 const scopes = ["dependencies", "devDependencies", "optionalDependencies", "peerDependencies"];
@@ -12,9 +12,7 @@ const read = (id: string, file: string) => readFileSync(join(sourceRoot, id, fil
 const sorted = <T>(values: T[]) =>
   values.sort((a, b) => JSON.stringify(a).localeCompare(JSON.stringify(b)));
 const result = (id: string) =>
-  parseResult(
-    JSON.parse(readFileSync(join(import.meta.dirname, "__snapshots__", `${id}.json`), "utf8")),
-  );
+  deserializeResult(readFileSync(join(import.meta.dirname, "__snapshots__", `${id}.json`), "utf8"));
 
 function declarations(graph: DependencyGraph, manifest: Native, file: string) {
   expect(graph.interpretation).toBe("declared");

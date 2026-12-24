@@ -3,7 +3,7 @@ import { createHash } from "node:crypto";
 import { lstatSync, readFileSync, readdirSync, readlinkSync } from "node:fs";
 import { join } from "node:path";
 import { test } from "vite-plus/test";
-import { parseResult, queryDependencies } from "@scatool/analyzer-core";
+import { deserializeResult, queryDependencies } from "@scatool/analyzer-core";
 
 const id = "drogonframework+drogon";
 const source = join(import.meta.dirname, "repositories", id);
@@ -138,8 +138,8 @@ test("Drogon: native Conan selections, requirement traits and exact scoped queri
       .sort(),
     requires,
   );
-  const result = parseResult(
-    JSON.parse(readFileSync(join(import.meta.dirname, "__snapshots__", `${id}.json`), "utf8")),
+  const result = deserializeResult(
+    readFileSync(join(import.meta.dirname, "__snapshots__", `${id}.json`), "utf8"),
   );
   assert.equal(result.codebase, `integration:drogonframework/drogon@${commit}`);
   assert.deepEqual(result.issues, []);

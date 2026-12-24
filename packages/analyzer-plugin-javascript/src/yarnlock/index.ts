@@ -5,13 +5,12 @@ import {
   scanFiles,
 } from "@scatool/analyzer-core";
 import { optionSchema, type JavaScriptOptions } from "../options.ts";
-import { extractYarn, yarnAttributeTiers } from "../yarn.ts";
+import { extractYarn } from "../yarn.ts";
 
 export const extractor = filesExtractor<JavaScriptOptions>({
   name: "yarnlock",
   version: 1,
   optionsSchema: optionSchema,
-  attributeTiers: yarnAttributeTiers,
   markFiles: async function (codebase, options) {
     for (const file of await scanFiles(
       codebase,

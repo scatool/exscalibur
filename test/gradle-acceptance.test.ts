@@ -3,7 +3,11 @@ import { createHash } from "node:crypto";
 import { lstatSync, readFileSync, readdirSync, readlinkSync } from "node:fs";
 import { join } from "node:path";
 import { test } from "vite-plus/test";
-import { createDependencyGraph, parseResult, queryDependencies } from "@scatool/analyzer-core";
+import {
+  createDependencyGraph,
+  deserializeResult,
+  queryDependencies,
+} from "@scatool/analyzer-core";
 
 const id = "evorto+wahlzeit";
 const source = join(import.meta.dirname, "repositories", id);
@@ -195,8 +199,8 @@ test("Wahlzeit: pinned source tree, Gradle wrapper and native declaration inputs
 
 test("Wahlzeit: configuration-local native identities, exact adjacency and unknown coverage", () => {
   const native = capture();
-  const result = parseResult(
-    JSON.parse(readFileSync(join(import.meta.dirname, "__snapshots__", `${id}.json`), "utf8")),
+  const result = deserializeResult(
+    readFileSync(join(import.meta.dirname, "__snapshots__", `${id}.json`), "utf8"),
   );
   assert.equal(result.codebase, `integration:evorto/wahlzeit@${commit}`);
   assert.deepEqual(result.issues, []);

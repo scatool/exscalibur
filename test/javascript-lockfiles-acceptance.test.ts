@@ -5,7 +5,7 @@ import { readFileSync, readdirSync, lstatSync, readlinkSync } from "node:fs";
 import { join, dirname, normalize } from "node:path/posix";
 import { test } from "vite-plus/test";
 import {
-  parseResult,
+  deserializeResult,
   queryDependencies,
   type DependencyGraph,
   type DependencyView,
@@ -644,8 +644,8 @@ for (const fixture of cases) {
         .sort(),
       [...fixture.files].sort(),
     );
-    const result = parseResult(
-      json(join(import.meta.dirname, "__snapshots__", `${fixture.id}.json`)),
+    const result = deserializeResult(
+      readFileSync(join(import.meta.dirname, "__snapshots__", `${fixture.id}.json`), "utf8"),
     );
     assert.equal(result.codebase, `integration:${fixture.id.replace("+", "/")}@${fixture.pin}`);
     assert.deepEqual(

@@ -3,7 +3,7 @@ import { readFile, readdir } from "node:fs/promises";
 import { join, basename } from "node:path";
 import { test } from "vite-plus/test";
 import { parse as toml } from "smol-toml";
-import { parseResult, queryDependencies } from "@scatool/analyzer-core";
+import { deserializeResult, queryDependencies } from "@scatool/analyzer-core";
 
 // Preserve default JavaScript lexicographic ordering for native scalar tuples.
 function sortText(value: unknown): string {
@@ -68,8 +68,8 @@ for (const fixture of [
     const source = await read(join(import.meta.dirname, "repositories", fixture.id, fixture.file));
     assert.ok(source.split(/\r?\n/).includes(fixture.specifier));
 
-    const result = parseResult(
-      JSON.parse(await read(join(import.meta.dirname, "__snapshots__", `${fixture.id}.json`))),
+    const result = deserializeResult(
+      await read(join(import.meta.dirname, "__snapshots__", `${fixture.id}.json`)),
     );
     const graph = result.graphs.find(
       (candidate) =>
@@ -92,8 +92,8 @@ for (const fixture of [
 for (const id of cases)
   test(`${id}: all native Python inputs and conservative graph semantics`, async () => {
     const source = join(import.meta.dirname, "repositories", id);
-    const result = parseResult(
-      JSON.parse(await read(join(import.meta.dirname, "__snapshots__", `${id}.json`))),
+    const result = deserializeResult(
+      await read(join(import.meta.dirname, "__snapshots__", `${id}.json`)),
     );
     const inputPaths = (await paths(source))
       .filter((path) =>

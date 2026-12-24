@@ -1,7 +1,7 @@
 import { expect, test } from "vite-plus/test";
 import { readFileSync } from "node:fs";
 import { join } from "node:path";
-import { parseResult, queryDependencies } from "@scatool/analyzer-core";
+import { deserializeResult, queryDependencies } from "@scatool/analyzer-core";
 import { assertNativeNpmLock } from "./acceptance/native-npm-lock.ts";
 
 const cases = [
@@ -28,10 +28,8 @@ for (const config of cases) {
   test(`${config.id}: native placements, requests, declarations and coverage`, () => {
     const source = join(import.meta.dirname, "repositories", config.id);
     const read = (path: string) => JSON.parse(readFileSync(join(source, path), "utf8"));
-    const result = parseResult(
-      JSON.parse(
-        readFileSync(join(import.meta.dirname, "__snapshots__", `${config.id}.json`), "utf8"),
-      ),
+    const result = deserializeResult(
+      readFileSync(join(import.meta.dirname, "__snapshots__", `${config.id}.json`), "utf8"),
     );
     expect(result.graphs).toHaveLength(config.graphCount);
     expect(result.issues.map((issue) => [issue.code, issue.file, issue.severity])).toEqual(

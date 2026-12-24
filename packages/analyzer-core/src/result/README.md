@@ -203,8 +203,9 @@ Attribute keys are classified individually. Attributes of a graph or an artifact
 descriptor, such as an integrity value. Attributes of packages, projects, views,
 dependencies and requests are `extended` by default; this includes verbatim copies of
 native lockfile records. An extractor declares every key that differs from its default
-in `Extractor.attributeTiers`, for example `"yarn:descriptor": "redundant"` because it
-repeats the requested name and specifier.
+in `Extractor.attributeTiers`, for example to store a key that explains an unknown
+selection at `standard`. Data that is derivable from other fields should not be emitted
+at all; `redundant` is for the cases where an extractor must still carry it.
 
 Everything that determines reachability is essential, so `queryDependencies` returns
 the same views, declarations and completeness at every level. A reduced result names

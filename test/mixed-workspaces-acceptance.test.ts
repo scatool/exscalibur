@@ -4,7 +4,7 @@ import { createRequire } from "node:module";
 import { join, dirname } from "node:path/posix";
 import { expect, test } from "vite-plus/test";
 import { parse as toml } from "smol-toml";
-import { parseResult, type DependencyGraph } from "@scatool/analyzer-core";
+import { deserializeResult, type DependencyGraph } from "@scatool/analyzer-core";
 import {
   checkDeclarations,
   checkYarn,
@@ -259,7 +259,7 @@ function bun(graph: DependencyGraph, source: (path: string) => string) {
 }
 for (const [id, entry] of Object.entries(evidence))
   test(`${id}: pinned native inventory and graph semantics`, () => {
-    const result = parseResult(JSON.parse(read(`__snapshots__/${id}.json`)));
+    const result = deserializeResult(read(`__snapshots__/${id}.json`));
     const source = (path: string) => read(`repositories/${id}/${path}`);
     const root = join(import.meta.dirname, "repositories", id);
     const matched = paths(root)

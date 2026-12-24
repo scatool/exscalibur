@@ -3,7 +3,7 @@ import { execFileSync } from "node:child_process";
 import { readFileSync, readdirSync } from "node:fs";
 import { dirname, join } from "node:path";
 import { expect, test } from "vite-plus/test";
-import { parseResult, queryDependencies } from "@scatool/analyzer-core";
+import { deserializeResult, queryDependencies } from "@scatool/analyzer-core";
 import { assertNativeNpmLock } from "./acceptance/native-npm-lock.ts";
 
 const cases = ["sharkdp+bat", "ZEISS+htmx-template", "ory+kratos"];
@@ -33,8 +33,8 @@ for (const id of cases)
   test(`${id}: native Go module membership, declarations and selected-owner adjacency`, () => {
     const root = join(import.meta.dirname, "repositories", id);
     const paths = files(root);
-    const value = parseResult(
-      JSON.parse(readFileSync(join(import.meta.dirname, "__snapshots__", `${id}.json`), "utf8")),
+    const value = deserializeResult(
+      readFileSync(join(import.meta.dirname, "__snapshots__", `${id}.json`), "utf8"),
     );
     expect(value.graphs).toHaveLength(
       id === "sharkdp+bat" ? 5 : id === "ZEISS+htmx-template" ? 4 : 14,
@@ -226,8 +226,8 @@ for (const id of cases)
 test("Bat: native Cargo records and syntax-fixture requirements", () => {
   const id = "sharkdp+bat";
   const root = join(import.meta.dirname, "repositories", id);
-  const value = parseResult(
-    JSON.parse(readFileSync(join(import.meta.dirname, "__snapshots__", `${id}.json`), "utf8")),
+  const value = deserializeResult(
+    readFileSync(join(import.meta.dirname, "__snapshots__", `${id}.json`), "utf8"),
   );
   const native = parseToml(readFileSync(join(root, "Cargo.lock"), "utf8")) as Native;
   const graph = value.graphs.find((g) => g.source.extractor === "cargolock")!;
@@ -273,8 +273,8 @@ test("Bat: native Cargo records and syntax-fixture requirements", () => {
 test("Bat: requirements retain declarations, markers, unsupported options and malformed observation", () => {
   const id = "sharkdp+bat";
   const root = join(import.meta.dirname, "repositories", id);
-  const value = parseResult(
-    JSON.parse(readFileSync(join(import.meta.dirname, "__snapshots__", `${id}.json`), "utf8")),
+  const value = deserializeResult(
+    readFileSync(join(import.meta.dirname, "__snapshots__", `${id}.json`), "utf8"),
   );
   const file = "tests/syntax-tests/source/Requirements.txt/requirements.txt";
   const lines = readFileSync(join(root, file), "utf8")

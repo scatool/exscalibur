@@ -227,7 +227,7 @@ export function checkYarn(graph: DependencyGraph, source: (path: string) => stri
     }
   }
   for (const edge of graph.edges.filter((edge) => edge.status === "resolved")) {
-    const descriptor = nativeString(edge.attributes?.["yarn:descriptor"]);
+    const descriptor = `${nativeString(edge.requested?.name)}@${nativeString(edge.requested?.specifier)}`;
     const locator =
       byDescriptor.get(descriptor) ??
       byDescriptor.get(

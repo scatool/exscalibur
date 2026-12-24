@@ -4,7 +4,6 @@ import {
   readNormalizedTextFile,
   scanFiles,
   type AnalyzerResult,
-  type AttributeTiers,
   type FileExtractionContext,
 } from "@scatool/analyzer-core";
 import { NpmGraph, json } from "./npm-graph.ts";
@@ -19,9 +18,6 @@ import {
 } from "./yarn-observation.ts";
 
 /** Keep native locked topology and current-manifest scope correlation as separate observations. */
-/** `yarn:descriptor` repeats the dependency's requested name and specifier. */
-export const yarnAttributeTiers: AttributeTiers = { "yarn:descriptor": "redundant" };
-
 export async function extractYarn(
   file: string,
   options: JavaScriptOptions,

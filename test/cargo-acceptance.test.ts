@@ -3,7 +3,7 @@ import { createHash } from "node:crypto";
 import { lstat, readFile, readdir, readlink } from "node:fs/promises";
 import { join } from "node:path";
 import { test } from "vite-plus/test";
-import { parseResult, queryDependencies } from "@scatool/analyzer-core";
+import { deserializeResult, queryDependencies } from "@scatool/analyzer-core";
 
 const cases = [
   {
@@ -186,10 +186,8 @@ for (const fixture of cases) {
       matches.sort(),
       [...fixture.manifests, ...fixture.locks.map((lock) => lock.path)].sort(),
     );
-    const result = parseResult(
-      JSON.parse(
-        await readFile(join(import.meta.dirname, "__snapshots__", `${fixture.id}.json`), "utf8"),
-      ),
+    const result = deserializeResult(
+      await readFile(join(import.meta.dirname, "__snapshots__", `${fixture.id}.json`), "utf8"),
     );
     assert.equal(result.codebase, `integration:${fixture.id.replace("+", "/")}@${fixture.pin}`);
     assert.equal(result.graphs.length, fixture.locks.length);

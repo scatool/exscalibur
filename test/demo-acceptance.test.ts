@@ -2,7 +2,7 @@ import assert from "node:assert/strict";
 import { readFile } from "node:fs/promises";
 import { join } from "node:path";
 import { test } from "vite-plus/test";
-import { queryDependencies, parseResult } from "@scatool/analyzer-core";
+import { queryDependencies, deserializeResult } from "@scatool/analyzer-core";
 
 type LockPackage = {
   version: string;
@@ -22,13 +22,8 @@ test("scatool/demo-repository: pinned npm shrinkwrap records and conservative ro
     lockfileVersion: number;
     dependencies: Record<string, LockPackage>;
   };
-  const result = parseResult(
-    JSON.parse(
-      await readFile(
-        join(import.meta.dirname, "__snapshots__/scatool+demo-repository.json"),
-        "utf8",
-      ),
-    ),
+  const result = deserializeResult(
+    await readFile(join(import.meta.dirname, "__snapshots__/scatool+demo-repository.json"), "utf8"),
   );
   assert.equal(
     result.codebase,
