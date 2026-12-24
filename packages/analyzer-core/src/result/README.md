@@ -167,6 +167,50 @@ not mean every native adapter has migrated or been validated.
 | vcpkg triplets/features         | Native context, activated features and contextual views                     |
 | CycloneDX/SPDX references       | Native reference IDs retain distinct views even when PURLs are equal        |
 
+## Detail tiers
+
+Results are made for persistent storage and transfer, so every recorded fact has a
+tier that says how much it is worth storing. `projectResult` reduces a result to a
+detail level; a level keeps its own tier and every more valuable one.
+
+| Tier        | Test                                                            | Kept at level                  |
+| ----------- | --------------------------------------------------------------- | ------------------------------ |
+| `essential` | Without it a consumer gets a wrong or missing dependency answer | every level                    |
+| `standard`  | Most consumers use it and it cannot be derived from the rest    | `standard`, `extended`, `full` |
+| `extended`  | Needed for audit, debugging or one ecosystem's special cases    | `extended`, `full`             |
+| `redundant` | Derivable from other recorded fields                            | `full` only                    |
+
+`FIELD_TIERS` is the authoritative table. In summary:
+
+| Record     | Essential                                                                 | Standard                            | Extended               |
+| ---------- | ------------------------------------------------------------------------- | ----------------------------------- | ---------------------- |
+| Result     | `codebase`, catalogs, graphs, `issues`                                    |                                     | additive fields        |
+| Package    | `purl`, `evidence`                                                        | `artifacts`, `externalReferences`   | `identityObservations` |
+| Project    | `purl`, `definitionFile`                                                  | `evidence`                          | `identityObservations` |
+| Graph      | `id`, `source`, `interpretation`, `rootCompleteness`, roots, nodes, edges | `context`, attributes               |                        |
+| Root       | `id`, `project`, `scope`, `node`                                          | `context`, `evidence`               |                        |
+| View       | `id`, `purl`, `project`, `dependencyCompleteness`, `variant`              | `artifacts`, `evidence`             | `locator`, attributes  |
+| Dependency | `from`, `to`, `status`, `relation`, `selection`, `condition`, `kind`      | `requested`, `optional`, `evidence` | attributes             |
+
+A field that is not listed, including additive fields of newer producers, is
+`extended`. Two refinements keep every level a valid result. The `requested` field
+is essential on a dependency without a target, because the request is then all that
+is known. An artifact or request is kept or dropped as a whole; its attributes follow
+the rules below, except that a request identified only by attributes keeps them.
+
+Attribute keys are classified individually. Attributes of a graph or an artifact are
+`standard` by default: they qualify the whole observation or are part of the artifact
+descriptor, such as an integrity value. Attributes of packages, projects, views,
+dependencies and requests are `extended` by default; this includes verbatim copies of
+native lockfile records. An extractor declares every key that differs from its default
+in `Extractor.attributeTiers`, for example `"yarn:descriptor": "redundant"` because it
+repeats the requested name and specifier.
+
+Everything that determines reachability is essential, so `queryDependencies` returns
+the same views, declarations and completeness at every level. A reduced result names
+its level in `detail`; see the [wire contract](./WIRE_FORMAT.md#detail-levels) for
+what absence means in a reduced result.
+
 ## Merge and validation
 
 `mergeResults` requires a common caller-owned codebase namespace. Supply a stable
@@ -235,8 +279,8 @@ of a relationship kind; `NoAssertionElement` records unknown coverage and never 
 a fabricated component or dependency request.
 
 The CLI writes format 2 and retains extractor failures as unknown-coverage observations.
-Its output uses the lossless [compact encoding](./WIRE_FORMAT.md#compact-encoding) and
-omits verbatim native lockfile records unless `--native-records` is given; `--format
+Its output uses the lossless [compact encoding](./WIRE_FORMAT.md#compact-encoding) at
+`standard` [detail](#detail-tiers); `--detail` selects another level and `--format
 expanded` writes the indented result model instead.
 Native adapters also exist for Go modules, Maven trees, Gradle configuration snapshots,
 Python requirements/pyproject/Pipfile/Poetry/PDM, UV exports, Dockerfiles, GitHub Actions,

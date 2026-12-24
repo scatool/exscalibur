@@ -133,11 +133,16 @@ keys sorted as in the reference encoding, no insignificant whitespace, and one l
 per record of the top-level tables so large results stay diffable. `deserializeResult`
 reads either representation.
 
-`omitAttributes` is separate and **lossy**. It removes named attributes from views and
-dependencies, typically verbatim copies of native lockfile records that the normalized
-fields already cover. Topology and queries are unaffected because attributes never
-redefine them. Graph IDs are not recomputed: an ID keeps identifying the full
-observation, so it no longer equals the content digest of the reduced graph.
+## Detail levels
+
+`projectResult` reduces a result to a detail level before it is stored. Unlike the
+compact encoding this is **lossy** below `full`. A reduced result carries the top-level
+field `detail` with its level (`essential`, `standard` or `extended`); a result without
+`detail` is complete. In a reduced result an absent optional field can mean "not
+stored at this level" as well as "not observed", and the result cannot be widened
+again. Graph IDs are not recomputed: an ID keeps identifying the full observation,
+so it does not equal the content digest of a reduced graph. The tiers of all fields
+are defined in the [result contract](./README.md#detail-tiers).
 
 ## Conformance inputs
 

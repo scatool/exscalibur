@@ -6,7 +6,6 @@ import {
   decodeResult,
   deserializeResult,
   encodeResult,
-  omitAttributes,
   parseResult,
   queryDependencies,
   serializeResult,
@@ -204,17 +203,4 @@ test.each([
   const encoded = JSON.parse(JSON.stringify(encodeResult(sample())));
   corrupt(encoded);
   expect(() => decodeResult(encoded)).toThrow();
-});
-
-test("omitting attributes keeps topology, identity and the remaining attributes", () => {
-  const result = sample();
-  const reduced = omitAttributes(result, ["yarn:record"]);
-  const view = (id: string) => reduced.graphs[0]!.nodes.find((node) => node.id === id)!;
-  const [widget, react] = [view("widget"), view("react")];
-  expect(widget.attributes).toEqual({ "npm:platform": { os: ["linux"] } });
-  expect(react).not.toHaveProperty("attributes");
-  expect(reduced.graphs.map((item) => item.id)).toEqual(result.graphs.map((item) => item.id));
-  expect(reduced.graphs.map((item) => item.edges)).toEqual(result.graphs.map((item) => item.edges));
-  // The input is not modified.
-  expect(result.graphs[0]!.nodes[1]!.attributes).toHaveProperty("yarn:record");
 });

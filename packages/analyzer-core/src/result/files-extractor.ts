@@ -5,6 +5,7 @@ import type { MarkFileContext } from "../types.ts";
 import { mergeResults, createEmptyResult } from "./merge.ts";
 import { createDependencyGraph } from "./normalize.ts";
 import { rebaseObservationPaths } from "./observation-paths.ts";
+import type { AttributeTiers } from "./detail.ts";
 import type { AnalyzerResult } from "./types.ts";
 
 export type ExtractionRuntimeOptions = {
@@ -31,6 +32,11 @@ export type Extractor<Options = unknown> = {
   ) => Promise<AnalyzerResult>;
   options?: () => Promise<Partial<Options>>;
   optionsSchema?: z.ZodType<Options>;
+  /**
+   * Detail tier of attribute keys this extractor emits, where it differs from the default for
+   * the record that carries them. Used by `projectResult` when a result is written.
+   */
+  attributeTiers?: AttributeTiers;
 };
 
 export type FilesExtractor<Options = unknown> = {
@@ -44,6 +50,11 @@ export type FilesExtractor<Options = unknown> = {
   ) => Promise<AnalyzerResult>;
   options?: () => Promise<Partial<Options>>;
   optionsSchema?: z.ZodType<Options>;
+  /**
+   * Detail tier of attribute keys this extractor emits, where it differs from the default for
+   * the record that carries them. Used by `projectResult` when a result is written.
+   */
+  attributeTiers?: AttributeTiers;
 };
 
 /**
@@ -58,6 +69,7 @@ export function filesExtractor<Options = unknown>(
     version: config.version,
     ...(config.options !== undefined && { options: config.options }),
     ...(config.optionsSchema !== undefined && { optionsSchema: config.optionsSchema }),
+    ...(config.attributeTiers !== undefined && { attributeTiers: config.attributeTiers }),
     extract: async (codebase, providedOptions, runtime = {}) => {
       const codebasePath = resolve(codebase);
       const codebaseId =

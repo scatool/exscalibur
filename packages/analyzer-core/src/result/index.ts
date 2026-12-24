@@ -26,7 +26,8 @@ export type {
 export { analyzerResultSchema, parseResult, validateResult } from "./validate.ts";
 export { createDependencyGraph, normalizeDependencyGraph, normalizeResult } from "./normalize.ts";
 export { createEmptyResult, mergeResults } from "./merge.ts";
-export { omitAttributes } from "./attributes.ts";
+export { FIELD_TIERS, projectResult } from "./detail.ts";
+export type { AttributeTiers, DetailLevel, DetailTier } from "./detail.ts";
 export {
   COMPACT_ENCODING,
   decodeResult,

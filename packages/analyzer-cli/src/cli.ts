@@ -9,7 +9,6 @@ import {
   pnpmLockExtractor,
   yarnBerryExtractor,
   yarnLockExtractor,
-  nativeRecordAttributes as javascriptNativeRecords,
 } from "@scatool/analyzer-plugin-javascript";
 import { dockerfileExtractor } from "@scatool/analyzer-plugin-containers";
 import { gradleExtractor } from "@scatool/analyzer-plugin-gradle";
@@ -25,17 +24,13 @@ import {
   pdmLockExtractor,
   pyprojectTomlExtractor,
   requirementsTxtExtractor,
-  nativeRecordAttributes as pythonNativeRecords,
 } from "@scatool/analyzer-plugin-python";
-import {
-  cargoLockExtractor,
-  nativeRecordAttributes as rustNativeRecords,
-} from "@scatool/analyzer-plugin-rust";
+import { cargoLockExtractor } from "@scatool/analyzer-plugin-rust";
 import { mavenExtractor } from "@scatool/analyzer-plugin-maven";
 import { extractor as cyclonedxExtractor } from "@scatool/analyzer-plugin-cdx";
 import { extractor as spdxExtractor } from "@scatool/analyzer-plugin-spdx";
 import { ortExtractor } from "@scatool/analyzer-plugin-ort";
-import type { Extractor } from "@scatool/analyzer-core";
+import type { DetailLevel, Extractor } from "@scatool/analyzer-core";
 import { resolve } from "path";
 import { z } from "zod";
 
@@ -192,9 +187,19 @@ program
     "compact" as OutputFormat,
   )
   .option(
-    "--native-records",
-    "Keep verbatim copies of lockfile records on dependency views (much larger output)",
-    false,
+    "--detail <level>",
+    "How much of each observation to store: essential (dependency graphs only), standard, " +
+      "extended (adds native attributes and lockfile records) or full (everything extracted)",
+    (value: string): DetailLevel => {
+      if (!["essential", "standard", "extended", "full"].includes(value)) {
+        console.error(
+          `Invalid value given for --detail: '${value}' has to be essential, standard, extended or full`,
+        );
+        process.exit(1);
+      }
+      return value as DetailLevel;
+    },
+    "standard" as DetailLevel,
   )
   .addHelpText(
     "after",
@@ -227,7 +232,8 @@ Examples:
   exscalibur /repo /output.json
   exscalibur --enable packagejson,bunlock /repo /output.json
   exscalibur --disable gradle,maven /repo /output.json
-  exscalibur --format expanded --native-records /repo /output.json
+  exscalibur --detail essential /repo /output.json
+  exscalibur --format expanded --detail full /repo /output.json
   exscalibur --ignore "**/node_modules/**,test/repositories/**,**/__fixtures__/**" /repo /output.json
   exscalibur --extractor-options 'packagejson.ignore=["**/node_modules/**", "**/additional_dir/**"]' /repo /output.json
   exscalibur --extractor-options-json '{"packagejson":{"ignore":["**/node_modules/**", "**/additional_dir/**"]}}' /repo /output.json
@@ -299,7 +305,7 @@ Examples:
         extractors,
         parsedOptions,
         options.ignore,
-        { format: options.format, nativeRecords: options.nativeRecords },
+        { format: options.format, detail: options.detail },
       );
     } catch (error) {
       console.error("Fatal error:", error instanceof Error ? error.message : String(error));
@@ -331,7 +337,7 @@ async function runAnalysis(
   extractors: Extractor[],
   options: ExtractorOptions,
   globalIgnorePatterns: string[],
-  output: { format: OutputFormat; nativeRecords: boolean },
+  output: { format: OutputFormat; detail: DetailLevel },
 ): Promise<void> {
   console.error("Running analysis...");
   const mergedResult = await analyze(codebasePath, extractors, options, globalIgnorePatterns);
@@ -346,9 +352,8 @@ async function runAnalysis(
     outputPath,
     formatResult(mergedResult, {
       format: output.format,
-      omitAttributes: output.nativeRecords
-        ? []
-        : [...javascriptNativeRecords, ...pythonNativeRecords, ...rustNativeRecords],
+      detail: output.detail,
+      attributeTiers: Object.assign({}, ...extractors.map((extractor) => extractor.attributeTiers)),
     }),
   );
   console.error("Done!");
