@@ -63,10 +63,15 @@ export class PnpmSnapshotIndex {
     if (existing) return existing;
 
     const metadata = metadataKey === undefined ? {} : readPnpmRecord(this.packages[metadataKey]);
+    const nativeKey = metadataKey ?? key;
     const identity =
       typeof metadata.name === "string" && typeof metadata.version === "string"
         ? { name: metadata.name, version: metadata.version }
-        : parseKey(metadataKey ?? key);
+        : // Lockfile v6 keys a local directory by its reference alone (`file:local`) and
+          // records only its name. The reference is its version, as in `name@file:local` of v9.
+          typeof metadata.name === "string" && /^(?:file|link):/.test(nativeKey)
+          ? { name: metadata.name, version: nativeKey }
+          : parseKey(nativeKey);
 
     const resolution = table(metadata, "resolution");
     const data = {

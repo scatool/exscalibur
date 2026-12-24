@@ -2,7 +2,7 @@ import assert from "node:assert/strict";
 import { readFile, readdir } from "node:fs/promises";
 import { join, basename } from "node:path";
 import { test } from "vite-plus/test";
-import { parse as toml } from "smol-toml";
+import { parse as parseToml } from "smol-toml";
 import { deserializeResult, queryDependencies } from "@scatool/analyzer-core";
 
 // Preserve default JavaScript lexicographic ordering for native scalar tuples.
@@ -45,7 +45,17 @@ const cases = [
   "pdm-project+pdm",
   "pypa+pipenv",
   "django+django",
+  "pypa+virtualenv",
+  "errbotio+errbot",
+  "janluke+cloup",
+  "vroonhof+opensteuerauszug",
+  "fluiddyn+fluidsim",
+  "python+cpython",
+  "google-parfait+jax_privacy",
 ];
+// Results are JSON: TOML tables and dates are compared in their portable JSON form.
+const portable = (value: unknown): unknown => JSON.parse(JSON.stringify(value));
+const toml = (content: string) => portable(parseToml(content));
 
 // pip's requirements parser recognizes these names in the pinned native inputs.
 // Retaining the URL string alone must not hide loss of its declared package identity.
@@ -97,12 +107,12 @@ for (const id of cases)
     );
     const inputPaths = (await paths(source))
       .filter((path) =>
-        /(?:^|\/)(?:pyproject\.toml|poetry\.lock|pdm\.lock|Pipfile\.lock|requirements[^/]*\.txt|package\.json)$/.test(
+        /(?:^|\/)(?:pyproject\.toml|poetry\.lock|pdm\.lock|Pipfile\.lock|pylock(?:\.[^./]+)?\.toml|requirements[^/]*\.txt|package\.json|package-lock\.json)$/.test(
           path,
         ),
       )
       .sort(compareNative);
-    // The full recovered tree was inventoried: none of the other 16 configured extractor
+    // The full recovered tree was inventoried: none of the other configured extractor
     // patterns match in this group. Every matching manifest/lock/requirements file is checked.
     assert.deepEqual(
       [...new Set(result.graphs.flatMap((graph) => graph.source.files))].sort(compareNative),
@@ -129,11 +139,16 @@ for (const id of cases)
           native?: unknown;
         }[] = [];
         const scopes = new Set<string>();
+        const includes: { scope: string; native: unknown }[] = [];
         const strings = (scope: string, values: unknown) => {
           scopes.add(scope);
           for (const specifier of list(values)) {
-            assert.equal(typeof specifier, "string");
-            declarations.push({ scope, specifier: String(specifier) });
+            // PEP 735 `{ include-group = "..." }` tables are only valid in dependency groups.
+            if (typeof specifier !== "string") {
+              assert.ok(scope === "dev-dependencies" || scope.startsWith("group."));
+              assert.equal(typeof table(specifier)["include-group"], "string");
+              includes.push({ scope, native: specifier });
+            } else declarations.push({ scope, specifier });
           }
         };
         const named = (scope: string, values: unknown) => {
@@ -155,13 +170,17 @@ for (const id of cases)
         if (project.dependencies !== undefined) strings("dependencies", project.dependencies);
         for (const [group, values] of Object.entries(table(project["optional-dependencies"])))
           strings(`optional.${group}`, values);
-        assert.equal(table(table(native.tool).pdm)["dev-dependencies"], undefined);
-        assert.equal(table(table(native.tool).uv)["dev-dependencies"], undefined);
         if (poetry.dependencies !== undefined) named("dependencies", poetry.dependencies);
         if (poetry["dev-dependencies"] !== undefined)
           named("dev-dependencies", poetry["dev-dependencies"]);
         for (const [group, value] of Object.entries(table(poetry.group)))
           named(`group.${group}`, table(value).dependencies);
+        for (const [group, value] of Object.entries(
+          table(table(table(native.tool).pdm)["dev-dependencies"]),
+        ))
+          strings(group === "dev" ? "dev-dependencies" : `group.${group}`, value);
+        if (table(table(native.tool).uv)["dev-dependencies"] !== undefined)
+          strings("dev-dependencies", table(table(native.tool).uv)["dev-dependencies"]);
         for (const [group, value] of Object.entries(table(native["dependency-groups"])))
           strings(group === "dev" ? "dev-dependencies" : `group.${group}`, value);
         for (const graph of graphs.filter((graph) => graph.source.extractor === "pyprojecttoml")) {
@@ -171,10 +190,26 @@ for (const id of cases)
             graph.roots.map((root) => root.scope).sort(compareNative),
             [...(scopes.size ? scopes : ["dependencies"])].sort(compareNative),
           );
-          assert.equal(graph.edges.length, declarations.length);
+          assert.equal(graph.edges.length, declarations.length + includes.length);
           for (const root of graph.roots) {
             const expected = declarations.filter((item) => item.scope === root.scope);
-            const edges = graph.edges.filter((edge) => edge.from === root.node);
+            const outgoing = graph.edges.filter((edge) => edge.from === root.node);
+            // Group includes are preserved as declarations, never expanded into packages.
+            const included = outgoing.filter((edge) => edge.kind === "group-include");
+            assert.deepEqual(
+              included
+                .map((edge) => JSON.stringify(edge.requested?.attributes?.["python:declaration"]))
+                .sort(compareNative),
+              includes
+                .filter((item) => item.scope === root.scope)
+                .map((item) => JSON.stringify(item.native))
+                .sort(compareNative),
+            );
+            for (const edge of included) {
+              assert.equal(edge.status, "declared");
+              assert.equal("to" in edge, false);
+            }
+            const edges = outgoing.filter((edge) => edge.kind !== "group-include");
             assert.deepEqual(
               edges.map((edge) => edge.requested?.specifier).sort(compareNative),
               expected.map((item) => item.specifier).sort(compareNative),
@@ -209,7 +244,7 @@ for (const id of cases)
             const closure = queryDependencies(result, { graph: graph.id, root: root.id });
             assert.deepEqual(closure.definite, []);
             assert.deepEqual(closure.conditional, []);
-            if (expected.length) assert.equal(closure.completeness, "unknown");
+            if (expected.length || included.length) assert.equal(closure.completeness, "unknown");
             // An unsupported/build-system-only project does not establish dependency-free coverage.
             if (native.project === undefined && table(native.tool).poetry === undefined) {
               assert.equal(graph.rootCompleteness, "unknown");
@@ -217,6 +252,130 @@ for (const id of cases)
             }
           }
         }
+        if (includes.length) expectedIssues.push(`${file}:pyprojecttoml.group_include_unexpanded`);
+      } else if (/^pylock(?:\.[^.]+)?\.toml$/.test(filename)) {
+        // https://packaging.python.org/en/latest/specifications/pylock-toml
+        const native = table(toml(content));
+        const records = list(native.packages).map(table);
+        const graph = graphs.find((graph) => graph.source.extractor === "pylock")!;
+        assert.deepEqual(graph.source.files, [file]);
+        assert.equal(graph.interpretation, "locked");
+        assert.equal(graph.rootCompleteness, "unknown");
+        assert.deepEqual(
+          graph.roots.map((root) => root.scope),
+          ["locked-packages"],
+        );
+        const { packages: _packages, ...metadata } = native;
+        assert.deepEqual(graph.attributes?.["python:lockMetadata"], portable(metadata));
+        assert.equal(nativeString(native["lock-version"]), "1.0");
+
+        // The project can be one of its own entries: a local entry named like the project of
+        // the pyproject.toml beside the lock. It is the subject, not one of its packages.
+        const manifestFile = join(file, "..", "pyproject.toml").replaceAll("\\", "/");
+        const projectName = inputPaths.includes(manifestFile)
+          ? table(table(toml(await read(join(source, manifestFile)))).project).name
+          : undefined;
+        const isProject = (record: Data) => {
+          if (
+            typeof projectName !== "string" ||
+            normalize(String(record.name)) !== normalize(projectName)
+          )
+            return false;
+          if (record.sdist || record.wheels || record.archive || record.vcs) return false;
+          const path = table(record.directory).path;
+          return typeof path !== "string" || path.startsWith("/") || path === ".";
+        };
+        const applicability = (record: Data) =>
+          portable(
+            Object.fromEntries(
+              ["marker", "requires-python"]
+                .filter((key) => record[key] !== undefined)
+                .map((key) => [key, record[key]]),
+            ),
+          ) as Data;
+        const root = graph.roots[0]!.node;
+        const packages = records.filter((record) => !isProject(record));
+        assert.equal(graph.nodes.filter((node) => !node.project).length, packages.length);
+        let open = false;
+        records.forEach((record, index) => {
+          const node = graph.nodes.find((node) => node.id === `package:${index}`);
+          if (isProject(record)) {
+            assert.equal(node, undefined);
+            return;
+          }
+          assert.ok(node);
+          assert.deepEqual(node.attributes?.["python:lockRecord"], portable(record));
+          const version = record.version === undefined ? "" : `@${nativeString(record.version)}`;
+          assert.equal(node.purl, `pkg:pypi/${normalize(nativeString(record.name))}${version}`);
+          catalog.add(node.purl);
+          // Recording dependencies is optional: their absence is not evidence of none.
+          assert.equal(
+            node.dependencyCompleteness,
+            record.dependencies === undefined ? "unknown" : "complete",
+          );
+          const membership = graph.edges.filter(
+            (edge) => edge.to === node.id && edge.from === root,
+          );
+          assert.equal(membership.length, 1);
+          const guard = applicability(record);
+          if (Object.keys(guard).length) {
+            assert.equal(membership[0]!.selection, "conditional");
+            assert.deepEqual(membership[0]!.condition, {
+              language: "pylock:package",
+              expression: guard,
+            });
+          } else assert.equal(membership[0]!.selection, "selected");
+          if (record.dependencies === undefined || Object.keys(guard).length) open = true;
+
+          // Each dependency names exactly one other entry by the keys that tell it apart.
+          const outgoing = graph.edges.filter((edge) => edge.from === node.id);
+          let expectedEdges = 0;
+          for (const dependency of list(record.dependencies).map(table)) {
+            const matches = records.filter((candidate) =>
+              Object.entries(dependency).every(([key, value]) =>
+                key === "name"
+                  ? normalize(String(candidate[key])) === normalize(String(value))
+                  : JSON.stringify(portable(candidate[key])) === JSON.stringify(portable(value)),
+              ),
+            );
+            const edge = outgoing.filter(
+              (edge) =>
+                JSON.stringify(edge.requested?.attributes?.["python:declaration"]) ===
+                JSON.stringify(portable(dependency)),
+            );
+            if (matches.length !== 1) {
+              expectedIssues.push(`${file}:pylock.unresolved_dependency`);
+              assert.ok(edge.some((item) => item.status === "unresolved" && !("to" in item)));
+              expectedEdges++;
+            } else if (!isProject(matches[0]!)) {
+              const target = graph.nodes.find(
+                (node) => node.id === `package:${records.indexOf(matches[0]!)}`,
+              )!;
+              const binding = edge.find((item) => item.to === target.id);
+              assert.ok(binding);
+              assert.equal(binding.status, "resolved");
+              assert.equal(binding.requested?.name, dependency.name);
+              const targetGuard = applicability(matches[0]!);
+              assert.equal(
+                binding.selection,
+                Object.keys(targetGuard).length ? "conditional" : "selected",
+              );
+              if (Object.keys(targetGuard).length) open = true;
+              expectedEdges++;
+            }
+          }
+          assert.equal(outgoing.length, expectedEdges);
+        });
+        assert.equal(
+          graph.edges.length,
+          graph.edges.filter((edge) => edge.from !== root).length + packages.length,
+        );
+        const closure = queryDependencies(result, { graph: graph.id, root: graph.roots[0]!.id });
+        assert.equal(closure.definite.length + closure.conditional.length, packages.length);
+        assert.equal(
+          closure.completeness === "complete",
+          !open && packages.length > 0 ? true : packages.length === 0,
+        );
       } else if (filename.startsWith("requirements")) {
         const graph = graphs.find((graph) => graph.source.extractor === "requirementstxt")!;
         assert.equal(graph.interpretation, "declared");
@@ -231,7 +390,9 @@ for (const id of cases)
         const requests = records.filter((line) => !options.includes(line));
         for (const _option of options)
           expectedIssues.push(`${file}:requirementstxt.option_preserved`);
-        for (const _include of requests.filter((line) => line.startsWith("-r ")))
+        // Neither included requirements (-r) nor constraints (-c) are followed.
+        const included = (line: string) => line.startsWith("-r ") || line.startsWith("-c ");
+        for (const _include of requests.filter(included))
           expectedIssues.push(`${file}:requirementstxt.include_not_followed`);
         assert.deepEqual(
           graph.edges.map((edge) => edge.requested?.specifier).sort(compareNative),
@@ -241,9 +402,11 @@ for (const id of cases)
         for (const edge of graph.edges) {
           const spec = edge.requested!.specifier!;
           assert.equal("to" in edge, false);
-          if (spec.startsWith("-r ")) {
+          if (included(spec)) {
             assert.equal(edge.status, "unresolved");
             assert.equal(edge.selection, "unknown");
+            // A constraint limits versions; it never adds a dependency.
+            assert.equal(edge.relation, spec.startsWith("-c ") ? "constrains" : "depends-on");
             assert.equal(graph.nodes[0]!.dependencyCompleteness, "partial");
             assert.ok(
               result.issues.some(
@@ -414,10 +577,76 @@ for (const id of cases)
             queryDependencies(result, { graph: graph.id, root: root.id }).completeness,
             "partial",
           );
+      } else if (filename === "package-lock.json") {
+        // npm lockfile v3: every installed location is a view, bound by npm's own lookup
+        // through the enclosing node_modules directories.
+        const lock = JSON.parse(content) as Data;
+        const records = table(lock.packages) as Record<string, Data>;
+        const directory = file.slice(0, -"package-lock.json".length);
+        const graph = graphs.find((graph) => graph.source.extractor === "packagelockjson")!;
+        assert.deepEqual(graph.source.files, [file, `${directory}package.json`]);
+        assert.equal(graph.interpretation, "locked");
+        assert.equal(graph.rootCompleteness, "complete");
+        assert.equal(lock.lockfileVersion, 3);
+        assert.equal(graph.attributes?.["npm:lockfileVersion"], 3);
+        const locations = Object.keys(records).filter((location) => location !== "");
+        assert.ok(locations.every((location) => location.startsWith("node_modules/")));
+        const views = graph.nodes.filter((node) => !node.project);
+        assert.deepEqual(
+          views.map((node) => node.locator).sort(compareNative),
+          locations.sort(compareNative),
+        );
+        for (const node of views) {
+          const record = records[node.locator!]!;
+          assert.equal(record.link, undefined);
+          const name = node.locator!.split("node_modules/").at(-1)!;
+          assert.equal(
+            node.purl,
+            `pkg:npm/${name.replace("@", "%40")}@${nativeString(record.version)}`,
+          );
+          catalog.add(node.purl);
+          for (const edge of graph.edges.filter((edge) => edge.from === node.id && edge.to)) {
+            const dependency = nativeString(edge.requested?.name);
+            assert.ok(
+              ["dependencies", "optionalDependencies", "peerDependencies"].some(
+                (scope) => table(record[scope])[dependency] !== undefined,
+              ),
+            );
+            const ancestors = node.locator!.split("/node_modules/");
+            let expected: string | undefined;
+            for (let depth = ancestors.length; depth >= 0 && expected === undefined; depth--) {
+              const candidate = [...ancestors.slice(0, depth), dependency].join("/node_modules/");
+              const location = depth === 0 ? `node_modules/${dependency}` : candidate;
+              if (records[location]) expected = location;
+            }
+            assert.equal(graph.nodes.find((target) => target.id === edge.to)!.locator, expected);
+          }
+        }
+        const manifest = JSON.parse(await read(join(source, directory, "package.json"))) as Data;
+        assert.deepEqual(table(records[""]).dependencies, manifest.dependencies);
+        const root = graph.roots.find((root) => root.scope === "dependencies")!;
+        assert.deepEqual(
+          graph.edges
+            .filter((edge) => edge.from === root.node)
+            .map((edge) => [edge.requested?.name, edge.requested?.specifier, edge.status])
+            .sort(compareNative),
+          Object.entries(table(manifest.dependencies))
+            .map(([name, specifier]) => [name, specifier, "resolved"])
+            .sort(compareNative),
+        );
+      } else if (
+        filename === "package.json" &&
+        inputPaths.includes(`${file.slice(0, -5)}-lock.json`)
+      ) {
+        // The manifest is one of the two sources of the lock observation checked above.
+        assert.deepEqual(
+          graphs.map((graph) => graph.source.extractor),
+          ["packagelockjson"],
+        );
       } else if (filename === "package.json") {
         const manifest = JSON.parse(content) as Data;
         const graph = graphs[0]!;
-        assert.equal(id, "django+django");
+        assert.equal(graph.source.extractor, "packagejson");
         assert.equal(graph.interpretation, "declared");
         const root = graph.roots.find((root) => root.scope === "devDependencies")!;
         assert.deepEqual(

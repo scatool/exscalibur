@@ -237,7 +237,9 @@ test("all native pnpm fixture inputs preserve graph references and mandatory ide
       name,
     ).toEqual([]);
     validateResult(result);
-    expect(result.packages.length, name).toBeGreaterThan(0);
+    // A file that only locks the package manager describes a project without dependencies.
+    if (name.includes("env-only")) expect(result.packages, name).toEqual([]);
+    else expect(result.packages.length, name).toBeGreaterThan(0);
     expect(result.subprojects.length, name).toBeGreaterThan(0);
   }
 });

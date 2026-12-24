@@ -118,3 +118,41 @@ Previous accepted format 2 SHA-256:
 Corrected baseline SHA-256:
 `71f3673dd6f5f86914d979c5bf7a8c7bdf99422eb43a66a86e18b76fc439f72b`.
 The historical format 1 hash in the acceptance ledger is unchanged.
+
+## pylock.toml observations
+
+Merging `main` added the pylock.toml extractor to the integration harness, which now
+runs 17 extractors. The additions below were generated and accepted by an automated agent session (Claude Code) while merging `main` into the
+format 2 branch, not by a maintainer. The comparison with native inputs described below is
+executable and repeatable; nobody has read the baseline by hand.
+
+| Lock                                       | Written by | Entries | Views | Own entry | Guarded | With `dependencies` | Bindings |
+| ------------------------------------------ | ---------- | ------- | ----- | --------- | ------- | ------------------- | -------- |
+| `tests/fixtures/projects/demo/pylock.toml` | pdm        | 10      | 10    | 0         | 10      | 0                   | 0        |
+
+Each `[[packages]]` entry is one view under the single `locked-packages` root of its
+lock, with its native record, a PURL from the normalized name and recorded version, and
+membership that is conditional exactly when the entry has a `marker` or `requires-python`.
+"Own entry" counts local entries named like the project of the `pyproject.toml` beside the
+lock: the project is the subject, not one of its packages. An entry without a `dependencies`
+key has unknown adjacency, because recording dependencies is optional in the format; where
+they are recorded, each one binds to the single entry it identifies ("Bindings").
+
+Fresh extraction adds exactly 1 this graph with its lock 1 subject, catalog packages
+found only in the pylock inputs, and the pylock file as additional evidence of packages the
+other locks also contain. Every graph of the previously accepted baseline is unchanged
+apart from its position.
+`test/python-acceptance.test.ts` compares the pylock inputs with the baseline in the
+same way as the other native inputs.
+
+| Added input                                | SHA-256                                                            |
+| ------------------------------------------ | ------------------------------------------------------------------ |
+| `tests/fixtures/projects/demo/pylock.toml` | `4687464c9d07065b8d937889545b24901a55a8e15a98d29873111c9bc356c8e8` |
+
+The baseline now contains 132 catalog packages, 32 project subjects, 36 graphs,
+147 views, 76 roots and 571 edges.
+
+Previous accepted format 2 SHA-256 (compact encoding):
+`e6c0b2d73aa237f9b55a72bedfe4f49dc2760f2929631e761986766262a719aa`.
+Current baseline SHA-256 (compact encoding):
+`e34b1be180c69359fbe606ffa4b06722198a38e22538160d1bb8a83a1f818709`.

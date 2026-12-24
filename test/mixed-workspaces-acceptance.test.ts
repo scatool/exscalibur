@@ -53,7 +53,8 @@ const tuples = (graph: DependencyGraph, id: string) =>
     .map((e) => [e.kind, e.requested?.name, e.requested?.specifier])
     .sort(compareNative);
 function cargo(graph: DependencyGraph, source: (path: string) => string) {
-  const native = toml(source(graph.source.files[0]!)) as Data;
+  // Results are JSON: compare TOML tables in their portable JSON form.
+  const native = JSON.parse(JSON.stringify(toml(source(graph.source.files[0]!)))) as Data;
   expect(graph.attributes?.["cargo:document"]).toEqual(native);
   expect(graph.rootCompleteness).toBe("unknown");
   expect(graph.roots).toEqual([]);

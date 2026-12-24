@@ -1,7 +1,7 @@
 import { readFile } from "node:fs/promises";
 import { join } from "node:path";
 import { createRequire } from "node:module";
-import { parse as yaml } from "yaml";
+import { parse as yaml, parseAllDocuments } from "yaml";
 import { parse as jsonc } from "jsonc-parser";
 import { expect } from "vite-plus/test";
 import type { AnalyzerResult } from "@scatool/analyzer-core";
@@ -111,7 +111,20 @@ export async function assertNativeFixture(kind: string, result: AnalyzerResult, 
         ).toEqual(sorted(Object.entries(record[root.scope] ?? {})));
       }
     } else if (kind === "pnpmlock") {
-      const lock = yaml(content) as RecordValue;
+      // pnpm can put an "env" document, which locks the package manager itself, before the
+      // lockfile of the project. Its packages are not dependencies of the project.
+      const isEnvironment = (document: RecordValue) => {
+        const importers = Object.values(document.importers ?? {}) as RecordValue[];
+        const has = (keys: string[]) => importers.some((item) => keys.some((key) => key in item));
+        return (
+          has(["packageManagerDependencies", "configDependencies"]) &&
+          !has(["dependencies", "devDependencies", "optionalDependencies"])
+        );
+      };
+      const lock = (parseAllDocuments(content)
+        .map((document) => document.toJS() as RecordValue)
+        .filter((document) => !isEnvironment(document))
+        .at(-1) ?? {}) as RecordValue;
       const expected = Object.keys(lock.snapshots ?? lock.packages ?? {});
       const retained = nodes.map((node) => node.attributes?.["pnpm:snapshotKey"]);
       for (const key of expected) {

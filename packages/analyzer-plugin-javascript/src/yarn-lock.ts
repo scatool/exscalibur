@@ -30,7 +30,7 @@ export function parseYarnLock(
     const document = yarnRecord(parseYaml(content, { schema: "failsafe" }));
     const metadata = table(document, "__metadata");
     const version = Number(metadata.version);
-    if (!Number.isInteger(version) || version < 4 || version > 9)
+    if (!Number.isInteger(version) || version < 4 || version > 10)
       throw new Error(
         `Unsupported Yarn modern lockfile version: ${JSON.stringify(metadata.version)}`,
       );

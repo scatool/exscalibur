@@ -46,4 +46,4 @@ export type {
   FilesExtractor,
 } from "./files-extractor.ts";
 
-export { default as analyzerResultJsonSchema } from "./analyzer-result.schema.json" with { type: "json" };
+export { analyzerResultJsonSchema } from "./schema.ts";

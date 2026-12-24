@@ -78,3 +78,43 @@ Baseline: `test/__snapshots__/pypa+pipenv.json`, SHA-256
 
 This establishes extraction and conservative source-model fidelity, not successful
 native builds, installed dependency resolution or runtime membership.
+
+## pylock.toml observations
+
+Merging `main` added the pylock.toml extractor to the integration harness, which now
+runs 17 extractors. The additions below were generated and accepted by an automated agent session (Claude Code) while merging `main` into the
+format 2 branch, not by a maintainer. The comparison with native inputs described below is
+executable and repeatable; nobody has read the baseline by hand.
+
+| Lock                   | Written by | Entries | Views | Own entry | Guarded | With `dependencies` | Bindings |
+| ---------------------- | ---------- | ------- | ----- | --------- | ------- | ------------------- | -------- |
+| `examples/pylock.toml` | pipenv     | 5       | 5     | 0         | 4       | 0                   | 0        |
+| `pylock.toml`          | pipenv     | 104     | 103   | 1         | 103     | 0                   | 0        |
+
+Each `[[packages]]` entry is one view under the single `locked-packages` root of its
+lock, with its native record, a PURL from the normalized name and recorded version, and
+membership that is conditional exactly when the entry has a `marker` or `requires-python`.
+"Own entry" counts local entries named like the project of the `pyproject.toml` beside the
+lock: the project is the subject, not one of its packages. An entry without a `dependencies`
+key has unknown adjacency, because recording dependencies is optional in the format; where
+they are recorded, each one binds to the single entry it identifies ("Bindings").
+
+Fresh extraction adds exactly 2 these graphs with their lock 2 subjects, catalog packages
+found only in the pylock inputs, and the pylock file as additional evidence of packages the
+other locks also contain. Every graph of the previously accepted baseline is unchanged
+apart from its position.
+`test/python-acceptance.test.ts` compares the pylock inputs with the baseline in the
+same way as the other native inputs.
+
+| Added input            | SHA-256                                                            |
+| ---------------------- | ------------------------------------------------------------------ |
+| `examples/pylock.toml` | `95a5162281bf5340019c9c6a14017608877b1deacabca3c7e3518b10149e413b` |
+| `pylock.toml`          | `36ae612b22690c54d5dfb5ecfa0194937c83ed54091b46a0377d37ef4af5e25d` |
+
+The baseline now contains 110 catalog packages, 10 project subjects, 10 graphs,
+220 views, 15 roots and 259 edges.
+
+Previous accepted format 2 SHA-256 (compact encoding):
+`b177bf061202a615ae28129dd71fbe5f9883a00cc92fef3d53be167626dc8ca5`.
+Current baseline SHA-256 (compact encoding):
+`14e298a82ab320a96afc8ceda74b706ceb15bd7f246bbfbd0b7e346162a6f05d`.

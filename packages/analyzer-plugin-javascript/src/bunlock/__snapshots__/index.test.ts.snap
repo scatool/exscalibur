@@ -28005,6 +28005,2626 @@ exports[`tarball-deps 1`] = `
 }
 `;
 
+exports[`unnamed-root 1`] = `
+{
+  "codebase": "test:fixture",
+  "formatVersion": 2,
+  "graphs": [
+    {
+      "attributes": {
+        "bun:metadata": {
+          "configVersion": 1,
+          "lockfileVersion": 2,
+        },
+        "bun:peerBindings": "not-established-from-placement-alone",
+      },
+      "edges": [
+        {
+          "attributes": {
+            "bun:caller": "",
+          },
+          "evidence": [
+            "bun.lock",
+            "package.json",
+          ],
+          "from": "scope:["package.json","devDependencies"]",
+          "kind": "devDependencies",
+          "optional": false,
+          "relation": "depends-on",
+          "requested": {
+            "id": "["scope:[\\"package.json\\",\\"devDependencies\\"]","devDependencies","ms"]",
+            "name": "ms",
+            "specifier": "^2.1.3",
+          },
+          "selection": "selected",
+          "status": "resolved",
+          "to": "package:"ms"",
+        },
+        {
+          "attributes": {
+            "bun:caller": "",
+          },
+          "evidence": [
+            "bun.lock",
+            "package.json",
+          ],
+          "from": "workspace:""",
+          "kind": "devDependencies",
+          "optional": false,
+          "relation": "depends-on",
+          "requested": {
+            "id": "["workspace:\\"\\"","devDependencies","ms"]",
+            "name": "ms",
+            "specifier": "^2.1.3",
+          },
+          "selection": "excluded",
+          "status": "resolved",
+          "to": "package:"ms"",
+        },
+        {
+          "attributes": {
+            "bun:caller": "@unnamed/a",
+          },
+          "evidence": [
+            "bun.lock",
+            "packages/a/package.json",
+          ],
+          "from": "scope:["packages/a/package.json","dependencies"]",
+          "kind": "dependencies",
+          "optional": false,
+          "relation": "depends-on",
+          "requested": {
+            "id": "["scope:[\\"packages/a/package.json\\",\\"dependencies\\"]","dependencies","@unnamed/b"]",
+            "name": "@unnamed/b",
+            "specifier": "workspace:*",
+          },
+          "selection": "selected",
+          "status": "resolved",
+          "to": "workspace-alias:"@unnamed/b"",
+        },
+        {
+          "attributes": {
+            "bun:caller": "@unnamed/a",
+          },
+          "evidence": [
+            "bun.lock",
+            "packages/a/package.json",
+          ],
+          "from": "scope:["packages/a/package.json","dependencies"]",
+          "kind": "dependencies",
+          "optional": false,
+          "relation": "depends-on",
+          "requested": {
+            "id": "["scope:[\\"packages/a/package.json\\",\\"dependencies\\"]","dependencies","loose-envify"]",
+            "name": "loose-envify",
+            "specifier": "^1.4.0",
+          },
+          "selection": "selected",
+          "status": "resolved",
+          "to": "package:"loose-envify"",
+        },
+        {
+          "attributes": {
+            "bun:caller": "@unnamed/a",
+          },
+          "evidence": [
+            "bun.lock",
+            "packages/a/package.json",
+          ],
+          "from": "workspace-alias:"@unnamed/a"",
+          "kind": "dependencies",
+          "optional": false,
+          "relation": "depends-on",
+          "requested": {
+            "id": "["workspace-alias:\\"@unnamed/a\\"","dependencies","@unnamed/b"]",
+            "name": "@unnamed/b",
+            "specifier": "workspace:*",
+          },
+          "selection": "selected",
+          "status": "resolved",
+          "to": "workspace-alias:"@unnamed/b"",
+        },
+        {
+          "attributes": {
+            "bun:caller": "@unnamed/a",
+          },
+          "evidence": [
+            "bun.lock",
+            "packages/a/package.json",
+          ],
+          "from": "workspace-alias:"@unnamed/a"",
+          "kind": "dependencies",
+          "optional": false,
+          "relation": "depends-on",
+          "requested": {
+            "id": "["workspace-alias:\\"@unnamed/a\\"","dependencies","loose-envify"]",
+            "name": "loose-envify",
+            "specifier": "^1.4.0",
+          },
+          "selection": "selected",
+          "status": "resolved",
+          "to": "package:"loose-envify"",
+        },
+        {
+          "attributes": {
+            "bun:caller": "@unnamed/a",
+          },
+          "evidence": [
+            "bun.lock",
+            "packages/a/package.json",
+          ],
+          "from": "workspace:"packages/a"",
+          "kind": "dependencies",
+          "optional": false,
+          "relation": "depends-on",
+          "requested": {
+            "id": "["workspace:\\"packages/a\\"","dependencies","@unnamed/b"]",
+            "name": "@unnamed/b",
+            "specifier": "workspace:*",
+          },
+          "selection": "selected",
+          "status": "resolved",
+          "to": "workspace-alias:"@unnamed/b"",
+        },
+        {
+          "attributes": {
+            "bun:caller": "@unnamed/a",
+          },
+          "evidence": [
+            "bun.lock",
+            "packages/a/package.json",
+          ],
+          "from": "workspace:"packages/a"",
+          "kind": "dependencies",
+          "optional": false,
+          "relation": "depends-on",
+          "requested": {
+            "id": "["workspace:\\"packages/a\\"","dependencies","loose-envify"]",
+            "name": "loose-envify",
+            "specifier": "^1.4.0",
+          },
+          "selection": "selected",
+          "status": "resolved",
+          "to": "package:"loose-envify"",
+        },
+        {
+          "attributes": {
+            "bun:caller": "@unnamed/b",
+          },
+          "evidence": [
+            "bun.lock",
+            "packages/b/package.json",
+          ],
+          "from": "scope:["packages/b/package.json","dependencies"]",
+          "kind": "dependencies",
+          "optional": false,
+          "relation": "depends-on",
+          "requested": {
+            "id": "["scope:[\\"packages/b/package.json\\",\\"dependencies\\"]","dependencies","js-tokens"]",
+            "name": "js-tokens",
+            "specifier": "^4.0.0",
+          },
+          "selection": "selected",
+          "status": "resolved",
+          "to": "package:"js-tokens"",
+        },
+        {
+          "attributes": {
+            "bun:caller": "@unnamed/b",
+          },
+          "evidence": [
+            "bun.lock",
+            "packages/b/package.json",
+          ],
+          "from": "workspace-alias:"@unnamed/b"",
+          "kind": "dependencies",
+          "optional": false,
+          "relation": "depends-on",
+          "requested": {
+            "id": "["workspace-alias:\\"@unnamed/b\\"","dependencies","js-tokens"]",
+            "name": "js-tokens",
+            "specifier": "^4.0.0",
+          },
+          "selection": "selected",
+          "status": "resolved",
+          "to": "package:"js-tokens"",
+        },
+        {
+          "attributes": {
+            "bun:caller": "@unnamed/b",
+          },
+          "evidence": [
+            "bun.lock",
+            "packages/b/package.json",
+          ],
+          "from": "workspace:"packages/b"",
+          "kind": "dependencies",
+          "optional": false,
+          "relation": "depends-on",
+          "requested": {
+            "id": "["workspace:\\"packages/b\\"","dependencies","js-tokens"]",
+            "name": "js-tokens",
+            "specifier": "^4.0.0",
+          },
+          "selection": "selected",
+          "status": "resolved",
+          "to": "package:"js-tokens"",
+        },
+        {
+          "attributes": {
+            "bun:caller": "loose-envify",
+          },
+          "evidence": [
+            "bun.lock",
+          ],
+          "from": "package:"loose-envify"",
+          "kind": "dependencies",
+          "optional": false,
+          "relation": "depends-on",
+          "requested": {
+            "id": "["package:\\"loose-envify\\"","dependencies","js-tokens"]",
+            "name": "js-tokens",
+            "specifier": "^3.0.0 || ^4.0.0",
+          },
+          "selection": "selected",
+          "status": "resolved",
+          "to": "package:"js-tokens"",
+        },
+      ],
+      "id": "["bunlock","bun.lock","bunlock:7f0dc4ba0a6290fa4e408e69207bc5e371173b5b8b662fbe2ac2d433850db2da"]",
+      "interpretation": "locked",
+      "nodes": [
+        {
+          "artifacts": [
+            {
+              "attributes": {
+                "npm:integrity": "sha512-RdJUflcE3cUzKiMqQgsCu06FPu9UdIJO0beYbPhHN4k6apgJtifcoCtT9bcxOpYBtpD2kCM6Sbzg4CausW/PKQ==",
+              },
+              "evidence": [
+                "bun.lock",
+              ],
+            },
+          ],
+          "attributes": {
+            "bun:tuple": [
+              "js-tokens@4.0.0",
+              "",
+              {},
+              "sha512-RdJUflcE3cUzKiMqQgsCu06FPu9UdIJO0beYbPhHN4k6apgJtifcoCtT9bcxOpYBtpD2kCM6Sbzg4CausW/PKQ==",
+            ],
+            "npm:metadata": {
+              "integrity": "sha512-RdJUflcE3cUzKiMqQgsCu06FPu9UdIJO0beYbPhHN4k6apgJtifcoCtT9bcxOpYBtpD2kCM6Sbzg4CausW/PKQ==",
+              "version": "4.0.0",
+            },
+          },
+          "dependencyCompleteness": "complete",
+          "evidence": [
+            "bun.lock",
+          ],
+          "id": "package:"js-tokens"",
+          "locator": "js-tokens",
+          "purl": "pkg:npm/js-tokens@4.0.0",
+        },
+        {
+          "artifacts": [
+            {
+              "attributes": {
+                "npm:integrity": "sha512-lyuxPGr/Wfhrlem2CL/UcnUc1zcqKAImBDzukY7Y5F/yQiNdko6+fRLevlw1HgMySw7f611UIY408EtxRSoK3Q==",
+              },
+              "evidence": [
+                "bun.lock",
+              ],
+            },
+          ],
+          "attributes": {
+            "bun:tuple": [
+              "loose-envify@1.4.0",
+              "",
+              {
+                "bin": {
+                  "loose-envify": "cli.js",
+                },
+                "dependencies": {
+                  "js-tokens": "^3.0.0 || ^4.0.0",
+                },
+              },
+              "sha512-lyuxPGr/Wfhrlem2CL/UcnUc1zcqKAImBDzukY7Y5F/yQiNdko6+fRLevlw1HgMySw7f611UIY408EtxRSoK3Q==",
+            ],
+            "npm:metadata": {
+              "bin": {
+                "loose-envify": "cli.js",
+              },
+              "dependencies": {
+                "js-tokens": "^3.0.0 || ^4.0.0",
+              },
+              "integrity": "sha512-lyuxPGr/Wfhrlem2CL/UcnUc1zcqKAImBDzukY7Y5F/yQiNdko6+fRLevlw1HgMySw7f611UIY408EtxRSoK3Q==",
+              "version": "1.4.0",
+            },
+          },
+          "dependencyCompleteness": "complete",
+          "evidence": [
+            "bun.lock",
+          ],
+          "id": "package:"loose-envify"",
+          "locator": "loose-envify",
+          "purl": "pkg:npm/loose-envify@1.4.0",
+        },
+        {
+          "artifacts": [
+            {
+              "attributes": {
+                "npm:integrity": "sha512-6FlzubTLZG3J2a/NVCAleEhjzq5oxgHyaCU9yYXvcLsvoVaHJq/s5xXI6/XXP6tz7R9xAOtHnSO/tXtF3WRTlA==",
+              },
+              "evidence": [
+                "bun.lock",
+              ],
+            },
+          ],
+          "attributes": {
+            "bun:tuple": [
+              "ms@2.1.3",
+              "",
+              {},
+              "sha512-6FlzubTLZG3J2a/NVCAleEhjzq5oxgHyaCU9yYXvcLsvoVaHJq/s5xXI6/XXP6tz7R9xAOtHnSO/tXtF3WRTlA==",
+            ],
+            "npm:metadata": {
+              "integrity": "sha512-6FlzubTLZG3J2a/NVCAleEhjzq5oxgHyaCU9yYXvcLsvoVaHJq/s5xXI6/XXP6tz7R9xAOtHnSO/tXtF3WRTlA==",
+              "version": "2.1.3",
+            },
+          },
+          "dependencyCompleteness": "complete",
+          "evidence": [
+            "bun.lock",
+          ],
+          "id": "package:"ms"",
+          "locator": "ms",
+          "purl": "pkg:npm/ms@2.1.3",
+        },
+        {
+          "dependencyCompleteness": "complete",
+          "evidence": [
+            "package.json",
+          ],
+          "id": "scope:["package.json","dependencies"]",
+          "project": {
+            "definitionFile": "package.json",
+            "purl": "pkg:generic/excalibur/project-a7cc54beec8c435005542153a8b1d13f1de1f2f75a8c3913b5cd71c8d7d78aa1",
+          },
+          "purl": "pkg:generic/excalibur/project-a7cc54beec8c435005542153a8b1d13f1de1f2f75a8c3913b5cd71c8d7d78aa1",
+        },
+        {
+          "dependencyCompleteness": "complete",
+          "evidence": [
+            "package.json",
+          ],
+          "id": "scope:["package.json","devDependencies"]",
+          "project": {
+            "definitionFile": "package.json",
+            "purl": "pkg:generic/excalibur/project-a7cc54beec8c435005542153a8b1d13f1de1f2f75a8c3913b5cd71c8d7d78aa1",
+          },
+          "purl": "pkg:generic/excalibur/project-a7cc54beec8c435005542153a8b1d13f1de1f2f75a8c3913b5cd71c8d7d78aa1",
+        },
+        {
+          "dependencyCompleteness": "complete",
+          "evidence": [
+            "package.json",
+          ],
+          "id": "scope:["package.json","optionalDependencies"]",
+          "project": {
+            "definitionFile": "package.json",
+            "purl": "pkg:generic/excalibur/project-a7cc54beec8c435005542153a8b1d13f1de1f2f75a8c3913b5cd71c8d7d78aa1",
+          },
+          "purl": "pkg:generic/excalibur/project-a7cc54beec8c435005542153a8b1d13f1de1f2f75a8c3913b5cd71c8d7d78aa1",
+        },
+        {
+          "dependencyCompleteness": "complete",
+          "evidence": [
+            "package.json",
+          ],
+          "id": "scope:["package.json","peerDependencies"]",
+          "project": {
+            "definitionFile": "package.json",
+            "purl": "pkg:generic/excalibur/project-a7cc54beec8c435005542153a8b1d13f1de1f2f75a8c3913b5cd71c8d7d78aa1",
+          },
+          "purl": "pkg:generic/excalibur/project-a7cc54beec8c435005542153a8b1d13f1de1f2f75a8c3913b5cd71c8d7d78aa1",
+        },
+        {
+          "dependencyCompleteness": "complete",
+          "evidence": [
+            "packages/a/package.json",
+          ],
+          "id": "scope:["packages/a/package.json","dependencies"]",
+          "project": {
+            "definitionFile": "packages/a/package.json",
+            "purl": "pkg:npm/%40unnamed/a@0.1.0",
+          },
+          "purl": "pkg:npm/%40unnamed/a@0.1.0",
+        },
+        {
+          "dependencyCompleteness": "complete",
+          "evidence": [
+            "packages/a/package.json",
+          ],
+          "id": "scope:["packages/a/package.json","devDependencies"]",
+          "project": {
+            "definitionFile": "packages/a/package.json",
+            "purl": "pkg:npm/%40unnamed/a@0.1.0",
+          },
+          "purl": "pkg:npm/%40unnamed/a@0.1.0",
+        },
+        {
+          "dependencyCompleteness": "complete",
+          "evidence": [
+            "packages/a/package.json",
+          ],
+          "id": "scope:["packages/a/package.json","optionalDependencies"]",
+          "project": {
+            "definitionFile": "packages/a/package.json",
+            "purl": "pkg:npm/%40unnamed/a@0.1.0",
+          },
+          "purl": "pkg:npm/%40unnamed/a@0.1.0",
+        },
+        {
+          "dependencyCompleteness": "complete",
+          "evidence": [
+            "packages/a/package.json",
+          ],
+          "id": "scope:["packages/a/package.json","peerDependencies"]",
+          "project": {
+            "definitionFile": "packages/a/package.json",
+            "purl": "pkg:npm/%40unnamed/a@0.1.0",
+          },
+          "purl": "pkg:npm/%40unnamed/a@0.1.0",
+        },
+        {
+          "dependencyCompleteness": "complete",
+          "evidence": [
+            "packages/b/package.json",
+          ],
+          "id": "scope:["packages/b/package.json","dependencies"]",
+          "project": {
+            "definitionFile": "packages/b/package.json",
+            "purl": "pkg:npm/%40unnamed/b@0.2.0",
+          },
+          "purl": "pkg:npm/%40unnamed/b@0.2.0",
+        },
+        {
+          "dependencyCompleteness": "complete",
+          "evidence": [
+            "packages/b/package.json",
+          ],
+          "id": "scope:["packages/b/package.json","devDependencies"]",
+          "project": {
+            "definitionFile": "packages/b/package.json",
+            "purl": "pkg:npm/%40unnamed/b@0.2.0",
+          },
+          "purl": "pkg:npm/%40unnamed/b@0.2.0",
+        },
+        {
+          "dependencyCompleteness": "complete",
+          "evidence": [
+            "packages/b/package.json",
+          ],
+          "id": "scope:["packages/b/package.json","optionalDependencies"]",
+          "project": {
+            "definitionFile": "packages/b/package.json",
+            "purl": "pkg:npm/%40unnamed/b@0.2.0",
+          },
+          "purl": "pkg:npm/%40unnamed/b@0.2.0",
+        },
+        {
+          "dependencyCompleteness": "complete",
+          "evidence": [
+            "packages/b/package.json",
+          ],
+          "id": "scope:["packages/b/package.json","peerDependencies"]",
+          "project": {
+            "definitionFile": "packages/b/package.json",
+            "purl": "pkg:npm/%40unnamed/b@0.2.0",
+          },
+          "purl": "pkg:npm/%40unnamed/b@0.2.0",
+        },
+        {
+          "attributes": {
+            "bun:tuple": [
+              "@unnamed/a@workspace:packages/a",
+            ],
+            "bun:workspace": {
+              "dependencies": {
+                "@unnamed/b": "workspace:*",
+                "loose-envify": "^1.4.0",
+              },
+              "name": "@unnamed/a",
+              "version": "0.1.0",
+            },
+            "npm:projectMetadata": {
+              "name": "@unnamed/a",
+              "version": "0.1.0",
+            },
+          },
+          "dependencyCompleteness": "complete",
+          "evidence": [
+            "packages/a/package.json",
+          ],
+          "id": "workspace-alias:"@unnamed/a"",
+          "locator": "@unnamed/a",
+          "project": {
+            "definitionFile": "packages/a/package.json",
+            "purl": "pkg:npm/%40unnamed/a@0.1.0",
+          },
+          "purl": "pkg:npm/%40unnamed/a@0.1.0",
+        },
+        {
+          "attributes": {
+            "bun:tuple": [
+              "@unnamed/b@workspace:packages/b",
+            ],
+            "bun:workspace": {
+              "dependencies": {
+                "js-tokens": "^4.0.0",
+              },
+              "name": "@unnamed/b",
+              "version": "0.2.0",
+            },
+            "npm:projectMetadata": {
+              "name": "@unnamed/b",
+              "version": "0.2.0",
+            },
+          },
+          "dependencyCompleteness": "complete",
+          "evidence": [
+            "packages/b/package.json",
+          ],
+          "id": "workspace-alias:"@unnamed/b"",
+          "locator": "@unnamed/b",
+          "project": {
+            "definitionFile": "packages/b/package.json",
+            "purl": "pkg:npm/%40unnamed/b@0.2.0",
+          },
+          "purl": "pkg:npm/%40unnamed/b@0.2.0",
+        },
+        {
+          "attributes": {
+            "bun:workspace": {
+              "devDependencies": {
+                "ms": "^2.1.3",
+              },
+            },
+            "npm:projectMetadata": {},
+          },
+          "dependencyCompleteness": "complete",
+          "evidence": [
+            "package.json",
+          ],
+          "id": "workspace:""",
+          "locator": "",
+          "project": {
+            "definitionFile": "package.json",
+            "purl": "pkg:generic/excalibur/project-a7cc54beec8c435005542153a8b1d13f1de1f2f75a8c3913b5cd71c8d7d78aa1",
+          },
+          "purl": "pkg:generic/excalibur/project-a7cc54beec8c435005542153a8b1d13f1de1f2f75a8c3913b5cd71c8d7d78aa1",
+        },
+        {
+          "attributes": {
+            "bun:workspace": {
+              "dependencies": {
+                "@unnamed/b": "workspace:*",
+                "loose-envify": "^1.4.0",
+              },
+              "name": "@unnamed/a",
+              "version": "0.1.0",
+            },
+            "npm:projectMetadata": {
+              "name": "@unnamed/a",
+              "version": "0.1.0",
+            },
+          },
+          "dependencyCompleteness": "complete",
+          "evidence": [
+            "packages/a/package.json",
+          ],
+          "id": "workspace:"packages/a"",
+          "locator": "packages/a",
+          "project": {
+            "definitionFile": "packages/a/package.json",
+            "purl": "pkg:npm/%40unnamed/a@0.1.0",
+          },
+          "purl": "pkg:npm/%40unnamed/a@0.1.0",
+        },
+        {
+          "attributes": {
+            "bun:workspace": {
+              "dependencies": {
+                "js-tokens": "^4.0.0",
+              },
+              "name": "@unnamed/b",
+              "version": "0.2.0",
+            },
+            "npm:projectMetadata": {
+              "name": "@unnamed/b",
+              "version": "0.2.0",
+            },
+          },
+          "dependencyCompleteness": "complete",
+          "evidence": [
+            "packages/b/package.json",
+          ],
+          "id": "workspace:"packages/b"",
+          "locator": "packages/b",
+          "project": {
+            "definitionFile": "packages/b/package.json",
+            "purl": "pkg:npm/%40unnamed/b@0.2.0",
+          },
+          "purl": "pkg:npm/%40unnamed/b@0.2.0",
+        },
+      ],
+      "rootCompleteness": "complete",
+      "roots": [
+        {
+          "id": "scope:["package.json","dependencies"]",
+          "node": "scope:["package.json","dependencies"]",
+          "project": {
+            "definitionFile": "package.json",
+            "purl": "pkg:generic/excalibur/project-a7cc54beec8c435005542153a8b1d13f1de1f2f75a8c3913b5cd71c8d7d78aa1",
+          },
+          "scope": "dependencies",
+        },
+        {
+          "id": "scope:["package.json","devDependencies"]",
+          "node": "scope:["package.json","devDependencies"]",
+          "project": {
+            "definitionFile": "package.json",
+            "purl": "pkg:generic/excalibur/project-a7cc54beec8c435005542153a8b1d13f1de1f2f75a8c3913b5cd71c8d7d78aa1",
+          },
+          "scope": "devDependencies",
+        },
+        {
+          "id": "scope:["package.json","optionalDependencies"]",
+          "node": "scope:["package.json","optionalDependencies"]",
+          "project": {
+            "definitionFile": "package.json",
+            "purl": "pkg:generic/excalibur/project-a7cc54beec8c435005542153a8b1d13f1de1f2f75a8c3913b5cd71c8d7d78aa1",
+          },
+          "scope": "optionalDependencies",
+        },
+        {
+          "id": "scope:["package.json","peerDependencies"]",
+          "node": "scope:["package.json","peerDependencies"]",
+          "project": {
+            "definitionFile": "package.json",
+            "purl": "pkg:generic/excalibur/project-a7cc54beec8c435005542153a8b1d13f1de1f2f75a8c3913b5cd71c8d7d78aa1",
+          },
+          "scope": "peerDependencies",
+        },
+        {
+          "id": "scope:["packages/a/package.json","dependencies"]",
+          "node": "scope:["packages/a/package.json","dependencies"]",
+          "project": {
+            "definitionFile": "packages/a/package.json",
+            "purl": "pkg:npm/%40unnamed/a@0.1.0",
+          },
+          "scope": "dependencies",
+        },
+        {
+          "id": "scope:["packages/a/package.json","devDependencies"]",
+          "node": "scope:["packages/a/package.json","devDependencies"]",
+          "project": {
+            "definitionFile": "packages/a/package.json",
+            "purl": "pkg:npm/%40unnamed/a@0.1.0",
+          },
+          "scope": "devDependencies",
+        },
+        {
+          "id": "scope:["packages/a/package.json","optionalDependencies"]",
+          "node": "scope:["packages/a/package.json","optionalDependencies"]",
+          "project": {
+            "definitionFile": "packages/a/package.json",
+            "purl": "pkg:npm/%40unnamed/a@0.1.0",
+          },
+          "scope": "optionalDependencies",
+        },
+        {
+          "id": "scope:["packages/a/package.json","peerDependencies"]",
+          "node": "scope:["packages/a/package.json","peerDependencies"]",
+          "project": {
+            "definitionFile": "packages/a/package.json",
+            "purl": "pkg:npm/%40unnamed/a@0.1.0",
+          },
+          "scope": "peerDependencies",
+        },
+        {
+          "id": "scope:["packages/b/package.json","dependencies"]",
+          "node": "scope:["packages/b/package.json","dependencies"]",
+          "project": {
+            "definitionFile": "packages/b/package.json",
+            "purl": "pkg:npm/%40unnamed/b@0.2.0",
+          },
+          "scope": "dependencies",
+        },
+        {
+          "id": "scope:["packages/b/package.json","devDependencies"]",
+          "node": "scope:["packages/b/package.json","devDependencies"]",
+          "project": {
+            "definitionFile": "packages/b/package.json",
+            "purl": "pkg:npm/%40unnamed/b@0.2.0",
+          },
+          "scope": "devDependencies",
+        },
+        {
+          "id": "scope:["packages/b/package.json","optionalDependencies"]",
+          "node": "scope:["packages/b/package.json","optionalDependencies"]",
+          "project": {
+            "definitionFile": "packages/b/package.json",
+            "purl": "pkg:npm/%40unnamed/b@0.2.0",
+          },
+          "scope": "optionalDependencies",
+        },
+        {
+          "id": "scope:["packages/b/package.json","peerDependencies"]",
+          "node": "scope:["packages/b/package.json","peerDependencies"]",
+          "project": {
+            "definitionFile": "packages/b/package.json",
+            "purl": "pkg:npm/%40unnamed/b@0.2.0",
+          },
+          "scope": "peerDependencies",
+        },
+      ],
+      "source": {
+        "extractor": "bunlock",
+        "files": [
+          "bun.lock",
+          "package.json",
+          "packages/a/package.json",
+          "packages/b/package.json",
+        ],
+      },
+    },
+    {
+      "attributes": {},
+      "edges": [
+        {
+          "evidence": [
+            "package.json",
+          ],
+          "from": "scope:["package.json","devDependencies"]",
+          "kind": "devDependencies",
+          "optional": false,
+          "relation": "depends-on",
+          "requested": {
+            "id": "["scope:[\\"package.json\\",\\"devDependencies\\"]","devDependencies","ms"]",
+            "name": "ms",
+            "specifier": "^2.1.3",
+          },
+          "selection": "selected",
+          "status": "declared",
+        },
+        {
+          "evidence": [
+            "packages/a/package.json",
+          ],
+          "from": "scope:["packages/a/package.json","dependencies"]",
+          "kind": "dependencies",
+          "optional": false,
+          "relation": "depends-on",
+          "requested": {
+            "id": "["scope:[\\"packages/a/package.json\\",\\"dependencies\\"]","dependencies","@unnamed/b"]",
+            "name": "@unnamed/b",
+            "specifier": "workspace:*",
+          },
+          "selection": "selected",
+          "status": "declared",
+        },
+        {
+          "evidence": [
+            "packages/a/package.json",
+          ],
+          "from": "scope:["packages/a/package.json","dependencies"]",
+          "kind": "dependencies",
+          "optional": false,
+          "relation": "depends-on",
+          "requested": {
+            "id": "["scope:[\\"packages/a/package.json\\",\\"dependencies\\"]","dependencies","loose-envify"]",
+            "name": "loose-envify",
+            "specifier": "^1.4.0",
+          },
+          "selection": "selected",
+          "status": "declared",
+        },
+        {
+          "evidence": [
+            "packages/b/package.json",
+          ],
+          "from": "scope:["packages/b/package.json","dependencies"]",
+          "kind": "dependencies",
+          "optional": false,
+          "relation": "depends-on",
+          "requested": {
+            "id": "["scope:[\\"packages/b/package.json\\",\\"dependencies\\"]","dependencies","js-tokens"]",
+            "name": "js-tokens",
+            "specifier": "^4.0.0",
+          },
+          "selection": "selected",
+          "status": "declared",
+        },
+      ],
+      "id": "["bunlock","bun.lock","packagejson:987a1484406997eb4324ab895fa026b5382a926e0744ae150ab221d5390ef9be"]",
+      "interpretation": "declared",
+      "nodes": [
+        {
+          "dependencyCompleteness": "complete",
+          "evidence": [
+            "package.json",
+          ],
+          "id": "scope:["package.json","dependencies"]",
+          "project": {
+            "definitionFile": "package.json",
+            "purl": "pkg:generic/excalibur/project-a7cc54beec8c435005542153a8b1d13f1de1f2f75a8c3913b5cd71c8d7d78aa1",
+          },
+          "purl": "pkg:generic/excalibur/project-a7cc54beec8c435005542153a8b1d13f1de1f2f75a8c3913b5cd71c8d7d78aa1",
+        },
+        {
+          "dependencyCompleteness": "complete",
+          "evidence": [
+            "package.json",
+          ],
+          "id": "scope:["package.json","devDependencies"]",
+          "project": {
+            "definitionFile": "package.json",
+            "purl": "pkg:generic/excalibur/project-a7cc54beec8c435005542153a8b1d13f1de1f2f75a8c3913b5cd71c8d7d78aa1",
+          },
+          "purl": "pkg:generic/excalibur/project-a7cc54beec8c435005542153a8b1d13f1de1f2f75a8c3913b5cd71c8d7d78aa1",
+        },
+        {
+          "dependencyCompleteness": "complete",
+          "evidence": [
+            "package.json",
+          ],
+          "id": "scope:["package.json","optionalDependencies"]",
+          "project": {
+            "definitionFile": "package.json",
+            "purl": "pkg:generic/excalibur/project-a7cc54beec8c435005542153a8b1d13f1de1f2f75a8c3913b5cd71c8d7d78aa1",
+          },
+          "purl": "pkg:generic/excalibur/project-a7cc54beec8c435005542153a8b1d13f1de1f2f75a8c3913b5cd71c8d7d78aa1",
+        },
+        {
+          "dependencyCompleteness": "complete",
+          "evidence": [
+            "package.json",
+          ],
+          "id": "scope:["package.json","peerDependencies"]",
+          "project": {
+            "definitionFile": "package.json",
+            "purl": "pkg:generic/excalibur/project-a7cc54beec8c435005542153a8b1d13f1de1f2f75a8c3913b5cd71c8d7d78aa1",
+          },
+          "purl": "pkg:generic/excalibur/project-a7cc54beec8c435005542153a8b1d13f1de1f2f75a8c3913b5cd71c8d7d78aa1",
+        },
+        {
+          "dependencyCompleteness": "complete",
+          "evidence": [
+            "packages/a/package.json",
+          ],
+          "id": "scope:["packages/a/package.json","dependencies"]",
+          "project": {
+            "definitionFile": "packages/a/package.json",
+            "purl": "pkg:npm/%40unnamed/a@0.1.0",
+          },
+          "purl": "pkg:npm/%40unnamed/a@0.1.0",
+        },
+        {
+          "dependencyCompleteness": "complete",
+          "evidence": [
+            "packages/a/package.json",
+          ],
+          "id": "scope:["packages/a/package.json","devDependencies"]",
+          "project": {
+            "definitionFile": "packages/a/package.json",
+            "purl": "pkg:npm/%40unnamed/a@0.1.0",
+          },
+          "purl": "pkg:npm/%40unnamed/a@0.1.0",
+        },
+        {
+          "dependencyCompleteness": "complete",
+          "evidence": [
+            "packages/a/package.json",
+          ],
+          "id": "scope:["packages/a/package.json","optionalDependencies"]",
+          "project": {
+            "definitionFile": "packages/a/package.json",
+            "purl": "pkg:npm/%40unnamed/a@0.1.0",
+          },
+          "purl": "pkg:npm/%40unnamed/a@0.1.0",
+        },
+        {
+          "dependencyCompleteness": "complete",
+          "evidence": [
+            "packages/a/package.json",
+          ],
+          "id": "scope:["packages/a/package.json","peerDependencies"]",
+          "project": {
+            "definitionFile": "packages/a/package.json",
+            "purl": "pkg:npm/%40unnamed/a@0.1.0",
+          },
+          "purl": "pkg:npm/%40unnamed/a@0.1.0",
+        },
+        {
+          "dependencyCompleteness": "complete",
+          "evidence": [
+            "packages/b/package.json",
+          ],
+          "id": "scope:["packages/b/package.json","dependencies"]",
+          "project": {
+            "definitionFile": "packages/b/package.json",
+            "purl": "pkg:npm/%40unnamed/b@0.2.0",
+          },
+          "purl": "pkg:npm/%40unnamed/b@0.2.0",
+        },
+        {
+          "dependencyCompleteness": "complete",
+          "evidence": [
+            "packages/b/package.json",
+          ],
+          "id": "scope:["packages/b/package.json","devDependencies"]",
+          "project": {
+            "definitionFile": "packages/b/package.json",
+            "purl": "pkg:npm/%40unnamed/b@0.2.0",
+          },
+          "purl": "pkg:npm/%40unnamed/b@0.2.0",
+        },
+        {
+          "dependencyCompleteness": "complete",
+          "evidence": [
+            "packages/b/package.json",
+          ],
+          "id": "scope:["packages/b/package.json","optionalDependencies"]",
+          "project": {
+            "definitionFile": "packages/b/package.json",
+            "purl": "pkg:npm/%40unnamed/b@0.2.0",
+          },
+          "purl": "pkg:npm/%40unnamed/b@0.2.0",
+        },
+        {
+          "dependencyCompleteness": "complete",
+          "evidence": [
+            "packages/b/package.json",
+          ],
+          "id": "scope:["packages/b/package.json","peerDependencies"]",
+          "project": {
+            "definitionFile": "packages/b/package.json",
+            "purl": "pkg:npm/%40unnamed/b@0.2.0",
+          },
+          "purl": "pkg:npm/%40unnamed/b@0.2.0",
+        },
+        {
+          "attributes": {
+            "npm:projectMetadata": {
+              "private": true,
+            },
+          },
+          "dependencyCompleteness": "unknown",
+          "evidence": [
+            "package.json",
+          ],
+          "id": "workspace:""",
+          "locator": "",
+          "project": {
+            "definitionFile": "package.json",
+            "purl": "pkg:generic/excalibur/project-a7cc54beec8c435005542153a8b1d13f1de1f2f75a8c3913b5cd71c8d7d78aa1",
+          },
+          "purl": "pkg:generic/excalibur/project-a7cc54beec8c435005542153a8b1d13f1de1f2f75a8c3913b5cd71c8d7d78aa1",
+        },
+        {
+          "attributes": {
+            "npm:projectMetadata": {
+              "name": "@unnamed/a",
+              "version": "0.1.0",
+            },
+          },
+          "dependencyCompleteness": "unknown",
+          "evidence": [
+            "packages/a/package.json",
+          ],
+          "id": "workspace:"packages/a"",
+          "locator": "packages/a",
+          "project": {
+            "definitionFile": "packages/a/package.json",
+            "purl": "pkg:npm/%40unnamed/a@0.1.0",
+          },
+          "purl": "pkg:npm/%40unnamed/a@0.1.0",
+        },
+        {
+          "attributes": {
+            "npm:projectMetadata": {
+              "name": "@unnamed/b",
+              "version": "0.2.0",
+            },
+          },
+          "dependencyCompleteness": "unknown",
+          "evidence": [
+            "packages/b/package.json",
+          ],
+          "id": "workspace:"packages/b"",
+          "locator": "packages/b",
+          "project": {
+            "definitionFile": "packages/b/package.json",
+            "purl": "pkg:npm/%40unnamed/b@0.2.0",
+          },
+          "purl": "pkg:npm/%40unnamed/b@0.2.0",
+        },
+      ],
+      "rootCompleteness": "complete",
+      "roots": [
+        {
+          "id": "scope:["package.json","dependencies"]",
+          "node": "scope:["package.json","dependencies"]",
+          "project": {
+            "definitionFile": "package.json",
+            "purl": "pkg:generic/excalibur/project-a7cc54beec8c435005542153a8b1d13f1de1f2f75a8c3913b5cd71c8d7d78aa1",
+          },
+          "scope": "dependencies",
+        },
+        {
+          "id": "scope:["package.json","devDependencies"]",
+          "node": "scope:["package.json","devDependencies"]",
+          "project": {
+            "definitionFile": "package.json",
+            "purl": "pkg:generic/excalibur/project-a7cc54beec8c435005542153a8b1d13f1de1f2f75a8c3913b5cd71c8d7d78aa1",
+          },
+          "scope": "devDependencies",
+        },
+        {
+          "id": "scope:["package.json","optionalDependencies"]",
+          "node": "scope:["package.json","optionalDependencies"]",
+          "project": {
+            "definitionFile": "package.json",
+            "purl": "pkg:generic/excalibur/project-a7cc54beec8c435005542153a8b1d13f1de1f2f75a8c3913b5cd71c8d7d78aa1",
+          },
+          "scope": "optionalDependencies",
+        },
+        {
+          "id": "scope:["package.json","peerDependencies"]",
+          "node": "scope:["package.json","peerDependencies"]",
+          "project": {
+            "definitionFile": "package.json",
+            "purl": "pkg:generic/excalibur/project-a7cc54beec8c435005542153a8b1d13f1de1f2f75a8c3913b5cd71c8d7d78aa1",
+          },
+          "scope": "peerDependencies",
+        },
+        {
+          "id": "scope:["packages/a/package.json","dependencies"]",
+          "node": "scope:["packages/a/package.json","dependencies"]",
+          "project": {
+            "definitionFile": "packages/a/package.json",
+            "purl": "pkg:npm/%40unnamed/a@0.1.0",
+          },
+          "scope": "dependencies",
+        },
+        {
+          "id": "scope:["packages/a/package.json","devDependencies"]",
+          "node": "scope:["packages/a/package.json","devDependencies"]",
+          "project": {
+            "definitionFile": "packages/a/package.json",
+            "purl": "pkg:npm/%40unnamed/a@0.1.0",
+          },
+          "scope": "devDependencies",
+        },
+        {
+          "id": "scope:["packages/a/package.json","optionalDependencies"]",
+          "node": "scope:["packages/a/package.json","optionalDependencies"]",
+          "project": {
+            "definitionFile": "packages/a/package.json",
+            "purl": "pkg:npm/%40unnamed/a@0.1.0",
+          },
+          "scope": "optionalDependencies",
+        },
+        {
+          "id": "scope:["packages/a/package.json","peerDependencies"]",
+          "node": "scope:["packages/a/package.json","peerDependencies"]",
+          "project": {
+            "definitionFile": "packages/a/package.json",
+            "purl": "pkg:npm/%40unnamed/a@0.1.0",
+          },
+          "scope": "peerDependencies",
+        },
+        {
+          "id": "scope:["packages/b/package.json","dependencies"]",
+          "node": "scope:["packages/b/package.json","dependencies"]",
+          "project": {
+            "definitionFile": "packages/b/package.json",
+            "purl": "pkg:npm/%40unnamed/b@0.2.0",
+          },
+          "scope": "dependencies",
+        },
+        {
+          "id": "scope:["packages/b/package.json","devDependencies"]",
+          "node": "scope:["packages/b/package.json","devDependencies"]",
+          "project": {
+            "definitionFile": "packages/b/package.json",
+            "purl": "pkg:npm/%40unnamed/b@0.2.0",
+          },
+          "scope": "devDependencies",
+        },
+        {
+          "id": "scope:["packages/b/package.json","optionalDependencies"]",
+          "node": "scope:["packages/b/package.json","optionalDependencies"]",
+          "project": {
+            "definitionFile": "packages/b/package.json",
+            "purl": "pkg:npm/%40unnamed/b@0.2.0",
+          },
+          "scope": "optionalDependencies",
+        },
+        {
+          "id": "scope:["packages/b/package.json","peerDependencies"]",
+          "node": "scope:["packages/b/package.json","peerDependencies"]",
+          "project": {
+            "definitionFile": "packages/b/package.json",
+            "purl": "pkg:npm/%40unnamed/b@0.2.0",
+          },
+          "scope": "peerDependencies",
+        },
+      ],
+      "source": {
+        "extractor": "packagejson",
+        "files": [
+          "package.json",
+          "packages/a/package.json",
+          "packages/b/package.json",
+        ],
+      },
+    },
+  ],
+  "issues": [],
+  "packages": [
+    {
+      "artifacts": [
+        {
+          "attributes": {
+            "npm:integrity": "sha512-RdJUflcE3cUzKiMqQgsCu06FPu9UdIJO0beYbPhHN4k6apgJtifcoCtT9bcxOpYBtpD2kCM6Sbzg4CausW/PKQ==",
+          },
+          "evidence": [
+            "bun.lock",
+          ],
+        },
+      ],
+      "evidence": [
+        "bun.lock",
+      ],
+      "purl": "pkg:npm/js-tokens@4.0.0",
+    },
+    {
+      "artifacts": [
+        {
+          "attributes": {
+            "npm:integrity": "sha512-lyuxPGr/Wfhrlem2CL/UcnUc1zcqKAImBDzukY7Y5F/yQiNdko6+fRLevlw1HgMySw7f611UIY408EtxRSoK3Q==",
+          },
+          "evidence": [
+            "bun.lock",
+          ],
+        },
+      ],
+      "evidence": [
+        "bun.lock",
+      ],
+      "purl": "pkg:npm/loose-envify@1.4.0",
+    },
+    {
+      "artifacts": [
+        {
+          "attributes": {
+            "npm:integrity": "sha512-6FlzubTLZG3J2a/NVCAleEhjzq5oxgHyaCU9yYXvcLsvoVaHJq/s5xXI6/XXP6tz7R9xAOtHnSO/tXtF3WRTlA==",
+          },
+          "evidence": [
+            "bun.lock",
+          ],
+        },
+      ],
+      "evidence": [
+        "bun.lock",
+      ],
+      "purl": "pkg:npm/ms@2.1.3",
+    },
+  ],
+  "subprojects": [
+    {
+      "definitionFile": "package.json",
+      "evidence": [
+        "package.json",
+      ],
+      "identityObservations": [
+        {
+          "source": {
+            "extractor": "bunlock",
+            "files": [
+              "package.json",
+            ],
+            "key": """",
+          },
+          "synthesizedPurl": true,
+        },
+        {
+          "source": {
+            "extractor": "packagejson",
+            "files": [
+              "package.json",
+            ],
+            "key": """",
+          },
+          "synthesizedPurl": true,
+        },
+      ],
+      "purl": "pkg:generic/excalibur/project-a7cc54beec8c435005542153a8b1d13f1de1f2f75a8c3913b5cd71c8d7d78aa1",
+    },
+    {
+      "definitionFile": "packages/a/package.json",
+      "evidence": [
+        "packages/a/package.json",
+      ],
+      "identityObservations": [
+        {
+          "source": {
+            "extractor": "bunlock",
+            "files": [
+              "packages/a/package.json",
+            ],
+            "key": ""packages/a"",
+          },
+          "synthesizedPurl": false,
+        },
+        {
+          "source": {
+            "extractor": "packagejson",
+            "files": [
+              "packages/a/package.json",
+            ],
+            "key": ""packages/a"",
+          },
+          "synthesizedPurl": false,
+        },
+      ],
+      "purl": "pkg:npm/%40unnamed/a@0.1.0",
+    },
+    {
+      "definitionFile": "packages/b/package.json",
+      "evidence": [
+        "packages/b/package.json",
+      ],
+      "identityObservations": [
+        {
+          "source": {
+            "extractor": "bunlock",
+            "files": [
+              "packages/b/package.json",
+            ],
+            "key": ""packages/b"",
+          },
+          "synthesizedPurl": false,
+        },
+        {
+          "source": {
+            "extractor": "packagejson",
+            "files": [
+              "packages/b/package.json",
+            ],
+            "key": ""packages/b"",
+          },
+          "synthesizedPurl": false,
+        },
+      ],
+      "purl": "pkg:npm/%40unnamed/b@0.2.0",
+    },
+  ],
+}
+`;
+
+exports[`versionless-workspace 1`] = `
+{
+  "codebase": "test:fixture",
+  "formatVersion": 2,
+  "graphs": [
+    {
+      "attributes": {
+        "bun:metadata": {
+          "configVersion": 1,
+          "lockfileVersion": 2,
+        },
+        "bun:peerBindings": "not-established-from-placement-alone",
+      },
+      "edges": [
+        {
+          "attributes": {
+            "bun:caller": "",
+          },
+          "evidence": [
+            "bun.lock",
+            "package.json",
+          ],
+          "from": "scope:["package.json","devDependencies"]",
+          "kind": "devDependencies",
+          "optional": false,
+          "relation": "depends-on",
+          "requested": {
+            "id": "["scope:[\\"package.json\\",\\"devDependencies\\"]","devDependencies","ms"]",
+            "name": "ms",
+            "specifier": "^2.1.3",
+          },
+          "selection": "selected",
+          "status": "resolved",
+          "to": "package:"ms"",
+        },
+        {
+          "attributes": {
+            "bun:caller": "",
+          },
+          "evidence": [
+            "bun.lock",
+            "package.json",
+          ],
+          "from": "workspace:""",
+          "kind": "devDependencies",
+          "optional": false,
+          "relation": "depends-on",
+          "requested": {
+            "id": "["workspace:\\"\\"","devDependencies","ms"]",
+            "name": "ms",
+            "specifier": "^2.1.3",
+          },
+          "selection": "excluded",
+          "status": "resolved",
+          "to": "package:"ms"",
+        },
+        {
+          "attributes": {
+            "bun:caller": "@versionless/a",
+          },
+          "evidence": [
+            "bun.lock",
+            "packages/a/package.json",
+          ],
+          "from": "scope:["packages/a/package.json","dependencies"]",
+          "kind": "dependencies",
+          "optional": false,
+          "relation": "depends-on",
+          "requested": {
+            "id": "["scope:[\\"packages/a/package.json\\",\\"dependencies\\"]","dependencies","@versionless/b"]",
+            "name": "@versionless/b",
+            "specifier": "workspace:*",
+          },
+          "selection": "selected",
+          "status": "resolved",
+          "to": "workspace-alias:"@versionless/b"",
+        },
+        {
+          "attributes": {
+            "bun:caller": "@versionless/a",
+          },
+          "evidence": [
+            "bun.lock",
+            "packages/a/package.json",
+          ],
+          "from": "scope:["packages/a/package.json","dependencies"]",
+          "kind": "dependencies",
+          "optional": false,
+          "relation": "depends-on",
+          "requested": {
+            "id": "["scope:[\\"packages/a/package.json\\",\\"dependencies\\"]","dependencies","loose-envify"]",
+            "name": "loose-envify",
+            "specifier": "^1.4.0",
+          },
+          "selection": "selected",
+          "status": "resolved",
+          "to": "package:"loose-envify"",
+        },
+        {
+          "attributes": {
+            "bun:caller": "@versionless/a",
+          },
+          "evidence": [
+            "bun.lock",
+            "packages/a/package.json",
+          ],
+          "from": "workspace-alias:"@versionless/a"",
+          "kind": "dependencies",
+          "optional": false,
+          "relation": "depends-on",
+          "requested": {
+            "id": "["workspace-alias:\\"@versionless/a\\"","dependencies","@versionless/b"]",
+            "name": "@versionless/b",
+            "specifier": "workspace:*",
+          },
+          "selection": "selected",
+          "status": "resolved",
+          "to": "workspace-alias:"@versionless/b"",
+        },
+        {
+          "attributes": {
+            "bun:caller": "@versionless/a",
+          },
+          "evidence": [
+            "bun.lock",
+            "packages/a/package.json",
+          ],
+          "from": "workspace-alias:"@versionless/a"",
+          "kind": "dependencies",
+          "optional": false,
+          "relation": "depends-on",
+          "requested": {
+            "id": "["workspace-alias:\\"@versionless/a\\"","dependencies","loose-envify"]",
+            "name": "loose-envify",
+            "specifier": "^1.4.0",
+          },
+          "selection": "selected",
+          "status": "resolved",
+          "to": "package:"loose-envify"",
+        },
+        {
+          "attributes": {
+            "bun:caller": "@versionless/a",
+          },
+          "evidence": [
+            "bun.lock",
+            "packages/a/package.json",
+          ],
+          "from": "workspace:"packages/a"",
+          "kind": "dependencies",
+          "optional": false,
+          "relation": "depends-on",
+          "requested": {
+            "id": "["workspace:\\"packages/a\\"","dependencies","@versionless/b"]",
+            "name": "@versionless/b",
+            "specifier": "workspace:*",
+          },
+          "selection": "selected",
+          "status": "resolved",
+          "to": "workspace-alias:"@versionless/b"",
+        },
+        {
+          "attributes": {
+            "bun:caller": "@versionless/a",
+          },
+          "evidence": [
+            "bun.lock",
+            "packages/a/package.json",
+          ],
+          "from": "workspace:"packages/a"",
+          "kind": "dependencies",
+          "optional": false,
+          "relation": "depends-on",
+          "requested": {
+            "id": "["workspace:\\"packages/a\\"","dependencies","loose-envify"]",
+            "name": "loose-envify",
+            "specifier": "^1.4.0",
+          },
+          "selection": "selected",
+          "status": "resolved",
+          "to": "package:"loose-envify"",
+        },
+        {
+          "attributes": {
+            "bun:caller": "@versionless/b",
+          },
+          "evidence": [
+            "bun.lock",
+            "packages/b/package.json",
+          ],
+          "from": "scope:["packages/b/package.json","dependencies"]",
+          "kind": "dependencies",
+          "optional": false,
+          "relation": "depends-on",
+          "requested": {
+            "id": "["scope:[\\"packages/b/package.json\\",\\"dependencies\\"]","dependencies","js-tokens"]",
+            "name": "js-tokens",
+            "specifier": "^4.0.0",
+          },
+          "selection": "selected",
+          "status": "resolved",
+          "to": "package:"js-tokens"",
+        },
+        {
+          "attributes": {
+            "bun:caller": "@versionless/b",
+          },
+          "evidence": [
+            "bun.lock",
+            "packages/b/package.json",
+          ],
+          "from": "workspace-alias:"@versionless/b"",
+          "kind": "dependencies",
+          "optional": false,
+          "relation": "depends-on",
+          "requested": {
+            "id": "["workspace-alias:\\"@versionless/b\\"","dependencies","js-tokens"]",
+            "name": "js-tokens",
+            "specifier": "^4.0.0",
+          },
+          "selection": "selected",
+          "status": "resolved",
+          "to": "package:"js-tokens"",
+        },
+        {
+          "attributes": {
+            "bun:caller": "@versionless/b",
+          },
+          "evidence": [
+            "bun.lock",
+            "packages/b/package.json",
+          ],
+          "from": "workspace:"packages/b"",
+          "kind": "dependencies",
+          "optional": false,
+          "relation": "depends-on",
+          "requested": {
+            "id": "["workspace:\\"packages/b\\"","dependencies","js-tokens"]",
+            "name": "js-tokens",
+            "specifier": "^4.0.0",
+          },
+          "selection": "selected",
+          "status": "resolved",
+          "to": "package:"js-tokens"",
+        },
+        {
+          "attributes": {
+            "bun:caller": "loose-envify",
+          },
+          "evidence": [
+            "bun.lock",
+          ],
+          "from": "package:"loose-envify"",
+          "kind": "dependencies",
+          "optional": false,
+          "relation": "depends-on",
+          "requested": {
+            "id": "["package:\\"loose-envify\\"","dependencies","js-tokens"]",
+            "name": "js-tokens",
+            "specifier": "^3.0.0 || ^4.0.0",
+          },
+          "selection": "selected",
+          "status": "resolved",
+          "to": "package:"js-tokens"",
+        },
+      ],
+      "id": "["bunlock","bun.lock","bunlock:9910b8f09f832bcdd10c60de340f5fd6f639711d1339913e3898ec88ffa32d69"]",
+      "interpretation": "locked",
+      "nodes": [
+        {
+          "artifacts": [
+            {
+              "attributes": {
+                "npm:integrity": "sha512-RdJUflcE3cUzKiMqQgsCu06FPu9UdIJO0beYbPhHN4k6apgJtifcoCtT9bcxOpYBtpD2kCM6Sbzg4CausW/PKQ==",
+              },
+              "evidence": [
+                "bun.lock",
+              ],
+            },
+          ],
+          "attributes": {
+            "bun:tuple": [
+              "js-tokens@4.0.0",
+              "",
+              {},
+              "sha512-RdJUflcE3cUzKiMqQgsCu06FPu9UdIJO0beYbPhHN4k6apgJtifcoCtT9bcxOpYBtpD2kCM6Sbzg4CausW/PKQ==",
+            ],
+            "npm:metadata": {
+              "integrity": "sha512-RdJUflcE3cUzKiMqQgsCu06FPu9UdIJO0beYbPhHN4k6apgJtifcoCtT9bcxOpYBtpD2kCM6Sbzg4CausW/PKQ==",
+              "version": "4.0.0",
+            },
+          },
+          "dependencyCompleteness": "complete",
+          "evidence": [
+            "bun.lock",
+          ],
+          "id": "package:"js-tokens"",
+          "locator": "js-tokens",
+          "purl": "pkg:npm/js-tokens@4.0.0",
+        },
+        {
+          "artifacts": [
+            {
+              "attributes": {
+                "npm:integrity": "sha512-lyuxPGr/Wfhrlem2CL/UcnUc1zcqKAImBDzukY7Y5F/yQiNdko6+fRLevlw1HgMySw7f611UIY408EtxRSoK3Q==",
+              },
+              "evidence": [
+                "bun.lock",
+              ],
+            },
+          ],
+          "attributes": {
+            "bun:tuple": [
+              "loose-envify@1.4.0",
+              "",
+              {
+                "bin": {
+                  "loose-envify": "cli.js",
+                },
+                "dependencies": {
+                  "js-tokens": "^3.0.0 || ^4.0.0",
+                },
+              },
+              "sha512-lyuxPGr/Wfhrlem2CL/UcnUc1zcqKAImBDzukY7Y5F/yQiNdko6+fRLevlw1HgMySw7f611UIY408EtxRSoK3Q==",
+            ],
+            "npm:metadata": {
+              "bin": {
+                "loose-envify": "cli.js",
+              },
+              "dependencies": {
+                "js-tokens": "^3.0.0 || ^4.0.0",
+              },
+              "integrity": "sha512-lyuxPGr/Wfhrlem2CL/UcnUc1zcqKAImBDzukY7Y5F/yQiNdko6+fRLevlw1HgMySw7f611UIY408EtxRSoK3Q==",
+              "version": "1.4.0",
+            },
+          },
+          "dependencyCompleteness": "complete",
+          "evidence": [
+            "bun.lock",
+          ],
+          "id": "package:"loose-envify"",
+          "locator": "loose-envify",
+          "purl": "pkg:npm/loose-envify@1.4.0",
+        },
+        {
+          "artifacts": [
+            {
+              "attributes": {
+                "npm:integrity": "sha512-6FlzubTLZG3J2a/NVCAleEhjzq5oxgHyaCU9yYXvcLsvoVaHJq/s5xXI6/XXP6tz7R9xAOtHnSO/tXtF3WRTlA==",
+              },
+              "evidence": [
+                "bun.lock",
+              ],
+            },
+          ],
+          "attributes": {
+            "bun:tuple": [
+              "ms@2.1.3",
+              "",
+              {},
+              "sha512-6FlzubTLZG3J2a/NVCAleEhjzq5oxgHyaCU9yYXvcLsvoVaHJq/s5xXI6/XXP6tz7R9xAOtHnSO/tXtF3WRTlA==",
+            ],
+            "npm:metadata": {
+              "integrity": "sha512-6FlzubTLZG3J2a/NVCAleEhjzq5oxgHyaCU9yYXvcLsvoVaHJq/s5xXI6/XXP6tz7R9xAOtHnSO/tXtF3WRTlA==",
+              "version": "2.1.3",
+            },
+          },
+          "dependencyCompleteness": "complete",
+          "evidence": [
+            "bun.lock",
+          ],
+          "id": "package:"ms"",
+          "locator": "ms",
+          "purl": "pkg:npm/ms@2.1.3",
+        },
+        {
+          "dependencyCompleteness": "complete",
+          "evidence": [
+            "package.json",
+          ],
+          "id": "scope:["package.json","dependencies"]",
+          "project": {
+            "definitionFile": "package.json",
+            "purl": "pkg:npm/versionless-workspace",
+          },
+          "purl": "pkg:npm/versionless-workspace",
+        },
+        {
+          "dependencyCompleteness": "complete",
+          "evidence": [
+            "package.json",
+          ],
+          "id": "scope:["package.json","devDependencies"]",
+          "project": {
+            "definitionFile": "package.json",
+            "purl": "pkg:npm/versionless-workspace",
+          },
+          "purl": "pkg:npm/versionless-workspace",
+        },
+        {
+          "dependencyCompleteness": "complete",
+          "evidence": [
+            "package.json",
+          ],
+          "id": "scope:["package.json","optionalDependencies"]",
+          "project": {
+            "definitionFile": "package.json",
+            "purl": "pkg:npm/versionless-workspace",
+          },
+          "purl": "pkg:npm/versionless-workspace",
+        },
+        {
+          "dependencyCompleteness": "complete",
+          "evidence": [
+            "package.json",
+          ],
+          "id": "scope:["package.json","peerDependencies"]",
+          "project": {
+            "definitionFile": "package.json",
+            "purl": "pkg:npm/versionless-workspace",
+          },
+          "purl": "pkg:npm/versionless-workspace",
+        },
+        {
+          "dependencyCompleteness": "complete",
+          "evidence": [
+            "packages/a/package.json",
+          ],
+          "id": "scope:["packages/a/package.json","dependencies"]",
+          "project": {
+            "definitionFile": "packages/a/package.json",
+            "purl": "pkg:npm/%40versionless/a@0.1.0",
+          },
+          "purl": "pkg:npm/%40versionless/a@0.1.0",
+        },
+        {
+          "dependencyCompleteness": "complete",
+          "evidence": [
+            "packages/a/package.json",
+          ],
+          "id": "scope:["packages/a/package.json","devDependencies"]",
+          "project": {
+            "definitionFile": "packages/a/package.json",
+            "purl": "pkg:npm/%40versionless/a@0.1.0",
+          },
+          "purl": "pkg:npm/%40versionless/a@0.1.0",
+        },
+        {
+          "dependencyCompleteness": "complete",
+          "evidence": [
+            "packages/a/package.json",
+          ],
+          "id": "scope:["packages/a/package.json","optionalDependencies"]",
+          "project": {
+            "definitionFile": "packages/a/package.json",
+            "purl": "pkg:npm/%40versionless/a@0.1.0",
+          },
+          "purl": "pkg:npm/%40versionless/a@0.1.0",
+        },
+        {
+          "dependencyCompleteness": "complete",
+          "evidence": [
+            "packages/a/package.json",
+          ],
+          "id": "scope:["packages/a/package.json","peerDependencies"]",
+          "project": {
+            "definitionFile": "packages/a/package.json",
+            "purl": "pkg:npm/%40versionless/a@0.1.0",
+          },
+          "purl": "pkg:npm/%40versionless/a@0.1.0",
+        },
+        {
+          "dependencyCompleteness": "complete",
+          "evidence": [
+            "packages/b/package.json",
+          ],
+          "id": "scope:["packages/b/package.json","dependencies"]",
+          "project": {
+            "definitionFile": "packages/b/package.json",
+            "purl": "pkg:npm/%40versionless/b",
+          },
+          "purl": "pkg:npm/%40versionless/b",
+        },
+        {
+          "dependencyCompleteness": "complete",
+          "evidence": [
+            "packages/b/package.json",
+          ],
+          "id": "scope:["packages/b/package.json","devDependencies"]",
+          "project": {
+            "definitionFile": "packages/b/package.json",
+            "purl": "pkg:npm/%40versionless/b",
+          },
+          "purl": "pkg:npm/%40versionless/b",
+        },
+        {
+          "dependencyCompleteness": "complete",
+          "evidence": [
+            "packages/b/package.json",
+          ],
+          "id": "scope:["packages/b/package.json","optionalDependencies"]",
+          "project": {
+            "definitionFile": "packages/b/package.json",
+            "purl": "pkg:npm/%40versionless/b",
+          },
+          "purl": "pkg:npm/%40versionless/b",
+        },
+        {
+          "dependencyCompleteness": "complete",
+          "evidence": [
+            "packages/b/package.json",
+          ],
+          "id": "scope:["packages/b/package.json","peerDependencies"]",
+          "project": {
+            "definitionFile": "packages/b/package.json",
+            "purl": "pkg:npm/%40versionless/b",
+          },
+          "purl": "pkg:npm/%40versionless/b",
+        },
+        {
+          "attributes": {
+            "bun:tuple": [
+              "@versionless/a@workspace:packages/a",
+            ],
+            "bun:workspace": {
+              "dependencies": {
+                "@versionless/b": "workspace:*",
+                "loose-envify": "^1.4.0",
+              },
+              "name": "@versionless/a",
+              "version": "0.1.0",
+            },
+            "npm:projectMetadata": {
+              "name": "@versionless/a",
+              "version": "0.1.0",
+            },
+          },
+          "dependencyCompleteness": "complete",
+          "evidence": [
+            "packages/a/package.json",
+          ],
+          "id": "workspace-alias:"@versionless/a"",
+          "locator": "@versionless/a",
+          "project": {
+            "definitionFile": "packages/a/package.json",
+            "purl": "pkg:npm/%40versionless/a@0.1.0",
+          },
+          "purl": "pkg:npm/%40versionless/a@0.1.0",
+        },
+        {
+          "attributes": {
+            "bun:tuple": [
+              "@versionless/b@workspace:packages/b",
+            ],
+            "bun:workspace": {
+              "dependencies": {
+                "js-tokens": "^4.0.0",
+              },
+              "name": "@versionless/b",
+            },
+            "npm:projectMetadata": {
+              "name": "@versionless/b",
+            },
+          },
+          "dependencyCompleteness": "complete",
+          "evidence": [
+            "packages/b/package.json",
+          ],
+          "id": "workspace-alias:"@versionless/b"",
+          "locator": "@versionless/b",
+          "project": {
+            "definitionFile": "packages/b/package.json",
+            "purl": "pkg:npm/%40versionless/b",
+          },
+          "purl": "pkg:npm/%40versionless/b",
+        },
+        {
+          "attributes": {
+            "bun:workspace": {
+              "devDependencies": {
+                "ms": "^2.1.3",
+              },
+              "name": "versionless-workspace",
+            },
+            "npm:projectMetadata": {
+              "name": "versionless-workspace",
+            },
+          },
+          "dependencyCompleteness": "complete",
+          "evidence": [
+            "package.json",
+          ],
+          "id": "workspace:""",
+          "locator": "",
+          "project": {
+            "definitionFile": "package.json",
+            "purl": "pkg:npm/versionless-workspace",
+          },
+          "purl": "pkg:npm/versionless-workspace",
+        },
+        {
+          "attributes": {
+            "bun:workspace": {
+              "dependencies": {
+                "@versionless/b": "workspace:*",
+                "loose-envify": "^1.4.0",
+              },
+              "name": "@versionless/a",
+              "version": "0.1.0",
+            },
+            "npm:projectMetadata": {
+              "name": "@versionless/a",
+              "version": "0.1.0",
+            },
+          },
+          "dependencyCompleteness": "complete",
+          "evidence": [
+            "packages/a/package.json",
+          ],
+          "id": "workspace:"packages/a"",
+          "locator": "packages/a",
+          "project": {
+            "definitionFile": "packages/a/package.json",
+            "purl": "pkg:npm/%40versionless/a@0.1.0",
+          },
+          "purl": "pkg:npm/%40versionless/a@0.1.0",
+        },
+        {
+          "attributes": {
+            "bun:workspace": {
+              "dependencies": {
+                "js-tokens": "^4.0.0",
+              },
+              "name": "@versionless/b",
+            },
+            "npm:projectMetadata": {
+              "name": "@versionless/b",
+            },
+          },
+          "dependencyCompleteness": "complete",
+          "evidence": [
+            "packages/b/package.json",
+          ],
+          "id": "workspace:"packages/b"",
+          "locator": "packages/b",
+          "project": {
+            "definitionFile": "packages/b/package.json",
+            "purl": "pkg:npm/%40versionless/b",
+          },
+          "purl": "pkg:npm/%40versionless/b",
+        },
+      ],
+      "rootCompleteness": "complete",
+      "roots": [
+        {
+          "id": "scope:["package.json","dependencies"]",
+          "node": "scope:["package.json","dependencies"]",
+          "project": {
+            "definitionFile": "package.json",
+            "purl": "pkg:npm/versionless-workspace",
+          },
+          "scope": "dependencies",
+        },
+        {
+          "id": "scope:["package.json","devDependencies"]",
+          "node": "scope:["package.json","devDependencies"]",
+          "project": {
+            "definitionFile": "package.json",
+            "purl": "pkg:npm/versionless-workspace",
+          },
+          "scope": "devDependencies",
+        },
+        {
+          "id": "scope:["package.json","optionalDependencies"]",
+          "node": "scope:["package.json","optionalDependencies"]",
+          "project": {
+            "definitionFile": "package.json",
+            "purl": "pkg:npm/versionless-workspace",
+          },
+          "scope": "optionalDependencies",
+        },
+        {
+          "id": "scope:["package.json","peerDependencies"]",
+          "node": "scope:["package.json","peerDependencies"]",
+          "project": {
+            "definitionFile": "package.json",
+            "purl": "pkg:npm/versionless-workspace",
+          },
+          "scope": "peerDependencies",
+        },
+        {
+          "id": "scope:["packages/a/package.json","dependencies"]",
+          "node": "scope:["packages/a/package.json","dependencies"]",
+          "project": {
+            "definitionFile": "packages/a/package.json",
+            "purl": "pkg:npm/%40versionless/a@0.1.0",
+          },
+          "scope": "dependencies",
+        },
+        {
+          "id": "scope:["packages/a/package.json","devDependencies"]",
+          "node": "scope:["packages/a/package.json","devDependencies"]",
+          "project": {
+            "definitionFile": "packages/a/package.json",
+            "purl": "pkg:npm/%40versionless/a@0.1.0",
+          },
+          "scope": "devDependencies",
+        },
+        {
+          "id": "scope:["packages/a/package.json","optionalDependencies"]",
+          "node": "scope:["packages/a/package.json","optionalDependencies"]",
+          "project": {
+            "definitionFile": "packages/a/package.json",
+            "purl": "pkg:npm/%40versionless/a@0.1.0",
+          },
+          "scope": "optionalDependencies",
+        },
+        {
+          "id": "scope:["packages/a/package.json","peerDependencies"]",
+          "node": "scope:["packages/a/package.json","peerDependencies"]",
+          "project": {
+            "definitionFile": "packages/a/package.json",
+            "purl": "pkg:npm/%40versionless/a@0.1.0",
+          },
+          "scope": "peerDependencies",
+        },
+        {
+          "id": "scope:["packages/b/package.json","dependencies"]",
+          "node": "scope:["packages/b/package.json","dependencies"]",
+          "project": {
+            "definitionFile": "packages/b/package.json",
+            "purl": "pkg:npm/%40versionless/b",
+          },
+          "scope": "dependencies",
+        },
+        {
+          "id": "scope:["packages/b/package.json","devDependencies"]",
+          "node": "scope:["packages/b/package.json","devDependencies"]",
+          "project": {
+            "definitionFile": "packages/b/package.json",
+            "purl": "pkg:npm/%40versionless/b",
+          },
+          "scope": "devDependencies",
+        },
+        {
+          "id": "scope:["packages/b/package.json","optionalDependencies"]",
+          "node": "scope:["packages/b/package.json","optionalDependencies"]",
+          "project": {
+            "definitionFile": "packages/b/package.json",
+            "purl": "pkg:npm/%40versionless/b",
+          },
+          "scope": "optionalDependencies",
+        },
+        {
+          "id": "scope:["packages/b/package.json","peerDependencies"]",
+          "node": "scope:["packages/b/package.json","peerDependencies"]",
+          "project": {
+            "definitionFile": "packages/b/package.json",
+            "purl": "pkg:npm/%40versionless/b",
+          },
+          "scope": "peerDependencies",
+        },
+      ],
+      "source": {
+        "extractor": "bunlock",
+        "files": [
+          "bun.lock",
+          "package.json",
+          "packages/a/package.json",
+          "packages/b/package.json",
+        ],
+      },
+    },
+    {
+      "attributes": {},
+      "edges": [
+        {
+          "evidence": [
+            "package.json",
+          ],
+          "from": "scope:["package.json","devDependencies"]",
+          "kind": "devDependencies",
+          "optional": false,
+          "relation": "depends-on",
+          "requested": {
+            "id": "["scope:[\\"package.json\\",\\"devDependencies\\"]","devDependencies","ms"]",
+            "name": "ms",
+            "specifier": "^2.1.3",
+          },
+          "selection": "selected",
+          "status": "declared",
+        },
+        {
+          "evidence": [
+            "packages/a/package.json",
+          ],
+          "from": "scope:["packages/a/package.json","dependencies"]",
+          "kind": "dependencies",
+          "optional": false,
+          "relation": "depends-on",
+          "requested": {
+            "id": "["scope:[\\"packages/a/package.json\\",\\"dependencies\\"]","dependencies","@versionless/b"]",
+            "name": "@versionless/b",
+            "specifier": "workspace:*",
+          },
+          "selection": "selected",
+          "status": "declared",
+        },
+        {
+          "evidence": [
+            "packages/a/package.json",
+          ],
+          "from": "scope:["packages/a/package.json","dependencies"]",
+          "kind": "dependencies",
+          "optional": false,
+          "relation": "depends-on",
+          "requested": {
+            "id": "["scope:[\\"packages/a/package.json\\",\\"dependencies\\"]","dependencies","loose-envify"]",
+            "name": "loose-envify",
+            "specifier": "^1.4.0",
+          },
+          "selection": "selected",
+          "status": "declared",
+        },
+        {
+          "evidence": [
+            "packages/b/package.json",
+          ],
+          "from": "scope:["packages/b/package.json","dependencies"]",
+          "kind": "dependencies",
+          "optional": false,
+          "relation": "depends-on",
+          "requested": {
+            "id": "["scope:[\\"packages/b/package.json\\",\\"dependencies\\"]","dependencies","js-tokens"]",
+            "name": "js-tokens",
+            "specifier": "^4.0.0",
+          },
+          "selection": "selected",
+          "status": "declared",
+        },
+      ],
+      "id": "["bunlock","bun.lock","packagejson:8a07ab18e17a5375da36d23af7039233d79398b3513e38d28a67593b7af7dbcd"]",
+      "interpretation": "declared",
+      "nodes": [
+        {
+          "dependencyCompleteness": "complete",
+          "evidence": [
+            "package.json",
+          ],
+          "id": "scope:["package.json","dependencies"]",
+          "project": {
+            "definitionFile": "package.json",
+            "purl": "pkg:npm/versionless-workspace",
+          },
+          "purl": "pkg:npm/versionless-workspace",
+        },
+        {
+          "dependencyCompleteness": "complete",
+          "evidence": [
+            "package.json",
+          ],
+          "id": "scope:["package.json","devDependencies"]",
+          "project": {
+            "definitionFile": "package.json",
+            "purl": "pkg:npm/versionless-workspace",
+          },
+          "purl": "pkg:npm/versionless-workspace",
+        },
+        {
+          "dependencyCompleteness": "complete",
+          "evidence": [
+            "package.json",
+          ],
+          "id": "scope:["package.json","optionalDependencies"]",
+          "project": {
+            "definitionFile": "package.json",
+            "purl": "pkg:npm/versionless-workspace",
+          },
+          "purl": "pkg:npm/versionless-workspace",
+        },
+        {
+          "dependencyCompleteness": "complete",
+          "evidence": [
+            "package.json",
+          ],
+          "id": "scope:["package.json","peerDependencies"]",
+          "project": {
+            "definitionFile": "package.json",
+            "purl": "pkg:npm/versionless-workspace",
+          },
+          "purl": "pkg:npm/versionless-workspace",
+        },
+        {
+          "dependencyCompleteness": "complete",
+          "evidence": [
+            "packages/a/package.json",
+          ],
+          "id": "scope:["packages/a/package.json","dependencies"]",
+          "project": {
+            "definitionFile": "packages/a/package.json",
+            "purl": "pkg:npm/%40versionless/a@0.1.0",
+          },
+          "purl": "pkg:npm/%40versionless/a@0.1.0",
+        },
+        {
+          "dependencyCompleteness": "complete",
+          "evidence": [
+            "packages/a/package.json",
+          ],
+          "id": "scope:["packages/a/package.json","devDependencies"]",
+          "project": {
+            "definitionFile": "packages/a/package.json",
+            "purl": "pkg:npm/%40versionless/a@0.1.0",
+          },
+          "purl": "pkg:npm/%40versionless/a@0.1.0",
+        },
+        {
+          "dependencyCompleteness": "complete",
+          "evidence": [
+            "packages/a/package.json",
+          ],
+          "id": "scope:["packages/a/package.json","optionalDependencies"]",
+          "project": {
+            "definitionFile": "packages/a/package.json",
+            "purl": "pkg:npm/%40versionless/a@0.1.0",
+          },
+          "purl": "pkg:npm/%40versionless/a@0.1.0",
+        },
+        {
+          "dependencyCompleteness": "complete",
+          "evidence": [
+            "packages/a/package.json",
+          ],
+          "id": "scope:["packages/a/package.json","peerDependencies"]",
+          "project": {
+            "definitionFile": "packages/a/package.json",
+            "purl": "pkg:npm/%40versionless/a@0.1.0",
+          },
+          "purl": "pkg:npm/%40versionless/a@0.1.0",
+        },
+        {
+          "dependencyCompleteness": "complete",
+          "evidence": [
+            "packages/b/package.json",
+          ],
+          "id": "scope:["packages/b/package.json","dependencies"]",
+          "project": {
+            "definitionFile": "packages/b/package.json",
+            "purl": "pkg:npm/%40versionless/b",
+          },
+          "purl": "pkg:npm/%40versionless/b",
+        },
+        {
+          "dependencyCompleteness": "complete",
+          "evidence": [
+            "packages/b/package.json",
+          ],
+          "id": "scope:["packages/b/package.json","devDependencies"]",
+          "project": {
+            "definitionFile": "packages/b/package.json",
+            "purl": "pkg:npm/%40versionless/b",
+          },
+          "purl": "pkg:npm/%40versionless/b",
+        },
+        {
+          "dependencyCompleteness": "complete",
+          "evidence": [
+            "packages/b/package.json",
+          ],
+          "id": "scope:["packages/b/package.json","optionalDependencies"]",
+          "project": {
+            "definitionFile": "packages/b/package.json",
+            "purl": "pkg:npm/%40versionless/b",
+          },
+          "purl": "pkg:npm/%40versionless/b",
+        },
+        {
+          "dependencyCompleteness": "complete",
+          "evidence": [
+            "packages/b/package.json",
+          ],
+          "id": "scope:["packages/b/package.json","peerDependencies"]",
+          "project": {
+            "definitionFile": "packages/b/package.json",
+            "purl": "pkg:npm/%40versionless/b",
+          },
+          "purl": "pkg:npm/%40versionless/b",
+        },
+        {
+          "attributes": {
+            "npm:projectMetadata": {
+              "name": "versionless-workspace",
+              "private": true,
+            },
+          },
+          "dependencyCompleteness": "unknown",
+          "evidence": [
+            "package.json",
+          ],
+          "id": "workspace:""",
+          "locator": "",
+          "project": {
+            "definitionFile": "package.json",
+            "purl": "pkg:npm/versionless-workspace",
+          },
+          "purl": "pkg:npm/versionless-workspace",
+        },
+        {
+          "attributes": {
+            "npm:projectMetadata": {
+              "name": "@versionless/a",
+              "version": "0.1.0",
+            },
+          },
+          "dependencyCompleteness": "unknown",
+          "evidence": [
+            "packages/a/package.json",
+          ],
+          "id": "workspace:"packages/a"",
+          "locator": "packages/a",
+          "project": {
+            "definitionFile": "packages/a/package.json",
+            "purl": "pkg:npm/%40versionless/a@0.1.0",
+          },
+          "purl": "pkg:npm/%40versionless/a@0.1.0",
+        },
+        {
+          "attributes": {
+            "npm:projectMetadata": {
+              "name": "@versionless/b",
+              "private": true,
+            },
+          },
+          "dependencyCompleteness": "unknown",
+          "evidence": [
+            "packages/b/package.json",
+          ],
+          "id": "workspace:"packages/b"",
+          "locator": "packages/b",
+          "project": {
+            "definitionFile": "packages/b/package.json",
+            "purl": "pkg:npm/%40versionless/b",
+          },
+          "purl": "pkg:npm/%40versionless/b",
+        },
+      ],
+      "rootCompleteness": "complete",
+      "roots": [
+        {
+          "id": "scope:["package.json","dependencies"]",
+          "node": "scope:["package.json","dependencies"]",
+          "project": {
+            "definitionFile": "package.json",
+            "purl": "pkg:npm/versionless-workspace",
+          },
+          "scope": "dependencies",
+        },
+        {
+          "id": "scope:["package.json","devDependencies"]",
+          "node": "scope:["package.json","devDependencies"]",
+          "project": {
+            "definitionFile": "package.json",
+            "purl": "pkg:npm/versionless-workspace",
+          },
+          "scope": "devDependencies",
+        },
+        {
+          "id": "scope:["package.json","optionalDependencies"]",
+          "node": "scope:["package.json","optionalDependencies"]",
+          "project": {
+            "definitionFile": "package.json",
+            "purl": "pkg:npm/versionless-workspace",
+          },
+          "scope": "optionalDependencies",
+        },
+        {
+          "id": "scope:["package.json","peerDependencies"]",
+          "node": "scope:["package.json","peerDependencies"]",
+          "project": {
+            "definitionFile": "package.json",
+            "purl": "pkg:npm/versionless-workspace",
+          },
+          "scope": "peerDependencies",
+        },
+        {
+          "id": "scope:["packages/a/package.json","dependencies"]",
+          "node": "scope:["packages/a/package.json","dependencies"]",
+          "project": {
+            "definitionFile": "packages/a/package.json",
+            "purl": "pkg:npm/%40versionless/a@0.1.0",
+          },
+          "scope": "dependencies",
+        },
+        {
+          "id": "scope:["packages/a/package.json","devDependencies"]",
+          "node": "scope:["packages/a/package.json","devDependencies"]",
+          "project": {
+            "definitionFile": "packages/a/package.json",
+            "purl": "pkg:npm/%40versionless/a@0.1.0",
+          },
+          "scope": "devDependencies",
+        },
+        {
+          "id": "scope:["packages/a/package.json","optionalDependencies"]",
+          "node": "scope:["packages/a/package.json","optionalDependencies"]",
+          "project": {
+            "definitionFile": "packages/a/package.json",
+            "purl": "pkg:npm/%40versionless/a@0.1.0",
+          },
+          "scope": "optionalDependencies",
+        },
+        {
+          "id": "scope:["packages/a/package.json","peerDependencies"]",
+          "node": "scope:["packages/a/package.json","peerDependencies"]",
+          "project": {
+            "definitionFile": "packages/a/package.json",
+            "purl": "pkg:npm/%40versionless/a@0.1.0",
+          },
+          "scope": "peerDependencies",
+        },
+        {
+          "id": "scope:["packages/b/package.json","dependencies"]",
+          "node": "scope:["packages/b/package.json","dependencies"]",
+          "project": {
+            "definitionFile": "packages/b/package.json",
+            "purl": "pkg:npm/%40versionless/b",
+          },
+          "scope": "dependencies",
+        },
+        {
+          "id": "scope:["packages/b/package.json","devDependencies"]",
+          "node": "scope:["packages/b/package.json","devDependencies"]",
+          "project": {
+            "definitionFile": "packages/b/package.json",
+            "purl": "pkg:npm/%40versionless/b",
+          },
+          "scope": "devDependencies",
+        },
+        {
+          "id": "scope:["packages/b/package.json","optionalDependencies"]",
+          "node": "scope:["packages/b/package.json","optionalDependencies"]",
+          "project": {
+            "definitionFile": "packages/b/package.json",
+            "purl": "pkg:npm/%40versionless/b",
+          },
+          "scope": "optionalDependencies",
+        },
+        {
+          "id": "scope:["packages/b/package.json","peerDependencies"]",
+          "node": "scope:["packages/b/package.json","peerDependencies"]",
+          "project": {
+            "definitionFile": "packages/b/package.json",
+            "purl": "pkg:npm/%40versionless/b",
+          },
+          "scope": "peerDependencies",
+        },
+      ],
+      "source": {
+        "extractor": "packagejson",
+        "files": [
+          "package.json",
+          "packages/a/package.json",
+          "packages/b/package.json",
+        ],
+      },
+    },
+  ],
+  "issues": [],
+  "packages": [
+    {
+      "artifacts": [
+        {
+          "attributes": {
+            "npm:integrity": "sha512-RdJUflcE3cUzKiMqQgsCu06FPu9UdIJO0beYbPhHN4k6apgJtifcoCtT9bcxOpYBtpD2kCM6Sbzg4CausW/PKQ==",
+          },
+          "evidence": [
+            "bun.lock",
+          ],
+        },
+      ],
+      "evidence": [
+        "bun.lock",
+      ],
+      "purl": "pkg:npm/js-tokens@4.0.0",
+    },
+    {
+      "artifacts": [
+        {
+          "attributes": {
+            "npm:integrity": "sha512-lyuxPGr/Wfhrlem2CL/UcnUc1zcqKAImBDzukY7Y5F/yQiNdko6+fRLevlw1HgMySw7f611UIY408EtxRSoK3Q==",
+          },
+          "evidence": [
+            "bun.lock",
+          ],
+        },
+      ],
+      "evidence": [
+        "bun.lock",
+      ],
+      "purl": "pkg:npm/loose-envify@1.4.0",
+    },
+    {
+      "artifacts": [
+        {
+          "attributes": {
+            "npm:integrity": "sha512-6FlzubTLZG3J2a/NVCAleEhjzq5oxgHyaCU9yYXvcLsvoVaHJq/s5xXI6/XXP6tz7R9xAOtHnSO/tXtF3WRTlA==",
+          },
+          "evidence": [
+            "bun.lock",
+          ],
+        },
+      ],
+      "evidence": [
+        "bun.lock",
+      ],
+      "purl": "pkg:npm/ms@2.1.3",
+    },
+  ],
+  "subprojects": [
+    {
+      "definitionFile": "packages/a/package.json",
+      "evidence": [
+        "packages/a/package.json",
+      ],
+      "identityObservations": [
+        {
+          "source": {
+            "extractor": "bunlock",
+            "files": [
+              "packages/a/package.json",
+            ],
+            "key": ""packages/a"",
+          },
+          "synthesizedPurl": false,
+        },
+        {
+          "source": {
+            "extractor": "packagejson",
+            "files": [
+              "packages/a/package.json",
+            ],
+            "key": ""packages/a"",
+          },
+          "synthesizedPurl": false,
+        },
+      ],
+      "purl": "pkg:npm/%40versionless/a@0.1.0",
+    },
+    {
+      "definitionFile": "packages/b/package.json",
+      "evidence": [
+        "packages/b/package.json",
+      ],
+      "identityObservations": [
+        {
+          "source": {
+            "extractor": "bunlock",
+            "files": [
+              "packages/b/package.json",
+            ],
+            "key": ""packages/b"",
+          },
+          "synthesizedPurl": false,
+        },
+        {
+          "source": {
+            "extractor": "packagejson",
+            "files": [
+              "packages/b/package.json",
+            ],
+            "key": ""packages/b"",
+          },
+          "synthesizedPurl": false,
+        },
+      ],
+      "purl": "pkg:npm/%40versionless/b",
+    },
+    {
+      "definitionFile": "package.json",
+      "evidence": [
+        "package.json",
+      ],
+      "identityObservations": [
+        {
+          "source": {
+            "extractor": "bunlock",
+            "files": [
+              "package.json",
+            ],
+            "key": """",
+          },
+          "synthesizedPurl": false,
+        },
+        {
+          "source": {
+            "extractor": "packagejson",
+            "files": [
+              "package.json",
+            ],
+            "key": """",
+          },
+          "synthesizedPurl": false,
+        },
+      ],
+      "purl": "pkg:npm/versionless-workspace",
+    },
+  ],
+}
+`;
+
 exports[`workspace 1`] = `
 {
   "codebase": "test:fixture",

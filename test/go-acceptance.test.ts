@@ -229,7 +229,10 @@ test("Bat: native Cargo records and syntax-fixture requirements", () => {
   const value = deserializeResult(
     readFileSync(join(import.meta.dirname, "__snapshots__", `${id}.json`), "utf8"),
   );
-  const native = parseToml(readFileSync(join(root, "Cargo.lock"), "utf8")) as Native;
+  // Results are JSON: compare TOML tables in their portable JSON form.
+  const native = JSON.parse(
+    JSON.stringify(parseToml(readFileSync(join(root, "Cargo.lock"), "utf8"))),
+  ) as Native;
   const graph = value.graphs.find((g) => g.source.extractor === "cargolock")!;
   expect(graph).toMatchObject({ rootCompleteness: "unknown", roots: [], interpretation: "locked" });
   expect(graph.attributes?.["cargo:document"]).toEqual(native);

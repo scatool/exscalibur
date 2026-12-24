@@ -11,9 +11,10 @@ Baselines are stored at full detail in the lossless compact encoding of the
 one record per line. Read them with `deserializeResult`; the accepted hash covers
 the stored bytes.
 
-The inventory contains **87 cases: 87 accepted and 0 pending source review**. Reviewed cases carry an accepted format 2 hash
+The inventory contains **94 cases: 94 accepted and 0 pending source review**. Reviewed cases carry an accepted format 2 hash
 and source evidence; all other cases remain explicitly pending. The original inventory
 contained 87 legacy baselines, of which eleven contained historical issues;
+seven cases were added later with the pylock.toml extractor (see below);
 those issues must be investigated rather than copied into new expected output.
 A local directory or nonempty extraction result does not establish source provenance.
 A `receipt-recorded` checkpoint means the pinned archive was acquired; it does not
@@ -23,12 +24,13 @@ review evidence recorded independently of that checkpoint.
 
 ## Requirements and evidence
 
-Every harness run uses Node 22, pnpm 10.24.0 and the pinned Vite+ workspace tools.
+Every harness run uses the Node version of `.node-version`, pnpm 12.23.0 and the pinned
+Vite+ workspace tools.
 Parsing npm, pnpm, Yarn, Bun, Cargo locks and Python metadata does not by itself
 require those package managers to execute. Yarn lockfile paths alone cannot identify
-Classic versus Berry. The current integration harness includes 16 existing
+Classic versus Berry. The current integration harness includes 17 existing
 extractors; Maven, UV, Deno, Dockerfile, GitHub Actions, ORT and the SBOM importers
-have separate package tests and are not silently added to this 87-case inventory.
+have separate package tests and are not silently added to this 94-case inventory.
 
 The only explicitly configured JVM switch is Java 11 for `evorto/wahlzeit`.
 `rustdesk/rustdesk` configures Gradle ignore patterns, which is not evidence that
@@ -88,7 +90,13 @@ vcpkg metadata. Each case's review document states the inspected inputs, exclude
 or unavailable scope, preserved issues and executed assertions. Acceptance does
 not imply successful installation or complete effective runtime resolution.
 
-All 87 cases have reviewed format 2 baselines. Wahlzeit uses its pinned Gradle 6.6.1
+All 94 cases have reviewed format 2 baselines. Seven of them (`pypa/virtualenv`,
+`errbotio/errbot`, `janluke/cloup`, `vroonhof/opensteuerauszug`, `fluiddyn/fluidsim`,
+`python/cpython` and `google-parfait/jax_privacy`) and the pylock.toml observations
+added to `pdm-project/pdm` and `pypa/pipenv` were generated and accepted by an automated
+agent session while merging the pylock.toml extractor from `main`. Their native inputs
+are compared with the baselines in `python-acceptance.test.ts`, but no maintainer has
+read those baselines by hand; each review document says so. Wahlzeit uses its pinned Gradle 6.6.1
 wrapper and Java 11; exact repeated native records are collapsed without merging
 conflicting facts. See `acceptance/wahlzeit-gradle.md` and
 `gradle-acceptance.test.ts`. Drogon's native Conan 2.28.1 review is documented in
@@ -101,7 +109,7 @@ JavaScript manifest/lock fixtures, Python requirements/pyproject/Pipfile/Poetry/
 fixtures, Cargo locks, and the captured Cargo metadata inputs under
 `packages/analyzer-plugin-rust/src/metadata/__fixtures__/cargo-1.90.0`.
 Synthetic native-response tests exercise Go/Maven/Gradle/Conan/vcpkg model cases.
-These are useful supporting checks but do not replace any of the 87 pinned
+These are useful supporting checks but do not replace any of the 94 pinned
 repository baselines or establish end-to-end resolver acceptance.
 
 ## Executable acceptance gate

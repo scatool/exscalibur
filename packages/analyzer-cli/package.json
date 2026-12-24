@@ -1,6 +1,6 @@
 {
   "name": "@scatool/analyzer-cli",
-  "version": "0.1.0-alpha.2",
+  "version": "0.1.0-alpha.3",
   "homepage": "https://github.com/scatool/exscalibur",
   "bugs": {
     "url": "https://github.com/scatool/exscalibur/issues"
@@ -50,7 +50,7 @@
     "@scatool/analyzer-plugin-rust": "workspace:*",
     "@scatool/analyzer-plugin-spdx": "workspace:*",
     "@scatool/analyzer-plugin-uv": "workspace:*",
-    "commander": "^15.0.0",
+    "commander": "^15.1.0",
     "zod": "catalog:"
   },
   "devDependencies": {
@@ -58,6 +58,6 @@
     "vite-plus": "catalog:"
   },
   "engines": {
-    "node": ">=22"
+    "node": ">=24"
   }
 }

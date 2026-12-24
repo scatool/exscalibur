@@ -1,5 +1,4 @@
 import { dirname, join, normalize } from "node:path/posix";
-import { parse as parseYaml } from "yaml";
 import {
   filesExtractor,
   mergeResults,
@@ -10,6 +9,7 @@ import { NPM_DEPENDENCY_SCOPES } from "../npm-utils.ts";
 import { NpmGraph, json, type NpmProject, type NpmRecord } from "../npm-graph.ts";
 import { addCurrentManifestObservation, loadNpmManifest, table } from "../npm-manifest.ts";
 import { optionSchema, type JavaScriptOptions } from "../options.ts";
+import { parsePnpmLockfile } from "./lockfile.ts";
 import { PnpmSnapshotIndex, readPnpmRecord, readPnpmDependencyReference } from "./snapshots.ts";
 
 type PnpmProjects = Map<string, { project: NpmProject; importer: NpmRecord }>;
@@ -23,7 +23,9 @@ export const extractor = filesExtractor<JavaScriptOptions>({
     await scanAndMarkFiles(this, codebase, "**/pnpm-lock.yaml", options.ignore);
   },
   extractFile: async (file, _options, context) => {
-    const document = readPnpmRecord(parseYaml(await readTextFile(file)));
+    // Recent pnpm versions put an "env" document, which locks the package manager itself,
+    // before the lockfile of the project. Only the latter describes project dependencies.
+    const document = readPnpmRecord(parsePnpmLockfile(await readTextFile(file)).lockfile);
     const version =
       typeof document.lockfileVersion === "number"
         ? document.lockfileVersion

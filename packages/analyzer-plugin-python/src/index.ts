@@ -2,6 +2,7 @@ export {
   pipfileLockExtractor,
   poetryLockExtractor,
   pdmLockExtractor,
+  pyLockExtractor,
   pyprojectTomlExtractor,
   requirementsTxtExtractor,
 } from "./extraction.ts";

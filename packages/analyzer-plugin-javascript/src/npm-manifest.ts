@@ -1,4 +1,5 @@
-import { readFile } from "node:fs/promises";
+import { readFile, realpath } from "node:fs/promises";
+import { isAbsolute, relative, resolve, sep } from "node:path";
 import { NpmGraph, json, type NpmRecord } from "./npm-graph.ts";
 import { NPM_DEPENDENCY_SCOPES } from "./npm-utils.ts";
 
@@ -124,12 +125,38 @@ export function dependencyScopes(record: NpmRecord): NpmDeclaration[] {
   );
 }
 
+export function isWithinDirectory(root: string, path: string): boolean {
+  const pathWithinRoot = relative(root, path);
+  return (
+    !isAbsolute(pathWithinRoot) && pathWithinRoot !== ".." && !pathWithinRoot.startsWith(`..${sep}`)
+  );
+}
+
+/**
+ * Manifest locations come from lockfiles, which are untrusted input: a manifest is only read
+ * when it is inside the scanned codebase, both lexically and after resolving symlinks.
+ */
 export async function loadNpmManifest(
   file: string,
   fallback: NpmRecord,
   builder: NpmGraph,
 ): Promise<{ manifest: NpmRecord; available: boolean }> {
   try {
+    const codebase = builder.context.codebasePath;
+    if (
+      !isWithinDirectory(resolve(codebase), resolve(file)) ||
+      !isWithinDirectory(await realpath(codebase), await realpath(file))
+    ) {
+      builder.result.issues.push({
+        code: "npm.manifest_outside_codebase",
+        severity: "WARNING",
+        file: builder.context.relativeFile,
+        message:
+          "A local manifest path leaves the scanned codebase; only recorded lock metadata is used",
+      });
+      return { manifest: fallback, available: false };
+    }
+
     const value: unknown = JSON.parse((await readFile(file, "utf8")).replace(/^\uFEFF/, ""));
     if (value === null || typeof value !== "object" || Array.isArray(value)) {
       throw new Error("Expected a package manifest object");

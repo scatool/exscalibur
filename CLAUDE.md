@@ -33,7 +33,7 @@ Integration tests in `test/` run all extractors against real open-source reposit
 
 **Setup:**
 
-1. Download repositories: `vp exec tsx test/scripts/download-repositories.ts`
+1. Download repositories: `vpx test/scripts/download-repositories.ts`
 2. Copy `test/system.example.json` to `test/system.json` and set Java/Maven paths for your system.
 
 **Run:** `vp test run ./test/integration.test.ts`
@@ -57,7 +57,7 @@ source directories without matching provenance receipts are preserved and reject
 
 The project uses `mise` to manage tool versions (see `mise.toml`):
 
-- **pnpm** 10.24.0
+- **pnpm** 12.23.0
 - **Java** temurin-21 — required for Gradle plugin tests (Gradle 8.5 doesn't support newer JDKs)
 - **Maven** 3 — required for Maven plugin tests
 
@@ -113,7 +113,7 @@ Legacy PURL-union map helpers, relationships and subproject scopes are removed.
 | Package                          | Extractors                                                                                                                                                  |
 | -------------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------- |
 | `analyzer-plugin-javascript`     | `bunlockExtractor`, `denoLockExtractor`, `packageJsonExtractor`, `packageLockJsonExtractor`, `pnpmLockExtractor`, `yarnBerryExtractor`, `yarnLockExtractor` |
-| `analyzer-plugin-python`         | `pipfileLockExtractor`, `poetryLockExtractor`, `pdmLockExtractor`, `requirementsTxtExtractor`                                                               |
+| `analyzer-plugin-python`         | `pipfileLockExtractor`, `poetryLockExtractor`, `pdmLockExtractor`, `pyLockExtractor`, `pyprojectTomlExtractor`, `requirementsTxtExtractor`                  |
 | `analyzer-plugin-uv`             | UV lockfile extractor                                                                                                                                       |
 | `analyzer-plugin-go`             | `gomodExtractor`                                                                                                                                            |
 | `analyzer-plugin-rust`           | `cargoLockExtractor`                                                                                                                                        |

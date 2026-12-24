@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
   "configurationSource": "test/repositories.json",
-  "configurationSha256": "08934070d877afb8c6d5a4a191653c22f64bb385877d91464800ed67951d0ba2",
+  "configurationSha256": "0e09d1a73d26b82e36edf00c44d9526bde13671d22c7b888f9ea7b6a907f1b39",
   "statusPolicy": {
     "pending-source-review": "No accepted format 2 baseline. Historical output is inventory evidence only.",
     "accepted": "Requires inspected pinned native inputs, tool provenance where executed, source-backed semantic assertions, reviewed format 2 baseline hash and recorded passing checks in reviewEvidence."
@@ -10,17 +10,17 @@
   "commonToolRequirements": [
     {
       "tool": "node",
-      "version": "22",
+      "version": "26",
       "source": ".node-version"
     },
     {
       "tool": "pnpm",
-      "version": "10.24.0",
+      "version": "12.23.0",
       "source": "mise.toml"
     },
     {
       "tool": "vite-plus",
-      "version": "1.3.0",
+      "version": "1.8.0",
       "source": "pnpm-workspace.yaml"
     }
   ],
@@ -37,22 +37,23 @@
     "pipfilelock",
     "poetrylock",
     "pdmlock",
+    "pylock",
     "pyprojecttoml",
     "requirementstxt",
     "conanfile",
     "vcpkg"
   ],
   "summary": {
-    "cases": 87,
-    "accepted": 87,
+    "cases": 94,
+    "accepted": 94,
     "pendingSourceReview": 0,
     "legacyReferenceBaselines": 0,
     "inputCheckpoints": {
-      "source-reviewed": 87
+      "source-reviewed": 94
     },
     "casesWithHistoricalNativeToolEvidence": 8,
-    "casesWithoutHistoricalNativeToolEvidence": 79,
-    "casesWithHistoricalIssues": 11
+    "casesWithoutHistoricalNativeToolEvidence": 86,
+    "casesWithHistoricalIssues": 15
   },
   "cases": [
     {
@@ -9903,7 +9904,8 @@
           "requirementstxt.include_not_followed",
           "requirementstxt.unresolved_dependencies"
         ],
-        "acceptedSha256": "e6c0b2d73aa237f9b55a72bedfe4f49dc2760f2929631e761986766262a719aa"
+        "acceptedSha256": "e34b1be180c69359fbe606ffa4b06722198a38e22538160d1bb8a83a1f818709",
+        "previousAcceptedSha256": "e6c0b2d73aa237f9b55a72bedfe4f49dc2760f2929631e761986766262a719aa"
       },
       "inputCheckpoint": {
         "path": "test/repositories/pdm-project+pdm",
@@ -10071,6 +10073,10 @@
             {
               "path": "tests/fixtures/requirements.txt",
               "sha256": "111422e5dcb7d9b30cc997d9db3fd95a52a507f3f2fe66ef9eeff554eae8d276"
+            },
+            {
+              "path": "tests/fixtures/projects/demo/pylock.toml",
+              "sha256": "4687464c9d07065b8d937889545b24901a55a8e15a98d29873111c9bc356c8e8"
             }
           ]
         },
@@ -10097,11 +10103,12 @@
           "Every native declaration, lock record and group membership is compared with source in test/python-acceptance.test.ts.",
           "Range candidates and source requests retain binding uncertainty; absent dependency metadata retains unknown coverage and explicit warnings.",
           "Exact expected issue codes/files and conservative query completeness are asserted; no resolver execution or installed closure is inferred.",
-          "Legacy URL requirement at tests/fixtures/requirements.txt retains the native egg name pep508-package; offline pip 26.2.1 independently confirms it. Only this requested.name, its content-derived graph identity and edge set ordering changed; catalog, project, issue and remaining graph facts are unchanged."
+          "Legacy URL requirement at tests/fixtures/requirements.txt retains the native egg name pep508-package; offline pip 26.2.1 independently confirms it. Only this requested.name, its content-derived graph identity and edge set ordering changed; catalog, project, issue and remaining graph facts are unchanged.",
+          "pylock.toml inputs added by the merged extractor are additional independent observations, compared with source in test/python-acceptance.test.ts; they were accepted by an automated agent session, and every previously accepted graph is unchanged."
         ],
         "review": {
           "path": "test/acceptance/pdm-project-pdm.md",
-          "sha256": "fa6d52b5a13c78ab7de9cb9d485b73f354bcc8041e120b63d7de063d07f66a77"
+          "sha256": "bb6265d6364557d2c76b9ac0d8da25167d80991eac30776875dba53eb944d4a7"
         }
       }
     },
@@ -10124,7 +10131,8 @@
           "requirementstxt.unresolved_dependencies",
           "requirementstxt.unsupported_editable_dependency_declaration"
         ],
-        "acceptedSha256": "b177bf061202a615ae28129dd71fbe5f9883a00cc92fef3d53be167626dc8ca5"
+        "acceptedSha256": "14e298a82ab320a96afc8ceda74b706ceb15bd7f246bbfbd0b7e346162a6f05d",
+        "previousAcceptedSha256": "b177bf061202a615ae28129dd71fbe5f9883a00cc92fef3d53be167626dc8ca5"
       },
       "inputCheckpoint": {
         "path": "test/repositories/pypa+pipenv",
@@ -10190,6 +10198,14 @@
             {
               "path": ".gitmodules",
               "sha256": "14026a1375baf6b528839e29c1ea2a6e01fe05cc37c90a52c89c0af14dd96679"
+            },
+            {
+              "path": "examples/pylock.toml",
+              "sha256": "95a5162281bf5340019c9c6a14017608877b1deacabca3c7e3518b10149e413b"
+            },
+            {
+              "path": "pylock.toml",
+              "sha256": "36ae612b22690c54d5dfb5ecfa0194937c83ed54091b46a0377d37ef4af5e25d"
             }
           ]
         },
@@ -10216,11 +10232,12 @@
           "Every native declaration, lock record and group membership is compared with source in test/python-acceptance.test.ts.",
           "Range candidates and source requests retain binding uncertainty; absent dependency metadata retains unknown coverage and explicit warnings.",
           "Exact expected issue codes/files and conservative query completeness are asserted; no resolver execution or installed closure is inferred.",
-          "Acceptance covers only the superproject archive: 856 source blobs and eight recorded gitlinks; submodule contents are unavailable and not claimed as analyzed. All eight gitlink SHAs are preserved in the hashed review document; .gitmodules is a hashed input."
+          "Acceptance covers only the superproject archive: 856 source blobs and eight recorded gitlinks; submodule contents are unavailable and not claimed as analyzed. All eight gitlink SHAs are preserved in the hashed review document; .gitmodules is a hashed input.",
+          "pylock.toml inputs added by the merged extractor are additional independent observations, compared with source in test/python-acceptance.test.ts; they were accepted by an automated agent session, and every previously accepted graph is unchanged."
         ],
         "review": {
           "path": "test/acceptance/pypa-pipenv.md",
-          "sha256": "c80855145e0ea03e470d6833fabe78c59e3b83c0ea8b015d6ba3e80c04b39b4c"
+          "sha256": "45e6cfc8ecd0d59f0f7af3d90add2c1de1e43f1ce5e1b5fe06277445b08c6543"
         }
       }
     },
@@ -10821,6 +10838,716 @@
         "review": {
           "path": "test/acceptance/drogon-conan.md",
           "sha256": "8135f1dce79af1b5851ad31aee4a73b43fa065d55d528445b43cd2e4db0b5a14"
+        }
+      }
+    },
+    {
+      "id": "pypa+virtualenv",
+      "repository": "pypa/virtualenv",
+      "commit": "a7a62938ab91b7afa5b6d26652c920a70e8ca25b",
+      "status": "accepted",
+      "configuration": {
+        "requiredTools": [],
+        "extractorOptions": {}
+      },
+      "baseline": {
+        "path": "test/__snapshots__/pypa+virtualenv.json",
+        "status": "reviewed-format-2",
+        "sha256": "893ecb344c0b6dc5dbcbe07ab875f583051fbac403c1de5da26b6ea570fd27f5",
+        "packageCount": 199,
+        "projectCount": 1,
+        "issueCodes": ["requirementstxt.unresolved_dependencies"],
+        "acceptedSha256": "ce5c83f5852886a7881cbc35ca3024f53f0fe62c60e36d04077805ef988f3646"
+      },
+      "inputCheckpoint": {
+        "path": "test/repositories/pypa+virtualenv",
+        "status": "source-reviewed",
+        "archiveMarkerPresent": false,
+        "nonMarkerTopLevelEntryCount": 22
+      },
+      "historicalInputs": [
+        {
+          "kind": "pylock",
+          "distinctPathCount": 2,
+          "examplePaths": ["pylock.toml", "pylock.zipapp.toml"]
+        },
+        {
+          "kind": "python-manifest",
+          "distinctPathCount": 1,
+          "examplePaths": ["pyproject.toml"]
+        },
+        {
+          "kind": "python-requirements",
+          "distinctPathCount": 1,
+          "examplePaths": [".oss-scanner/requirements.txt"]
+        }
+      ],
+      "nativeToolsInferredFromLegacyBaseline": [],
+      "reviewEvidence": {
+        "kind": "python-native-inputs",
+        "source": {
+          "commit": "a7a62938ab91b7afa5b6d26652c920a70e8ca25b",
+          "tree": "e7f8c7ece135d734ecbfd94950bdeebe6ae65933",
+          "archiveSha256": "a3b873b3c2a151c1377fd24135901dc07eba98bcab79c0d9d3121e2a06f9d76a",
+          "files": [
+            {
+              "path": ".oss-scanner/requirements.txt",
+              "sha256": "3c9d8dd54e972c604dd087662a0549d8e7ff0f7361a4a0fadbb319a4420faad6"
+            },
+            {
+              "path": "pylock.toml",
+              "sha256": "b9adc3be6269631f60dded7582d158749263d2f36e0bbe84fef55e318903b0eb"
+            },
+            {
+              "path": "pylock.zipapp.toml",
+              "sha256": "7fd828d8b48b2ac322a47f4a47bece2f43b62e35b23392484fe664201fae3edb"
+            },
+            {
+              "path": "pyproject.toml",
+              "sha256": "38b65ece4af03c862728279fa9ecbfb2796876c91edd84c78fb283d469a11499"
+            }
+          ]
+        },
+        "tools": [
+          {
+            "name": "node",
+            "version": "22.24.0"
+          },
+          {
+            "name": "pnpm",
+            "version": "12.23.0"
+          },
+          {
+            "name": "vite-plus",
+            "version": "1.8.0"
+          },
+          {
+            "name": "smol-toml",
+            "version": "1.9.1"
+          }
+        ],
+        "assertions": [
+          "Accepted by an automated agent session while merging main into the format 2 branch; no maintainer has read this baseline by hand.",
+          "All seventeen configured extractors executed against the pinned Git-transport archive; exact matching input inventory is recorded in the review document.",
+          "Every pylock entry, native record, PURL, membership predicate and recorded dependency binding is compared with source in test/python-acceptance.test.ts.",
+          "Every scoped pyproject declaration and requirements request is compared with source; declarations are never bound to lock entries and dependency-group includes are preserved unexpanded.",
+          "Exact expected issue codes/files and conservative query completeness are asserted; no resolver execution or installed closure is inferred."
+        ],
+        "review": {
+          "path": "test/acceptance/pypa-virtualenv.md",
+          "sha256": "bea4fb4a0069f28f0eff4cec73c01b5aa676ef11c45b9df7ae96206abd872432"
+        }
+      }
+    },
+    {
+      "id": "errbotio+errbot",
+      "repository": "errbotio/errbot",
+      "commit": "af1bb75b933178cf4dc5ddc8a0e327d2c2bc21d8",
+      "status": "accepted",
+      "configuration": {
+        "requiredTools": [],
+        "extractorOptions": {}
+      },
+      "baseline": {
+        "path": "test/__snapshots__/errbotio+errbot.json",
+        "status": "reviewed-format-2",
+        "sha256": "7d4b3f4f3e193bce12de3ca85289a7e47e1c5bc2075fcf5f6be226e8ab321d60",
+        "packageCount": 35,
+        "projectCount": 1,
+        "issueCodes": [
+          "requirementstxt.unresolved_dependencies",
+          "requirementstxt.unsupported_editable_dependency_declaration"
+        ],
+        "acceptedSha256": "ac2c97cf63b87af6da97e5350939cdce14fce8ce9d6667c4321b129c77ffde16"
+      },
+      "inputCheckpoint": {
+        "path": "test/repositories/errbotio+errbot",
+        "status": "source-reviewed",
+        "archiveMarkerPresent": false,
+        "nonMarkerTopLevelEntryCount": 22
+      },
+      "historicalInputs": [
+        {
+          "kind": "pylock",
+          "distinctPathCount": 1,
+          "examplePaths": ["pylock.toml"]
+        },
+        {
+          "kind": "python-manifest",
+          "distinctPathCount": 1,
+          "examplePaths": ["pyproject.toml"]
+        },
+        {
+          "kind": "python-requirements",
+          "distinctPathCount": 3,
+          "examplePaths": [
+            "docs/requirements.txt",
+            "tests/assets/requirements_already_there.txt",
+            "tests/assets/requirements_never_there.txt"
+          ]
+        }
+      ],
+      "nativeToolsInferredFromLegacyBaseline": [],
+      "reviewEvidence": {
+        "kind": "python-native-inputs",
+        "source": {
+          "commit": "af1bb75b933178cf4dc5ddc8a0e327d2c2bc21d8",
+          "tree": "7285ddd1cc737a1416ae7ac24359a75a1dd1ab27",
+          "archiveSha256": "2373faa35e716e325629979df5470bd934e42dd1f63bfc81b200ff8412b92f30",
+          "files": [
+            {
+              "path": "docs/requirements.txt",
+              "sha256": "f880c0575e5af810199ffc343f6fbe625c908892a585edd62f79cf7e04508e10"
+            },
+            {
+              "path": "pylock.toml",
+              "sha256": "9ac8d073f4c310ac585ee47f80bb12971905330cbb3786e1a1499bdd7d0352d8"
+            },
+            {
+              "path": "pyproject.toml",
+              "sha256": "47b3dba9a898d06808d43cdce4081f3f66c8c9a838f85ba10e237623747826b8"
+            },
+            {
+              "path": "requirements.txt",
+              "sha256": "0cac0e472eba3359aa79e9674ff11a5fd0484b9c465fc1cb774c30938edcc5d7"
+            },
+            {
+              "path": "tests/assets/requirements_already_there.txt",
+              "sha256": "6c7576743a7807c87876ffbb823f58241a18ce6cb194fdc9034a9daee8c0744a"
+            },
+            {
+              "path": "tests/assets/requirements_never_there.txt",
+              "sha256": "806f7fd55fadccff415ecf555a953193b01fdd5388f210c28226080ac9307130"
+            }
+          ]
+        },
+        "tools": [
+          {
+            "name": "node",
+            "version": "22.24.0"
+          },
+          {
+            "name": "pnpm",
+            "version": "12.23.0"
+          },
+          {
+            "name": "vite-plus",
+            "version": "1.8.0"
+          },
+          {
+            "name": "smol-toml",
+            "version": "1.9.1"
+          }
+        ],
+        "assertions": [
+          "Accepted by an automated agent session while merging main into the format 2 branch; no maintainer has read this baseline by hand.",
+          "All seventeen configured extractors executed against the pinned Git-transport archive; exact matching input inventory is recorded in the review document.",
+          "Every pylock entry, native record, PURL, membership predicate and recorded dependency binding is compared with source in test/python-acceptance.test.ts.",
+          "Every scoped pyproject declaration and requirements request is compared with source; declarations are never bound to lock entries and dependency-group includes are preserved unexpanded.",
+          "Exact expected issue codes/files and conservative query completeness are asserted; no resolver execution or installed closure is inferred."
+        ],
+        "review": {
+          "path": "test/acceptance/errbotio-errbot.md",
+          "sha256": "1f3a258fe9c8fbe0c4682b6b41a63ffa0a1582cab760a483f34d3eb9ad2cecc2"
+        }
+      }
+    },
+    {
+      "id": "janluke+cloup",
+      "repository": "janluke/cloup",
+      "commit": "c5a3ceb867894feff2ad40856424300592e1a0c1",
+      "status": "accepted",
+      "configuration": {
+        "requiredTools": [],
+        "extractorOptions": {}
+      },
+      "baseline": {
+        "path": "test/__snapshots__/janluke+cloup.json",
+        "status": "reviewed-format-2",
+        "sha256": "abf55f60f5023bcb9fe982bebd180af63371868c9767dddffe38cb4e761990dd",
+        "packageCount": 79,
+        "projectCount": 1,
+        "issueCodes": [],
+        "acceptedSha256": "6ce5962a7d485ef9c59d98700e9dd0604da6d3d9a9b808c8d8b9b6f24f5f4e9a"
+      },
+      "inputCheckpoint": {
+        "path": "test/repositories/janluke+cloup",
+        "status": "source-reviewed",
+        "archiveMarkerPresent": false,
+        "nonMarkerTopLevelEntryCount": 26
+      },
+      "historicalInputs": [
+        {
+          "kind": "pylock",
+          "distinctPathCount": 3,
+          "examplePaths": ["pylock.code.toml", "pylock.docs.toml", "pylock.package.toml"]
+        },
+        {
+          "kind": "python-manifest",
+          "distinctPathCount": 1,
+          "examplePaths": ["pyproject.toml"]
+        }
+      ],
+      "nativeToolsInferredFromLegacyBaseline": [],
+      "reviewEvidence": {
+        "kind": "python-native-inputs",
+        "source": {
+          "commit": "c5a3ceb867894feff2ad40856424300592e1a0c1",
+          "tree": "6c414bff2bc93a00438215b44d140bd439715b6f",
+          "archiveSha256": "967189ca48df703349205435bbdab56c3b517c91f968d19014811c4ec82450a2",
+          "files": [
+            {
+              "path": "pylock.code.toml",
+              "sha256": "a090164231fcc57328ef3f69ccb30fb1e8b8b9d8f2c2c6c317cbd063f4b8ac01"
+            },
+            {
+              "path": "pylock.docs.toml",
+              "sha256": "8871679692c40411b006f4e302781c6e7646a37c1ca805a4b6d78ce773c861db"
+            },
+            {
+              "path": "pylock.package.toml",
+              "sha256": "c426dc73cc41495d2d7dbd670da6085f70afbd8513dd784f87468d3dd653bb95"
+            },
+            {
+              "path": "pyproject.toml",
+              "sha256": "df47474e4bbbf7dea3a6e92fb6831e6fe63611fc963b26a89613d8214435f97e"
+            }
+          ]
+        },
+        "tools": [
+          {
+            "name": "node",
+            "version": "22.24.0"
+          },
+          {
+            "name": "pnpm",
+            "version": "12.23.0"
+          },
+          {
+            "name": "vite-plus",
+            "version": "1.8.0"
+          },
+          {
+            "name": "smol-toml",
+            "version": "1.9.1"
+          }
+        ],
+        "assertions": [
+          "Accepted by an automated agent session while merging main into the format 2 branch; no maintainer has read this baseline by hand.",
+          "All seventeen configured extractors executed against the pinned Git-transport archive; exact matching input inventory is recorded in the review document.",
+          "Every pylock entry, native record, PURL, membership predicate and recorded dependency binding is compared with source in test/python-acceptance.test.ts.",
+          "Every scoped pyproject declaration and requirements request is compared with source; declarations are never bound to lock entries and dependency-group includes are preserved unexpanded.",
+          "Exact expected issue codes/files and conservative query completeness are asserted; no resolver execution or installed closure is inferred."
+        ],
+        "review": {
+          "path": "test/acceptance/janluke-cloup.md",
+          "sha256": "5a804593c9adc794c46b932f855d2c9aa01cfe733afcf18803b098021c313266"
+        }
+      }
+    },
+    {
+      "id": "vroonhof+opensteuerauszug",
+      "repository": "vroonhof/opensteuerauszug",
+      "commit": "e3fd21216c54368534db22c76844d9e281e83329",
+      "status": "accepted",
+      "configuration": {
+        "requiredTools": [],
+        "extractorOptions": {}
+      },
+      "baseline": {
+        "path": "test/__snapshots__/vroonhof+opensteuerauszug.json",
+        "status": "reviewed-format-2",
+        "sha256": "530d70fe9d9738d7bd3898c466a1e7fb8314a14cdf9556c3d76b16df1012eed1",
+        "packageCount": 60,
+        "projectCount": 1,
+        "issueCodes": [],
+        "acceptedSha256": "daf3b0e2eaec3599f71924b04aa4f24297819e8febeb9a423115a354f6da9071"
+      },
+      "inputCheckpoint": {
+        "path": "test/repositories/vroonhof+opensteuerauszug",
+        "status": "source-reviewed",
+        "archiveMarkerPresent": false,
+        "nonMarkerTopLevelEntryCount": 22
+      },
+      "historicalInputs": [
+        {
+          "kind": "pylock",
+          "distinctPathCount": 1,
+          "examplePaths": ["pylock.toml"]
+        },
+        {
+          "kind": "python-manifest",
+          "distinctPathCount": 1,
+          "examplePaths": ["pyproject.toml"]
+        }
+      ],
+      "nativeToolsInferredFromLegacyBaseline": [],
+      "reviewEvidence": {
+        "kind": "python-native-inputs",
+        "source": {
+          "commit": "e3fd21216c54368534db22c76844d9e281e83329",
+          "tree": "35a5da73c4102c9a9408714bfa13215333c3c272",
+          "archiveSha256": "d13f4364fb25a7e4bb01384ab5b4d74c826ca12874104fd842be85f63fce3ca7",
+          "files": [
+            {
+              "path": "pylock.toml",
+              "sha256": "8ed21fe51d0d696ad4b3fc0acf2505b8b9b365b35987696dd0ac1f328089761e"
+            },
+            {
+              "path": "pyproject.toml",
+              "sha256": "19ad096960ccf29b54dde007e84bd581615e6d269249e8995738960a9e374dcf"
+            }
+          ]
+        },
+        "tools": [
+          {
+            "name": "node",
+            "version": "22.24.0"
+          },
+          {
+            "name": "pnpm",
+            "version": "12.23.0"
+          },
+          {
+            "name": "vite-plus",
+            "version": "1.8.0"
+          },
+          {
+            "name": "smol-toml",
+            "version": "1.9.1"
+          }
+        ],
+        "assertions": [
+          "Accepted by an automated agent session while merging main into the format 2 branch; no maintainer has read this baseline by hand.",
+          "All seventeen configured extractors executed against the pinned Git-transport archive; exact matching input inventory is recorded in the review document.",
+          "Every pylock entry, native record, PURL, membership predicate and recorded dependency binding is compared with source in test/python-acceptance.test.ts.",
+          "Every scoped pyproject declaration and requirements request is compared with source; declarations are never bound to lock entries and dependency-group includes are preserved unexpanded.",
+          "Exact expected issue codes/files and conservative query completeness are asserted; no resolver execution or installed closure is inferred."
+        ],
+        "review": {
+          "path": "test/acceptance/vroonhof-opensteuerauszug.md",
+          "sha256": "26fe8397603df5408fe0c8b502fad137d256a1e11c10f783144d56e552770a46"
+        }
+      }
+    },
+    {
+      "id": "fluiddyn+fluidsim",
+      "repository": "fluiddyn/fluidsim",
+      "commit": "63738e48b65f574f6c6f446ddb8044809040b180",
+      "status": "accepted",
+      "configuration": {
+        "requiredTools": [],
+        "extractorOptions": {}
+      },
+      "baseline": {
+        "path": "test/__snapshots__/fluiddyn+fluidsim.json",
+        "status": "reviewed-format-2",
+        "sha256": "61c300dcad0d5a785d1a81859725be381a8385adbeb82606d1399a6e04336d95",
+        "packageCount": 199,
+        "projectCount": 2,
+        "issueCodes": [
+          "pyprojecttoml.unresolved_dependencies",
+          "requirementstxt.unresolved_dependencies"
+        ],
+        "acceptedSha256": "02acbf5abcfe475d370d643cde2f78ce73953adc9a787df7c5db8283d8205153"
+      },
+      "inputCheckpoint": {
+        "path": "test/repositories/fluiddyn+fluidsim",
+        "status": "source-reviewed",
+        "archiveMarkerPresent": false,
+        "nonMarkerTopLevelEntryCount": 28
+      },
+      "historicalInputs": [
+        {
+          "kind": "pylock",
+          "distinctPathCount": 1,
+          "examplePaths": ["pylock.toml"]
+        },
+        {
+          "kind": "python-manifest",
+          "distinctPathCount": 2,
+          "examplePaths": ["lib/pyproject.toml", "pyproject.toml"]
+        },
+        {
+          "kind": "python-requirements",
+          "distinctPathCount": 2,
+          "examplePaths": [
+            "doc/examples/forcing_anisotropic_3d/toro2022/occigen/requirements.txt",
+            "doc/examples/requirements_tests.txt"
+          ]
+        }
+      ],
+      "nativeToolsInferredFromLegacyBaseline": [],
+      "reviewEvidence": {
+        "kind": "python-native-inputs",
+        "source": {
+          "commit": "63738e48b65f574f6c6f446ddb8044809040b180",
+          "tree": "0b76d0c7aeea3cf98ee14d7198b62b1259c9199e",
+          "archiveSha256": "4a033e7caad6504dd7ec730c223ace9347d4165aa4e177310bdb2609090ac97f",
+          "files": [
+            {
+              "path": "doc/examples/forcing_anisotropic_3d/toro2022/occigen/requirements.txt",
+              "sha256": "83f445e401cdee1abfacf6a521d87da7edd6b3e418e874cb310e6cf024c1d386"
+            },
+            {
+              "path": "doc/examples/requirements_tests.txt",
+              "sha256": "a289ba73acbd5364833d467558f8310d0ada06ab5bcc6ce02fcfa6c18b3aa7dc"
+            },
+            {
+              "path": "lib/pyproject.toml",
+              "sha256": "c3712dffb57f29581b3b4fb11843ed429194ef757b2beeda3b46d1577b074616"
+            },
+            {
+              "path": "pylock.toml",
+              "sha256": "2b4299e9e5dbf3bd93f930f5025004dfd4569ceba9c1c30dac802976aca17db2"
+            },
+            {
+              "path": "pyproject.toml",
+              "sha256": "3244cf8b8b6ecd503ac51acbd1a311171ed87456fd0001f3dbd0ef0c9d901c5d"
+            }
+          ]
+        },
+        "tools": [
+          {
+            "name": "node",
+            "version": "22.24.0"
+          },
+          {
+            "name": "pnpm",
+            "version": "12.23.0"
+          },
+          {
+            "name": "vite-plus",
+            "version": "1.8.0"
+          },
+          {
+            "name": "smol-toml",
+            "version": "1.9.1"
+          }
+        ],
+        "assertions": [
+          "Accepted by an automated agent session while merging main into the format 2 branch; no maintainer has read this baseline by hand.",
+          "All seventeen configured extractors executed against the pinned Git-transport archive; exact matching input inventory is recorded in the review document.",
+          "Every pylock entry, native record, PURL, membership predicate and recorded dependency binding is compared with source in test/python-acceptance.test.ts.",
+          "Every scoped pyproject declaration and requirements request is compared with source; declarations are never bound to lock entries and dependency-group includes are preserved unexpanded.",
+          "Exact expected issue codes/files and conservative query completeness are asserted; no resolver execution or installed closure is inferred."
+        ],
+        "review": {
+          "path": "test/acceptance/fluiddyn-fluidsim.md",
+          "sha256": "edcd5e1f1730e16cf03365054d765f90d451135ddd1b1f2db97f88f79085c395"
+        }
+      }
+    },
+    {
+      "id": "python+cpython",
+      "repository": "python/cpython",
+      "commit": "9d6fa5d99598f9bfd72cc48cdb163a9839e7dc10",
+      "status": "accepted",
+      "configuration": {
+        "requiredTools": [],
+        "extractorOptions": {}
+      },
+      "baseline": {
+        "path": "test/__snapshots__/python+cpython.json",
+        "status": "reviewed-format-2",
+        "sha256": "03b3ab1f409e8e58beabfb54eb2b12eb0027dd222cf6166d9b0a041975c056b1",
+        "packageCount": 146,
+        "projectCount": 2,
+        "issueCodes": ["requirementstxt.unresolved_dependencies"],
+        "acceptedSha256": "ed623ca99934dc986856c7f31e655afc9a1ec9abe182df6f1f6dc0151398639f"
+      },
+      "inputCheckpoint": {
+        "path": "test/repositories/python+cpython",
+        "status": "source-reviewed",
+        "archiveMarkerPresent": false,
+        "nonMarkerTopLevelEntryCount": 39
+      },
+      "historicalInputs": [
+        {
+          "kind": "javascript-manifest",
+          "distinctPathCount": 1,
+          "examplePaths": ["Platforms/emscripten/browser_test/package.json"]
+        },
+        {
+          "kind": "npm-lock",
+          "distinctPathCount": 1,
+          "examplePaths": ["Platforms/emscripten/browser_test/package-lock.json"]
+        },
+        {
+          "kind": "pylock",
+          "distinctPathCount": 1,
+          "examplePaths": ["Doc/pylock.toml"]
+        },
+        {
+          "kind": "python-requirements",
+          "distinctPathCount": 3,
+          "examplePaths": [
+            "Doc/requirements.txt",
+            "Tools/requirements-dev.txt",
+            "Tools/requirements-hypothesis.txt"
+          ]
+        }
+      ],
+      "nativeToolsInferredFromLegacyBaseline": [],
+      "reviewEvidence": {
+        "kind": "python-native-inputs",
+        "source": {
+          "commit": "9d6fa5d99598f9bfd72cc48cdb163a9839e7dc10",
+          "tree": "fdb5b9885a63867727822f9c92a6be0828a8f152",
+          "archiveSha256": "87fe4f09a50b9c8ab3c1f5f936a4eccddd5093c7e3893a488a801e5fc7c51886",
+          "files": [
+            {
+              "path": "Doc/includes/newtypes/pyproject.toml",
+              "sha256": "08f1a611684984ff5165b3542d6b764ad13f81ba10882bf86eb4cb5fef6097bc"
+            },
+            {
+              "path": "Doc/pylock.toml",
+              "sha256": "4960e0554d6b5c77e41abba4cc495071966cd872e7389a53244a31a215903c3d"
+            },
+            {
+              "path": "Doc/requirements.txt",
+              "sha256": "c05c67663655c6a4f4997d6d1efac79a940a046039a240a02eed96da74a53cb7"
+            },
+            {
+              "path": "Lib/test/test_importlib/metadata/data/sources/example2/pyproject.toml",
+              "sha256": "2dabaecb8e9b3d87a9e0c5ba7e7e360f016db570049d9ea677eb370ccb7b7f79"
+            },
+            {
+              "path": "Platforms/emscripten/browser_test/package-lock.json",
+              "sha256": "1c37e45a9566f6d07249efda2ba7264d1db245f9ef90b99693a4d25ff916cd02"
+            },
+            {
+              "path": "Platforms/emscripten/browser_test/package.json",
+              "sha256": "4e04e48a66b3c8ed5d2ae03305a9edb577cd0eafd13ea2227ccab31af975cc45"
+            },
+            {
+              "path": "Tools/peg_generator/pyproject.toml",
+              "sha256": "8ca51521e0b4e31b2df44250b79a5783c9d216bc01389c348f68ead7b10718b8"
+            },
+            {
+              "path": "Tools/requirements-dev.txt",
+              "sha256": "0d9e20d5c23c8ec17652a91e785fcb9d8b5e9ef559dfb498ff481d4bac77be70"
+            },
+            {
+              "path": "Tools/requirements-hypothesis.txt",
+              "sha256": "40d2e4238cf3e0c51c199e992fde915fd6d407042f23884ba8e2140b93ff3bbf"
+            }
+          ]
+        },
+        "tools": [
+          {
+            "name": "node",
+            "version": "22.24.0"
+          },
+          {
+            "name": "pnpm",
+            "version": "12.23.0"
+          },
+          {
+            "name": "vite-plus",
+            "version": "1.8.0"
+          },
+          {
+            "name": "smol-toml",
+            "version": "1.9.1"
+          }
+        ],
+        "assertions": [
+          "Accepted by an automated agent session while merging main into the format 2 branch; no maintainer has read this baseline by hand.",
+          "All seventeen configured extractors executed against the pinned Git-transport archive; exact matching input inventory is recorded in the review document.",
+          "Every pylock entry, native record, PURL, membership predicate and recorded dependency binding is compared with source in test/python-acceptance.test.ts.",
+          "Every scoped pyproject declaration and requirements request is compared with source; declarations are never bound to lock entries and dependency-group includes are preserved unexpanded.",
+          "Exact expected issue codes/files and conservative query completeness are asserted; no resolver execution or installed closure is inferred.",
+          "The npm lockfile v3 under Platforms/emscripten/browser_test is compared location by location with source, including npm's node_modules lookup for every binding."
+        ],
+        "review": {
+          "path": "test/acceptance/python-cpython.md",
+          "sha256": "fcba93bd394128720abdc2f085f84810c134a2de0bdba0c622ffeaa928be6e43"
+        }
+      }
+    },
+    {
+      "id": "google-parfait+jax_privacy",
+      "repository": "google-parfait/jax_privacy",
+      "commit": "e2650fd8b0fc6706535f37355e9ee48ac976aab4",
+      "status": "accepted",
+      "configuration": {
+        "requiredTools": [],
+        "extractorOptions": {}
+      },
+      "baseline": {
+        "path": "test/__snapshots__/google-parfait+jax_privacy.json",
+        "status": "reviewed-format-2",
+        "sha256": "fef3a4e4c5b7e0b6f7e3b09a7b1c8bf5702a4c19ef05e52e6f00bec9dd623507",
+        "packageCount": 221,
+        "projectCount": 1,
+        "issueCodes": [],
+        "acceptedSha256": "8011f072b30cd28f8dcbe3efb3432945396cb840c99e923952f9142bdc2c2256"
+      },
+      "inputCheckpoint": {
+        "path": "test/repositories/google-parfait+jax_privacy",
+        "status": "source-reviewed",
+        "archiveMarkerPresent": false,
+        "nonMarkerTopLevelEntryCount": 20
+      },
+      "historicalInputs": [
+        {
+          "kind": "pylock",
+          "distinctPathCount": 1,
+          "examplePaths": ["pylock.toml"]
+        },
+        {
+          "kind": "python-manifest",
+          "distinctPathCount": 1,
+          "examplePaths": ["pyproject.toml"]
+        }
+      ],
+      "nativeToolsInferredFromLegacyBaseline": [],
+      "reviewEvidence": {
+        "kind": "python-native-inputs",
+        "source": {
+          "commit": "e2650fd8b0fc6706535f37355e9ee48ac976aab4",
+          "tree": "26d9821975d37aa4799c189af528bb1e485bc45d",
+          "archiveSha256": "fff7a747ff01972f1e3762df393ba6b98fa8625f4ef00655d51df66c0930cdac",
+          "files": [
+            {
+              "path": "pylock.toml",
+              "sha256": "0075cafd5a543ef9da738701e4c83d9eacbcb981986f6d0a7a2e6cce756765d4"
+            },
+            {
+              "path": "pyproject.toml",
+              "sha256": "a4d3777f977683ab2f5b8e18c193e6e0353c99ef2511d928cb3485a41f7d5711"
+            }
+          ]
+        },
+        "tools": [
+          {
+            "name": "node",
+            "version": "22.24.0"
+          },
+          {
+            "name": "pnpm",
+            "version": "12.23.0"
+          },
+          {
+            "name": "vite-plus",
+            "version": "1.8.0"
+          },
+          {
+            "name": "smol-toml",
+            "version": "1.9.1"
+          }
+        ],
+        "assertions": [
+          "Accepted by an automated agent session while merging main into the format 2 branch; no maintainer has read this baseline by hand.",
+          "All seventeen configured extractors executed against the pinned Git-transport archive; exact matching input inventory is recorded in the review document.",
+          "Every pylock entry, native record, PURL, membership predicate and recorded dependency binding is compared with source in test/python-acceptance.test.ts.",
+          "Every scoped pyproject declaration and requirements request is compared with source; declarations are never bound to lock entries and dependency-group includes are preserved unexpanded.",
+          "Exact expected issue codes/files and conservative query completeness are asserted; no resolver execution or installed closure is inferred."
+        ],
+        "review": {
+          "path": "test/acceptance/google-parfait-jax_privacy.md",
+          "sha256": "b610ed39fb8f74d121dca56206e30cf6d292326387505f8e7add163d3240577a"
         }
       }
     }

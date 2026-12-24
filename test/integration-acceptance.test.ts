@@ -15,7 +15,7 @@ const config = read("test/repositories.json");
 const ledger = JSON.parse(read("test/integration-migration.json"));
 
 test("acceptance ledger covers exact configured pins, options and Java requirements", () => {
-  expect(validateAcceptanceLedger(config, ledger)).toHaveLength(87);
+  expect(validateAcceptanceLedger(config, ledger)).toHaveLength(94);
 });
 test("ledger rejects missing, duplicate, repinned and reconfigured entries", () => {
   for (const mutate of [

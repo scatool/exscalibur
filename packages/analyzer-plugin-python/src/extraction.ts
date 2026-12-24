@@ -1,5 +1,5 @@
 import { readFile } from "node:fs/promises";
-import { dirname, join } from "node:path";
+import { basename, dirname, join } from "node:path";
 import {
   createDependencyGraph,
   filesExtractor,
@@ -13,53 +13,68 @@ import {
 import { optionSchema, type PythonOptions } from "./options.ts";
 import { pyprojectResult, requirementsResult } from "./python/declarations.ts";
 import { lockResult, pipfileResult } from "./python/locks.ts";
+import { pylockResult } from "./python/pylock.ts";
+import { PYLOCK_FILE_NAME } from "./python-utils.ts";
 
 // Keep the established conversion entry points alongside the extractor exports.
 export { pyprojectResult, requirementsResult } from "./python/declarations.ts";
 export { lockResult, pipfileResult } from "./python/locks.ts";
+export { pylockResult } from "./python/pylock.ts";
 
-async function manifestAlongside(
-  file: string,
-  context: FileExtractionContext,
-): Promise<AnalyzerResult | undefined> {
-  const path = join(dirname(file), "pyproject.toml");
-  let content: string;
+/** The pyproject.toml beside a lock, when there is one. */
+async function manifestAlongside(file: string): Promise<string | undefined> {
   try {
-    content = await readFile(path, "utf8");
+    return await readFile(join(dirname(file), "pyproject.toml"), "utf8");
   } catch (error) {
     if ((error as NodeJS.ErrnoException).code === "ENOENT") return undefined;
     throw error;
   }
-
-  return pyprojectResult(content, {
-    ...context,
-    relativeFile: join(dirname(context.relativeFile), "pyproject.toml"),
-  });
 }
 
 function extractor(
   name: string,
-  glob: string,
-  convert: (content: string, context: FileExtractionContext) => AnalyzerResult,
-  manifest = false,
+  glob: string | string[],
+  convert: (content: string, context: FileExtractionContext, manifest?: string) => AnalyzerResult,
+  // "identity" only names the project; "declarations" also reports the manifest's own graph.
+  manifest: false | "identity" | "declarations" = false,
+  accepts: (file: string) => boolean = () => true,
 ) {
   return filesExtractor<PythonOptions>({
     name,
     version: 1,
     optionsSchema: optionSchema,
     markFiles: async function (codebase, options) {
-      await scanAndMarkFiles(this, codebase, glob, options.ignore);
+      // Globs can be broader than the native file name grammar.
+      const marker = { ...this, markFile: (file: string) => accepts(file) && this.markFile(file) };
+      for (const pattern of [glob].flat())
+        await scanAndMarkFiles(marker, codebase, pattern, options.ignore);
     },
     extractFile: async (file, _options, context) => {
-      const result = convert(await readNormalizedTextFile(file), context);
-      if (!manifest) return result;
+      const content = await readNormalizedTextFile(file);
+      if (!manifest) return convert(content, context);
 
       // Current declarations are independent: their failure must not erase a valid lock.
+      const definitionFile = join(dirname(context.relativeFile), "pyproject.toml");
+      let declarations: string | undefined;
+      let failure: unknown;
       try {
-        const declarations = await manifestAlongside(file, context);
-        return declarations ? mergeResults([result, declarations]) : result;
+        declarations = await manifestAlongside(file);
       } catch (error) {
-        const definitionFile = join(dirname(context.relativeFile), "pyproject.toml");
+        failure = error;
+      }
+
+      const result = convert(content, context, declarations);
+      // Several locks can share one manifest, which has its own extractor.
+      if (manifest === "identity") return result;
+      try {
+        if (failure !== undefined) throw failure;
+        return declarations === undefined
+          ? result
+          : mergeResults([
+              result,
+              pyprojectResult(declarations, { ...context, relativeFile: definitionFile }),
+            ]);
+      } catch (error) {
         result.issues.push({
           code: `${name}.manifest_failed`,
           severity: "ERROR",
@@ -100,12 +115,21 @@ export const poetryLockExtractor = extractor(
   "poetrylock",
   "**/poetry.lock",
   (content, context) => lockResult(content, context, "poetrylock"),
-  true,
+  "declarations",
 );
 
 export const pdmLockExtractor = extractor(
   "pdmlock",
   "**/pdm.lock",
   (content, context) => lockResult(content, context, "pdmlock"),
-  true,
+  "declarations",
+);
+
+export const pyLockExtractor = extractor(
+  "pylock",
+  // Spec file names: pylock.toml or pylock.<name>.toml, where <name> contains no dot.
+  ["**/pylock.toml", "**/pylock.*.toml"],
+  pylockResult,
+  "identity",
+  (file) => PYLOCK_FILE_NAME.test(basename(file)),
 );

@@ -301,7 +301,10 @@ for (const fixture of cases)
     );
     for (const graph of cargo) {
       const file = graph.source.files[0]!;
-      const document = parseToml(readFileSync(join(source, file), "utf8")) as any;
+      // Results are JSON: compare TOML tables in their portable JSON form.
+      const document = JSON.parse(
+        JSON.stringify(parseToml(readFileSync(join(source, file), "utf8"))),
+      ) as any;
       const records = document.package as any[];
       assert.deepEqual(graph.attributes?.["cargo:document"], document);
       assert.equal(graph.nodes.length, records.length);

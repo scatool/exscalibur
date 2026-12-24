@@ -1,13 +1,16 @@
 import { realpath } from "node:fs/promises";
-import { isAbsolute, relative as filesystemRelative, resolve, sep } from "node:path";
+import { resolve } from "node:path";
 import { dirname, join } from "node:path/posix";
 import type { FileExtractionContext } from "@scatool/analyzer-core";
 import { type NpmGraph, type NpmProject, type NpmRecord } from "../npm-graph.ts";
 import {
   addCurrentManifestObservation,
   dependencyScopes,
+  isWithinDirectory,
   loadNpmManifest,
 } from "../npm-manifest.ts";
+
+export { isWithinDirectory };
 import { NPM_DEPENDENCY_SCOPES } from "../npm-utils.ts";
 
 type LockProjectInput = {
@@ -153,13 +156,6 @@ export async function registerLockProjects(
   }
 
   return { projectsByLocation, projectsWithInvalidDeclarations, viewsByLocation };
-}
-
-export function isWithinDirectory(root: string, path: string): boolean {
-  const pathWithinRoot = filesystemRelative(root, path);
-  return (
-    !isAbsolute(pathWithinRoot) && pathWithinRoot !== ".." && !pathWithinRoot.startsWith(`..${sep}`)
-  );
 }
 
 function hasManifestDrift(locked: NpmRecord, current: NpmRecord): boolean {
